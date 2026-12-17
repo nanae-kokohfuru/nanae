@@ -14,6 +14,23 @@
 </head>
 <body>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="brush" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="2.4"/></filter>
+  </defs>
+  <symbol id="ume" viewBox="0 0 100 100"><path d="M50.0 4.0 L52.4 4.1 L54.8 4.5 L57.1 5.2 L59.3 6.1 L61.5 7.2 L63.5 8.6 L65.3 10.2 L66.9 11.9 L68.4 13.9 L69.6 16.0 L70.6 18.2 L71.4 20.6 L73.8 20.6 L76.3 20.8 L78.7 21.3 L81.0 22.1 L83.2 23.1 L85.2 24.4 L87.2 25.9 L88.9 27.5 L90.4 29.4 L91.8 31.4 L92.9 33.5 L93.7 35.8 L94.4 38.1 L94.7 40.5 L94.8 42.9 L94.7 45.3 L94.2 47.7 L93.6 50.0 L92.6 52.2 L91.4 54.4 L90.0 56.3 L88.4 58.2 L86.6 59.8 L84.6 61.2 L85.4 63.6 L85.9 66.0 L86.1 68.4 L86.1 70.8 L85.8 73.2 L85.2 75.6 L84.4 77.9 L83.4 80.1 L82.1 82.1 L80.6 84.0 L78.9 85.7 L77.0 87.2 L75.0 88.5 L72.9 89.6 L70.6 90.4 L68.3 91.0 L65.9 91.4 L63.5 91.4 L61.0 91.2 L58.7 90.8 L56.3 90.0 L54.1 89.1 L52.0 87.8 L50.0 86.4 L48.0 87.8 L45.9 89.1 L43.7 90.0 L41.3 90.8 L39.0 91.2 L36.5 91.4 L34.1 91.4 L31.7 91.0 L29.4 90.4 L27.1 89.6 L25.0 88.5 L23.0 87.2 L21.1 85.7 L19.4 84.0 L17.9 82.1 L16.6 80.1 L15.6 77.9 L14.8 75.6 L14.2 73.2 L13.9 70.8 L13.9 68.4 L14.1 66.0 L14.6 63.6 L15.4 61.2 L13.4 59.8 L11.6 58.2 L10.0 56.3 L8.6 54.4 L7.4 52.2 L6.4 50.0 L5.8 47.7 L5.3 45.3 L5.2 42.9 L5.3 40.5 L5.6 38.1 L6.3 35.8 L7.1 33.5 L8.2 31.4 L9.6 29.4 L11.1 27.5 L12.8 25.9 L14.8 24.4 L16.8 23.1 L19.0 22.1 L21.3 21.3 L23.7 20.8 L26.2 20.6 L28.6 20.6 L29.4 18.2 L30.4 16.0 L31.6 13.9 L33.1 11.9 L34.7 10.2 L36.5 8.6 L38.5 7.2 L40.7 6.1 L42.9 5.2 L45.2 4.5 L47.6 4.1Z"/></symbol>
+  <!-- 手描きの梅：朱の線と、金の蕊 -->
+  <symbol id="ume-line" viewBox="0 0 100 100">
+    <g filter="url(#brush)">
+      <path d="M50.0 4.0 L52.4 4.1 L54.8 4.5 L57.1 5.2 L59.3 6.1 L61.5 7.2 L63.5 8.6 L65.3 10.2 L66.9 11.9 L68.4 13.9 L69.6 16.0 L70.6 18.2 L71.4 20.6 L73.8 20.6 L76.3 20.8 L78.7 21.3 L81.0 22.1 L83.2 23.1 L85.2 24.4 L87.2 25.9 L88.9 27.5 L90.4 29.4 L91.8 31.4 L92.9 33.5 L93.7 35.8 L94.4 38.1 L94.7 40.5 L94.8 42.9 L94.7 45.3 L94.2 47.7 L93.6 50.0 L92.6 52.2 L91.4 54.4 L90.0 56.3 L88.4 58.2 L86.6 59.8 L84.6 61.2 L85.4 63.6 L85.9 66.0 L86.1 68.4 L86.1 70.8 L85.8 73.2 L85.2 75.6 L84.4 77.9 L83.4 80.1 L82.1 82.1 L80.6 84.0 L78.9 85.7 L77.0 87.2 L75.0 88.5 L72.9 89.6 L70.6 90.4 L68.3 91.0 L65.9 91.4 L63.5 91.4 L61.0 91.2 L58.7 90.8 L56.3 90.0 L54.1 89.1 L52.0 87.8 L50.0 86.4 L48.0 87.8 L45.9 89.1 L43.7 90.0 L41.3 90.8 L39.0 91.2 L36.5 91.4 L34.1 91.4 L31.7 91.0 L29.4 90.4 L27.1 89.6 L25.0 88.5 L23.0 87.2 L21.1 85.7 L19.4 84.0 L17.9 82.1 L16.6 80.1 L15.6 77.9 L14.8 75.6 L14.2 73.2 L13.9 70.8 L13.9 68.4 L14.1 66.0 L14.6 63.6 L15.4 61.2 L13.4 59.8 L11.6 58.2 L10.0 56.3 L8.6 54.4 L7.4 52.2 L6.4 50.0 L5.8 47.7 L5.3 45.3 L5.2 42.9 L5.3 40.5 L5.6 38.1 L6.3 35.8 L7.1 33.5 L8.2 31.4 L9.6 29.4 L11.1 27.5 L12.8 25.9 L14.8 24.4 L16.8 23.1 L19.0 22.1 L21.3 21.3 L23.7 20.8 L26.2 20.6 L28.6 20.6 L29.4 18.2 L30.4 16.0 L31.6 13.9 L33.1 11.9 L34.7 10.2 L36.5 8.6 L38.5 7.2 L40.7 6.1 L42.9 5.2 L45.2 4.5 L47.6 4.1Z" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"/>
+      <g stroke="#c9a45c" stroke-width="2.6" stroke-linecap="round" fill="#c9a45c">
+        <line x1="50" y1="54" x2="50" y2="38"/><line x1="50" y1="54" x2="40" y2="42"/><line x1="50" y1="54" x2="60" y2="42"/><line x1="50" y1="54" x2="36" y2="52"/><line x1="50" y1="54" x2="64" y2="52"/>
+        <circle cx="50" cy="36" r="2.2"/><circle cx="39" cy="40" r="2.2"/><circle cx="61" cy="40" r="2.2"/><circle cx="34" cy="52" r="2.2"/><circle cx="66" cy="52" r="2.2"/>
+      </g>
+    </g>
+  </symbol>
+</svg>
+
 <!-- ============ ファーストビュー ============ -->
 <header class="fv">
   <picture>
@@ -22,17 +39,28 @@
   </picture>
   <div class="fv__shade"></div>
   <p class="fv__en fv__en--top" aria-hidden="true">KANOUSEI</p>
-  <p class="fv__script" aria-hidden="true">Fukubukuro 2027</p>
   <p class="fv__en fv__en--bottom" aria-hidden="true">SHIKA NAI</p>
-  <div class="fv__ja">
-    <p class="fv__thanks">Instagram 5万人フォロワー突破 ありがとう記念</p>
-    <h1 class="fv__title">可能性しかない！福袋</h1>
-    <p class="fv__lead">2027年、できる自分で生きていく。</p>
-    <p class="fv__pill"><span><span data-cfg="mainPrice" data-format="yen"></span>円</span><span>2日間の講義</span><span>Tシャツ付き</span></p>
+  <svg class="fv__ume fv__ume--1" aria-hidden="true"><use href="#ume-line"/></svg>
+  <svg class="fv__ume fv__ume--2" aria-hidden="true"><use href="#ume-line"/></svg>
+
+  <div class="fv__center">
+    <!-- 掛け札：初売りの福袋につける札 -->
+    <div class="tag">
+      <span class="tag__string" aria-hidden="true"></span>
+      <span class="tag__hole" aria-hidden="true"></span>
+      <p class="tag__sun"><span>初売</span></p>
+      <h1 class="tag__title"><span class="tag__t1">可能性しかない！</span><span class="tag__t2">福袋</span></h1>
+      <p class="tag__year">二〇二七　新春</p>
+      <p class="tag__en">FUKUBUKURO 2027</p>
+    </div>
+    <div class="fv__ja">
+      <p class="fv__thanks">Instagram 5万人フォロワー突破 ありがとう記念</p>
+      <p class="fv__lead">2027年、できる自分で生きていく。</p>
+    </div>
   </div>
 </header>
 <div class="fv-date">
-  <p class="fv-date__name">新春！可能性、開封の儀！</p>
+  <p class="fv-date__name"><span>新春！可能性、開封の儀！</span></p>
   <p><span data-cfg="day1"></span>・<span data-cfg="day2"></span>　<br class="sp"><span data-cfg="time"></span>　オンライン</p>
 </div>
 
@@ -40,6 +68,7 @@
 
 <!-- ============ 導入：縦書き ============ -->
 <section class="intro">
+  <svg class="deco-ume deco-ume--intro" aria-hidden="true"><use href="#ume-line"/></svg>
   <figure class="intro__p intro__p--1 fade"><img src="img/gal-tea.jpg" alt="ウッドデッキであたたかい飲みものを飲むななえ" loading="lazy"></figure>
   <figure class="intro__p intro__p--2 fade"><img src="img/door.jpg" alt="NOMURAの表札がかかる玄関" loading="lazy"></figure>
   <p class="intro__v fade">新しい年を、<br>なんとなく迎えるのではなく、<br>自分の可能性に<br>ワクワクしながら迎えたい。<br><br>笑って、学んで、<br>人生がもっと面白くなる<br>新春の二日間を、<br>福袋に詰めました。</p>
@@ -165,7 +194,7 @@
   <div class="apply__inner">
     <p class="apply__en fade">Entry</p>
     <p class="apply__catch fade">2027年の福袋を、<br>受け取ってください。</p>
-    <p class="apply__daikichi fade"><span>大吉</span></p>
+    <p class="apply__daikichi fade"><svg aria-hidden="true"><use href="#ume"/></svg><span>大吉</span></p>
     <p class="apply__name fade"><span data-cfg="campaign"></span><br><b data-cfg="mainName"></b></p>
 
     <dl class="info">
@@ -217,6 +246,7 @@
 
 <!-- ============ よくある質問 ============ -->
 <section class="faq">
+  <svg class="deco-ume deco-ume--faq" aria-hidden="true"><use href="#ume-line"/></svg>
   <p class="faq__title fade">よくあるご質問<span class="script">Questions</span></p>
   <dl class="faq__list">
     <div class="faq__item fade"><dt>ここらぼメンバーではなくても参加できますか？</dt><dd>はい、どなたでも参加できます。のむら ななえの講義が初めての方も大歓迎です。</dd></div>
@@ -264,7 +294,7 @@
   <p>© のむら ななえ</p>
 </footer>
 
-<a class="sticky" id="sticky" href="#apply">福袋を申し込む　<span data-cfg="mainPrice" data-format="yen"></span>円</a>
+<a class="sticky" id="sticky" href="#apply">可能性しかない！福袋を申し込む</a>
 
 <script src="script.js"></script>
 </body>
