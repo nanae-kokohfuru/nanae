@@ -21,7 +21,7 @@ window.LP_CONFIG = {
   day2: '1月26日（火）',
   time: '12:00〜14:00',
   place: 'オンライン（Zoom）',
-  archiveLimit: null,                // 例：'2027年3月31日まで'
+  archiveLimit: '2027年3月31日まで',
 
   // Tシャツ
   tshirtSizes: 'レディース M・L／メンズ M・L',

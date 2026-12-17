@@ -230,3 +230,18 @@ body,.contents,.tee,.apply,.closing{background-image:var(--paper-tex)}
 .ph img{width:100%;height:100%;object-fit:cover}
 .ph:has(img)::after{display:none}
 .tee__photo img{object-position:center 30%}
+
+/* ---------- 本物の写真に合わせた調整 ---------- */
+/* ファーストビュー：PCは写真とことばを左右に分ける（雑誌の見開きのように） */
+.fv__photo img{object-position:50% 78%}
+@media(min-width:768px){
+  .fv__photo{right:auto;width:52%}
+  .fv__veil{display:none}
+  .fv__copy,.fv__info{right:5vw;width:min(440px,36vw)}
+}
+@media(max-width:767px){.fv__photo{height:62svh}.fv__veil{height:62svh}}
+.letter__photo img{object-position:50% 45%}
+.profile__photo img{object-position:45% 50%}
+/* 玄関の写真の帯 */
+.band{height:clamp(320px,56vw,640px);overflow:hidden}
+.band img{width:100%;height:100%;object-fit:cover;object-position:60% 30%}
