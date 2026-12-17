@@ -46,3 +46,11 @@
   window.addEventListener('scroll', update, { passive: true });
   update();
 })();
+
+// キービジュアルの写真パターン：?photo=2 で2枚目の写真に差し替え（デザインは同じ）
+(function () {
+  if (new URLSearchParams(location.search).get('photo') !== '2') return;
+  document.querySelectorAll('.fv__bg, .fv__blur').forEach(function (img) {
+    img.src = img.src.replace('fv-couple.jpg', 'fv-couple2.jpg');
+  });
+})();
