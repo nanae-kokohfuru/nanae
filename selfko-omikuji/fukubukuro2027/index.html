@@ -8,223 +8,216 @@
 <meta name="description" content="2027年、できる自分で生きていく。新春！可能性、開封の儀！ 笑って、学んで、人生がもっと面白くなる2日間。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600&family=Zen+Kaku+Gothic+New:wght@400;500&family=Cormorant+Garamond:wght@300;400&family=Pinyon+Script&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <script src="config.js"></script>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="ume" viewBox="0 0 100 100">
-    <circle cx="50" cy="24" r="22"/><circle cx="74.7" cy="42" r="22"/><circle cx="65.3" cy="71" r="22"/><circle cx="34.7" cy="71" r="22"/><circle cx="25.3" cy="42" r="22"/><circle cx="50" cy="50" r="24"/>
-  </symbol>
-</svg>
 
-<!-- ============ 01 ファーストビュー ============ -->
+<!-- ============ ファーストビュー ============ -->
 <header class="fv">
-  <div class="fv__photo">
-    <img src="img/fv-couple.jpg" alt="自宅の庭で笑い合う、のむら夫婦">
-  </div>
-  <div class="fv__veil"></div>
-
-  <div class="fv__copy">
-    <div class="fv__sun" aria-hidden="true"><span>初春</span><span>2027</span></div>
-    <p class="fv__thanks">Instagram 5万人フォロワー突破<br>ありがとう記念</p>
-    <h1 class="fv__title">可能性しかない！<br><span>福袋</span></h1>
-    <p class="fv__lead">2027年、<br>できる自分で生きていく。</p>
-  </div>
-
-  <div class="fv__info">
-    <p class="fv__ceremony">新春！可能性、開封の儀！</p>
-    <p class="fv__sub">笑って、学んで、人生がもっと面白くなる2日間。</p>
-    <p class="fv__date"><span data-cfg="day1"></span>・<span data-cfg="day2"></span>　<span data-cfg="time"></span>　オンライン</p>
+  <picture>
+    <source media="(min-width: 900px)" srcset="img/fv-wide.jpg">
+    <img class="fv__bg" src="img/fv-couple.jpg" alt="自宅の庭で笑い合う、のむら夫婦">
+  </picture>
+  <div class="fv__shade"></div>
+  <p class="fv__en fv__en--top" aria-hidden="true">KANOUSEI</p>
+  <p class="fv__script" aria-hidden="true">Fukubukuro 2027</p>
+  <p class="fv__en fv__en--bottom" aria-hidden="true">SHIKA NAI</p>
+  <div class="fv__ja">
+    <p class="fv__thanks">Instagram 5万人フォロワー突破 ありがとう記念</p>
+    <h1 class="fv__title">可能性しかない！福袋</h1>
+    <p class="fv__lead">2027年、できる自分で生きていく。</p>
+    <p class="fv__pill"><span><span data-cfg="mainPrice" data-format="yen"></span>円</span><span>2日間の講義</span><span>Tシャツ付き</span></p>
   </div>
 </header>
+<div class="fv-date">
+  <p class="fv-date__name">新春！可能性、開封の儀！</p>
+  <p><span data-cfg="day1"></span>・<span data-cfg="day2"></span>　<br class="sp"><span data-cfg="time"></span>　オンライン</p>
+</div>
 
 <main>
 
-<!-- ============ 02 福袋の中身 ============ -->
-<section class="contents" id="contents">
-  <div class="head fade">
-    <p class="head__en"><svg class="ume-mark"><use href="#ume"/></svg>四つの縁起物</p>
-    <h2 class="head__ja">福袋の中身は、この<span class="num">4</span>つ！</h2>
-  </div>
-
-  <ol class="items">
-    <li class="item fade">
-      <div class="item__photo ph" data-label="写真：夫婦の自然な姿／自宅"><img src="img/house.jpg" alt="夢だった家の庭で、ウッドデッキに寝ころぶななえ" loading="lazy"></div>
-      <p class="item__no">01</p>
-      <h3 class="item__title">夫婦で夢を叶える、<br>のむら家の舞台裏</h3>
-      <p class="item__text">夫婦で事業をつくり、夢だった家を建てるまで。私たちが何を考え、どんな選択をしてきたのか。完成した結果ではなく、その舞台裏をお話しします。</p>
-    </li>
-    <li class="item fade">
-      <div class="item__photo ph" data-label="写真：発信している様子／Instagram"><img src="img/sns.jpg" alt="庭でパソコンをのぞきこむ、のむら夫婦" loading="lazy"></div>
-      <p class="item__no">02</p>
-      <h3 class="item__title">自分の物語が届く、<br>売れる発信のつくり方</h3>
-      <p class="item__text">Instagramを1年で4万人伸ばしてきた実践から。フォロワーを増やす小技ではなく、自分という存在が指名されるための、世界観と言葉と戦略の話です。</p>
-    </li>
-    <li class="item fade">
-      <div class="item__photo ph" data-label="写真：講義中の様子"><img src="img/event.jpg" alt="ここらぼ望年会のステージに立つ、のむら夫婦" loading="lazy"></div>
-      <p class="item__no">03</p>
-      <h3 class="item__title">何度でもシンカできる！<br>おかわり放題</h3>
-      <p class="item__text">2日間の講義は、あとから何度でも見返せます。聞いて終わりにせず、2回目、3回目で、自分の人生とビジネスに落とし込んでください。</p>
-    </li>
-    <li class="item fade">
-      <div class="item__photo ph" data-label="写真：DEKIRU Tシャツ（実物）"><img src="img/tee.jpg" alt="DEKIRU Tシャツ（平置き）" loading="lazy"></div>
-      <p class="item__no">04</p>
-      <h3 class="item__title">くせつよ名言Tシャツ<br>「DEKIRU」</h3>
-      <p class="item__text">2027年、自分に可能性があることを思い出すための一枚。着るセルフコーチングです。</p>
-    </li>
-  </ol>
+<!-- ============ 導入：縦書き ============ -->
+<section class="intro">
+  <figure class="intro__p intro__p--1 fade"><img src="img/gal-tea.jpg" alt="ウッドデッキであたたかい飲みものを飲むななえ" loading="lazy"></figure>
+  <figure class="intro__p intro__p--2 fade"><img src="img/door.jpg" alt="NOMURAの表札がかかる玄関" loading="lazy"></figure>
+  <p class="intro__v fade">新しい年を、<br>なんとなく迎えるのではなく、<br>自分の可能性に<br>ワクワクしながら迎えたい。<br><br>笑って、学んで、<br>人生がもっと面白くなる<br>新春の二日間を、<br>福袋に詰めました。</p>
+  <figure class="intro__p intro__p--3 fade"><img src="img/goodok.jpg" alt="壁に飾った「GOOD.」と「OK」のポスター" loading="lazy"></figure>
+  <p class="intro__script fade" aria-hidden="true">Open your<br>possibility</p>
 </section>
 
-<!-- ============ 03 なぜ、この福袋を ============ -->
-<section class="letter">
-  <div class="letter__photo ph fade" data-label="写真：ななえさんの自然な笑顔"><img src="img/letter.jpg" alt="ウッドデッキで本を開き、お茶を飲むななえ" loading="lazy"></div>
-  <div class="letter__body">
-    <p class="head__en fade"><svg class="ume-mark"><use href="#ume"/></svg>Why</p>
-    <h2 class="letter__title fade">ありがとうを、<br>ただのありがとうで<br>終わらせたくなかった。</h2>
-    <p class="fade">2026年は、私たち夫婦にとって挑戦の一年でした。夢だった家を建て、Instagramでは、1年で4万人の方と新しく出会いました。</p>
-    <p class="fade">その出会いに、ちゃんとお礼がしたい。<br>でも、お礼の言葉を伝えて終わり、というのは、なんだか私らしくない。</p>
-    <p class="fade">それなら、年のはじめに、自分の可能性にワクワクできる2日間を、福袋に詰めてしまおう。そう思って、この企画をつくりました。</p>
-    <p class="fade">目標を書いて満足する年始ではなく、「なんか、できそう」と、動きたくなる年始に。<br>自分へのお年玉として、受け取ってもらえたらうれしいです。</p>
-    <p class="letter__sign fade">のむら ななえ</p>
+<!-- ============ 写真の帯 ============ -->
+<div class="band">
+  <img src="img/band-bench.jpg" alt="のむら家の庭" loading="lazy">
+  <div class="band__text fade">
+    <p class="band__big">ありがとうを、<br>ただのありがとうで<br class="sp">終わらせたくなかった。</p>
+    <p class="script">Thank you, 50,000</p>
+  </div>
+</div>
+
+<!-- ============ なぜ、この福袋を ============ -->
+<section class="tp">
+  <div class="tp__text fade">
+    <p>2026年は、私たち夫婦にとって<br>挑戦の一年でした。</p>
+    <p>夢だった家を建てて、<br>Instagramでは、1年で4万人の方と<br>新しく出会いました。</p>
+    <p>その出会いに、ちゃんとお礼がしたい。<br>でも、お礼の言葉を伝えて終わり、<br>というのは、なんだか私らしくない。</p>
+    <p><b>それなら、年のはじめに、<br>自分の可能性にワクワクできる二日間を、<br>福袋に詰めてしまおう。</b></p>
+    <p>そう思って、この企画をつくりました。</p>
+  </div>
+  <figure class="tp__photo tp__photo--right fade"><img src="img/letter.jpg" alt="ウッドデッキで本を開き、お茶を飲むななえ" loading="lazy"></figure>
+</section>
+
+<p class="aside fade">目標を書いて満足する年始ではなく、<br>「なんか、できそう」と、<br>動きたくなる年始に。<span class="script">Let's go, future</span></p>
+
+<!-- ============ 四隅の写真と中央の文章 ============ -->
+<section class="corners">
+  <figure class="cn cn--1 fade"><img src="img/sns.jpg" alt="庭でパソコンをのぞきこむ、のむら夫婦" loading="lazy"></figure>
+  <figure class="cn cn--2 fade"><img src="img/gal-kitchen.jpg" alt="キッチンカウンターで仕事をする修一" loading="lazy"></figure>
+  <div class="corners__text fade">
+    <p class="small">のむら家には、</p>
+    <p>キッチンも、オフィスになる。<br>壁には、GOOD. と OK。<br>あたたかい一杯から、一日が始まる。</p>
+    <p>暮らしの中に、<br>仕事があります。</p>
+    <p>気づけば、<br>人が集まってくる庭があります。</p>
+  </div>
+  <figure class="cn cn--3 fade"><img src="img/gal-group.jpg" alt="家の前に集まった、ここらぼの仲間たち" loading="lazy"></figure>
+  <figure class="cn cn--4 fade"><img src="img/gal-branch.jpg" alt="庭で過ごす、のむら夫婦" loading="lazy"></figure>
+</section>
+
+<!-- ============ プロフィール ============ -->
+<section class="tp tp--rev">
+  <figure class="tp__photo tp__photo--left fade"><img src="img/profile.jpg" alt="自宅のリビングでくつろぐ、のむら ななえ" loading="lazy"></figure>
+  <div class="tp__text fade">
+    <p class="small">Profile</p>
+    <p class="tp__name">のむら ななえ</p>
+    <p class="small">株式会社ここふる 代表<br>ライフコーチ・ビジネスコーチ・デザイナー</p>
+    <p>北海道旭川出身。<br>夫の修一と会社を経営しながら、<br>二人の息子を育てています。</p>
+    <p>主婦から起業して、最初の売上は1,500円。<br>そこから、在り方とビジネス、<br>発信とブランディングを磨き続けてきました。</p>
+    <p><b>「可能性しかない」は、きれいごとではなく、<br>私自身が通ってきた道です。</b></p>
+    <p class="small">累計コーチング 1,000人以上<br>単独セミナー 800人以上<br>Instagram 1年間で4万人増<br>Voicy 毎朝6:30配信</p>
   </div>
 </section>
 
-<!-- ============ 04 Tシャツ ============ -->
-<section class="tee">
-  <div class="tee__photo ph fade" data-label="写真：Tシャツの着用写真"><img src="img/tee.jpg" alt="DEKIRU Tシャツ" loading="lazy"></div>
-  <div class="tee__body">
-    <p class="head__en fade"><svg class="ume-mark"><use href="#ume"/></svg>DEKIRU</p>
-    <h2 class="tee__title fade">「あ、私、<br>できるんだった。」</h2>
-    <p class="fade">講義で感じたことは、日常に戻ると、意外とすぐに忘れてしまいます。だから、着られる形にしました。</p>
-    <p class="fade">朝、袖を通すたびに思い出す。<br>くせつよな名言を、全身で主張する一枚です。</p>
-    <p class="tee__spec fade">サイズ：<span data-cfg="tshirtSizes"></span><span data-cfg-block="tshirtShipping"><br>発送：<span data-cfg="tshirtShipping"></span></span></p>
+<!-- ============ 中身の帯 ============ -->
+<div class="band">
+  <img src="img/band-living.jpg" alt="光の入るリビングを歩く修一" loading="lazy">
+  <div class="band__text fade">
+    <p class="band__big">福袋の中身は、<br class="sp">この4つ！</p>
+    <p>どれも、おまけではありません。<br>ひとつずつが、四つの縁起物です。</p>
+  </div>
+</div>
+
+<!-- ============ 中身：Day風 ============ -->
+<section class="items" id="contents">
+  <div class="items__label fade"><span class="items__en">lucky</span><span class="items__num">04</span><span class="script">Four lucky items</span></div>
+
+  <div class="items__list">
+    <div class="item fade">
+      <figure class="item__photo"><img src="img/house.jpg" alt="夢だった家の庭で、ウッドデッキに寝ころぶななえ" loading="lazy"></figure>
+      <div class="item__body">
+        <p class="item__head"><span class="item__badge">壱</span>夫婦で夢を叶える、<br>のむら家の舞台裏</p>
+        <p>夫婦で事業をつくり、夢だった家を建てるまで。私たちが何を考え、どんな選択をしてきたのか。完成した結果ではなく、その舞台裏をお話しします。</p>
+      </div>
+    </div>
+    <div class="item item--rev fade">
+      <figure class="item__photo"><img src="img/sns.jpg" alt="庭でパソコンをのぞきこむ、のむら夫婦" loading="lazy"></figure>
+      <div class="item__body">
+        <p class="item__head"><span class="item__badge">弐</span>自分の物語が届く、<br>売れる発信のつくり方</p>
+        <p>Instagramを1年で4万人伸ばしてきた実践から。フォロワーを増やす小技ではなく、自分という存在が指名されるための、世界観と言葉と戦略の話です。</p>
+      </div>
+    </div>
+    <div class="item fade">
+      <figure class="item__photo"><img src="img/event.jpg" alt="ここらぼ望年会のステージに立つ、のむら夫婦" loading="lazy"></figure>
+      <div class="item__body">
+        <p class="item__head"><span class="item__badge">参</span>何度でもシンカできる！<br>おかわり放題</p>
+        <p>二日間の講義は、あとから何度でも見返せます（<span data-cfg="archiveLimit"></span>）。聞いて終わりにせず、2回目、3回目で、自分の人生とビジネスに落とし込んでください。</p>
+      </div>
+    </div>
+    <div class="item item--rev fade">
+      <figure class="item__photo item__photo--tee"><img src="img/tee.jpg" alt="DEKIRU Tシャツ（平置き）" loading="lazy"></figure>
+      <div class="item__body">
+        <p class="item__head"><span class="item__badge">肆</span>くせつよ名言Tシャツ<br>「DEKIRU」</p>
+        <p>講義で感じたことは、日常に戻ると意外とすぐに忘れてしまう。だから、着られる形にしました。朝、袖を通すたびに「あ、私、できるんだった」と思い出す、着るセルフコーチングです。</p>
+        <p class="item__spec">サイズ：<span data-cfg="tshirtSizes"></span><span data-cfg-block="tshirtShipping"><br>発送：<span data-cfg="tshirtShipping"></span></span></p>
+      </div>
+    </div>
   </div>
 </section>
 
-<!-- ============ 05 のむら ななえ ============ -->
-<section class="profile">
-  <div class="profile__photo ph fade" data-label="写真：夫婦のポートレート"><img src="img/profile.jpg" alt="自宅のリビングでくつろぐ、のむら ななえ" loading="lazy"></div>
-  <div class="profile__body">
-    <p class="head__en fade"><svg class="ume-mark"><use href="#ume"/></svg>Profile</p>
-    <h2 class="profile__name fade">のむら ななえ</h2>
-    <p class="profile__role fade">株式会社ここふる 代表<br>ライフコーチ・ビジネスコーチ・デザイナー</p>
-    <p class="fade">北海道旭川出身。夫の修一と会社を経営しながら、二人の息子を育てています。</p>
-    <p class="fade">主婦から起業して、最初の売上は1,500円。そこから、在り方とビジネス、発信とブランディングを磨き続けてきました。</p>
-    <p class="fade">「可能性しかない」は、きれいごとではなく、私自身が通ってきた道です。</p>
-    <ul class="profile__facts fade">
-      <li><b>1,000</b>人以上<span>累計コーチング</span></li>
-      <li><b>800</b>人以上<span>単独セミナー</span></li>
-      <li><b>4</b>万人<span>Instagram 1年間のフォロワー増</span></li>
-      <li><b>6:30</b><span>Voicy 毎朝配信</span></li>
+<!-- ============ こんなときに ============ -->
+<section class="for">
+  <img class="for__bg" src="img/band-house.jpg" alt="" loading="lazy">
+  <div class="for__inner">
+    <p class="for__title fade">こんなときに、<br>福袋を開けてください。</p>
+    <ul class="for__list">
+      <li class="fade">毎年「今年こそ」と<br>書いている</li>
+      <li class="fade">好きなことで<br>売上をつくりたい</li>
+      <li class="fade">自分らしい発信を<br>見つけたい</li>
+      <li class="fade">仕事も家族も<br>大切にしたい</li>
+      <li class="fade">2027年は<br>できる自分で<br>生きてみたい</li>
     </ul>
+    <p class="for__last fade">起業していても、していなくても。<br>人生をもっと面白くしたい方なら、<br>どなたでも。</p>
   </div>
 </section>
 
-<!-- ============ 暮らしの写真集 ============ -->
-<section class="gallery">
-  <div class="head fade">
-    <p class="head__en">Days</p>
-    <h2 class="head__ja">暮らしの中に、<br class="sp">仕事がある。</h2>
-  </div>
-  <div class="gallery__grid">
-    <figure class="g g--a fade"><img src="img/gal-branch.jpg" alt="庭で過ごす、のむら夫婦" loading="lazy"></figure>
-    <figure class="g g--b fade"><img src="img/gal-kitchen.jpg" alt="キッチンカウンターで仕事をする修一" loading="lazy"><figcaption>キッチンも、オフィスになる。</figcaption></figure>
-    <figure class="g g--c fade"><img src="img/goodok.jpg" alt="壁に飾った「GOOD.」と「OK」のポスター" loading="lazy"><figcaption>壁には、GOOD. と OK。</figcaption></figure>
-    <figure class="g g--d fade"><img src="img/gal-tea.jpg" alt="ウッドデッキであたたかい飲みものを飲むななえ" loading="lazy"><figcaption>あたたかい一杯から、一日が始まる。</figcaption></figure>
-    <figure class="g g--e fade"><img src="img/gal-group.jpg" alt="家の前に集まった、ここらぼの仲間たち" loading="lazy"><figcaption>気づけば、人が集まってくる庭。</figcaption></figure>
-    <figure class="g g--f fade"><img src="img/gal-walk.jpg" alt="光の入るリビングを歩く修一" loading="lazy"></figure>
-  </div>
-</section>
-
-<!-- 写真の余白 -->
-<div class="band fade"><img src="img/door.jpg" alt="NOMURAの表札がかかる玄関" loading="lazy"></div>
-
-<!-- ============ 06 開催概要・申し込み ============ -->
+<!-- ============ 開催概要・申し込み ============ -->
 <section class="apply" id="apply">
-  <div class="head fade">
-    <p class="head__en"><svg class="ume-mark"><use href="#ume"/></svg>Entry</p>
-    <h2 class="head__ja">2027年の福袋を、<br class="sp">受け取ってください。</h2>
-  </div>
+  <div class="apply__inner">
+    <p class="apply__en fade">Entry</p>
+    <p class="apply__catch fade">2027年の福袋を、<br>受け取ってください。</p>
+    <p class="apply__daikichi fade"><span>大吉</span></p>
+    <p class="apply__name fade"><span data-cfg="campaign"></span><br><b data-cfg="mainName"></b></p>
 
-  <div class="apply__box fade">
-    <p class="apply__name"><span data-cfg="campaign"></span></p>
-    <p class="apply__bag"><span class="apply__ume"><svg><use href="#ume"/></svg><b>大吉</b></span>福袋</p>
-    <p class="apply__price"><span data-cfg="mainPrice" data-format="yen"></span><small>円</small></p>
-    <p class="apply__tax" data-cfg="mainPriceNote"></p>
-    <p class="apply__goro">1（い）5（こ）4（よ）3（み）0（らい）<br>いこうよ、みらい。</p>
-
-    <dl class="spec">
-      <div><dt>中身</dt><dd>のむら家の舞台裏／売れる発信のつくり方／おかわり放題（アーカイブ）／DEKIRU Tシャツ</dd></div>
-      <div><dt>講義日</dt><dd><span data-cfg="day1"></span>・<span data-cfg="day2"></span><br><span data-cfg="time"></span></dd></div>
-      <div><dt>開催方法</dt><dd data-cfg="place"></dd></div>
-      <div data-cfg-block="archiveLimit"><dt>アーカイブ</dt><dd data-cfg="archiveLimit"></dd></div>
-      <div><dt>Tシャツ</dt><dd><span data-cfg="tshirtSizes"></span>から選べます</dd></div>
-      <div><dt>お支払い</dt><dd data-cfg="payment"></dd></div>
-      <div><dt>販売期間</dt><dd><span data-cfg="saleStart"></span> 〜 <span data-cfg="saleEnd"></span></dd></div>
+    <dl class="info">
+      <dt class="fade">福袋の中身</dt>
+      <dd class="fade">のむら家の舞台裏<br>売れる発信のつくり方<br>おかわり放題（アーカイブ）<br>DEKIRU Tシャツ</dd>
+      <dt class="fade">講義日</dt>
+      <dd class="fade"><span data-cfg="day1"></span>・<span data-cfg="day2"></span><br><span data-cfg="time"></span></dd>
+      <dt class="fade">開催方法</dt>
+      <dd class="fade" data-cfg="place"></dd>
+      <dt class="fade" data-cfg-block="archiveLimit">アーカイブ</dt>
+      <dd class="fade" data-cfg-block="archiveLimit"><span data-cfg="archiveLimit"></span></dd>
+      <dt class="fade">Tシャツ</dt>
+      <dd class="fade"><span data-cfg="tshirtSizes"></span><span data-cfg-block="tshirtShipping"><br><span data-cfg="tshirtShipping"></span></span></dd>
+      <dt class="fade">販売期間</dt>
+      <dd class="fade"><span data-cfg="saleStart"></span> 〜 <span data-cfg="saleEnd"></span></dd>
+      <dt class="fade">お支払い</dt>
+      <dd class="fade" data-cfg="payment"></dd>
+      <dt class="fade">価格</dt>
+      <dd class="fade"><span class="apply__price"><span data-cfg="mainPrice" data-format="yen"></span>円</span><br><span data-cfg="mainPriceNote"></span><br>1（い）5（こ）4（よ）3（み）0（らい）<br>いこうよ、みらい。</dd>
     </dl>
 
-    <a class="btn btn--main" data-href="mainUrl" href="#">可能性しかない！福袋を申し込む</a>
+    <a class="btn fade" data-href="mainUrl" href="#">可能性しかない！福袋を申し込む</a>
     <p class="apply__note">決済ページ（MOSH）に移動します</p>
   </div>
 </section>
 
-<!-- ============ 07 一粒万倍福袋 ============ -->
+<!-- ============ 特上 一粒万倍福袋 ============ -->
 <section class="premium" id="premium">
-  <div class="premium__inner">
-    <p class="premium__limit fade"><span data-cfg="premiumLabel"></span></p>
-    <h2 class="premium__title fade" data-cfg="premiumName"></h2>
-    <p class="premium__lead fade">一粒の種が、万倍に実る。<br>のむら夫婦が、あなたの2027年に直接まきにいく、特上の縁起物です。</p>
+  <div class="apply__inner">
+    <p class="apply__en fade">Special</p>
+    <p class="premium__label fade"><span data-cfg="premiumLabel"></span></p>
+    <p class="apply__name fade"><b data-cfg="premiumName"></b></p>
+    <p class="premium__lead fade">一粒の種が、万倍に実る。<br>のむら夫婦が、あなたの2027年に<br>直接まきにいく、特上の縁起物です。</p>
 
-    <div class="premium__steps">
-      <div class="step fade">
-        <p class="step__head"><span>一</span>種をまく</p>
-        <ul>
-          <li><span data-cfg="mainName"></span>の中身すべて</li>
-          <li>事前相談シート</li>
-          <li>BUSINESS COMPASS（事前課題）</li>
-        </ul>
-      </div>
-      <div class="step fade">
-        <p class="step__head"><span>二</span>育てる</p>
-        <p class="step__main">のむら夫婦との<br>3時間 個別セッション</p>
-        <ul>
-          <li>家庭と仕事、夫婦のこと</li>
-          <li>お金と収支</li>
-          <li>マーケティングの一本道の動線</li>
-          <li>のむら ななえによる<br>コンセプトブランディング</li>
-        </ul>
-        <p class="step__note">オンライン／2月中に日程を調整します</p>
-      </div>
-      <div class="step fade">
-        <p class="step__head"><span>三</span>実る</p>
-        <ul>
-          <li>オリジナルのパワーストーン</li>
-          <li>サイン入り「DEKIRU」Tシャツ</li>
-          <li>のむら ななえ 書籍のサイン本</li>
-          <li>ななえの私物から、ひとつ贈りもの<small>お名前やご相談内容をうかがって、私が選びます。何が届くかは、お楽しみに。</small></li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="premium__price fade">
-      <p class="premium__yen"><span data-cfg="premiumPrice" data-format="yen"></span><small>円</small></p>
-      <p class="premium__tax">税込・先着順</p>
-      <p class="premium__goro">「一」が並ぶ、はじまりの数字。</p>
-    </div>
-    <p class="premium__cap fade" data-cfg="premiumCapNote"></p>
-    <p class="premium__rule fade"><span data-cfg="mainName"></span>と<span data-cfg="premiumName"></span>は、どちらか一方をお選びください。</p>
-    <a class="btn btn--line fade" data-href="premiumUrl" href="#">一粒万倍福袋を申し込む</a>
+    <dl class="info">
+      <dt class="fade">一　種をまく</dt>
+      <dd class="fade"><span data-cfg="mainName"></span>の中身すべて<br>事前相談シート<br>BUSINESS COMPASS（事前課題）</dd>
+      <dt class="fade">二　育てる</dt>
+      <dd class="fade">のむら夫婦との 3時間 個別セッション<br><small>家庭と仕事、夫婦のこと／お金と収支<br>マーケティングの一本道の動線<br>のむら ななえによるコンセプトブランディング<br>オンライン・2月中に日程を調整します</small></dd>
+      <dt class="fade">三　実る</dt>
+      <dd class="fade">オリジナルのパワーストーン<br>サイン入り「DEKIRU」Tシャツ<br>のむら ななえ 書籍のサイン本<br>ななえの私物から、ひとつ贈りもの<br><small>お名前やご相談内容をうかがって、私が選びます。<br>何が届くかは、お楽しみに。</small></dd>
+      <dt class="fade">価格</dt>
+      <dd class="fade"><span class="apply__price"><span data-cfg="premiumPrice" data-format="yen"></span>円</span><br>税込・先着順<br>「一」が並ぶ、はじまりの数字。</dd>
+    </dl>
+    <p class="apply__note fade"><span data-cfg="premiumCapNote"></span><br><span data-cfg="mainName"></span>と<span data-cfg="premiumName"></span>は、どちらか一方をお選びください。</p>
+    <a class="btn fade" data-href="premiumUrl" href="#">一粒万倍福袋を申し込む</a>
   </div>
 </section>
 
-<!-- ============ 08 よくある質問 ============ -->
+<!-- ============ よくある質問 ============ -->
 <section class="faq">
-  <div class="head fade">
-    <p class="head__en"><svg class="ume-mark"><use href="#ume"/></svg>Q&amp;A</p>
-    <h2 class="head__ja">よくあるご質問</h2>
-  </div>
+  <p class="faq__title fade">よくあるご質問<span class="script">Questions</span></p>
   <dl class="faq__list">
     <div class="faq__item fade"><dt>ここらぼメンバーではなくても参加できますか？</dt><dd>はい、どなたでも参加できます。のむら ななえの講義が初めての方も大歓迎です。</dd></div>
     <div class="faq__item fade"><dt>起業していなくても参加できますか？</dt><dd>はい。人生をもっと面白くしたい方なら、お仕事の有無は関係ありません。</dd></div>
@@ -238,27 +231,40 @@
   </dl>
 </section>
 
-<!-- ============ 09 最後のメッセージ ============ -->
-<section class="closing">
-  <div class="closing__inner">
-    <p class="fade">福袋は、開けるまで中身がわからないから、わくわくする。</p>
-    <p class="fade">2027年も、たぶん同じです。<br>何が起きるかは、まだ誰にもわからない。</p>
-    <p class="fade">でも、ひとつだけ言えます。<br>あなたには、可能性しかない。</p>
-    <figure class="closing__cats fade"><img src="img/cats.jpg" alt="寄り添って眠る、のむら家の猫たち" loading="lazy"><figcaption>のむら家の猫たちより。</figcaption></figure>
-    <p class="closing__big fade">今年は、どんな景色を<br>見にいこうか。</p>
-    <a class="btn btn--main fade" data-href="mainUrl" href="#">可能性しかない！福袋を申し込む</a>
+<!-- ============ 最後のメッセージ ============ -->
+<section class="tp closing">
+  <figure class="tp__photo tp__photo--left fade"><img src="img/gal-walk.jpg" alt="光の入るリビングを歩く修一" loading="lazy"></figure>
+  <div class="tp__text fade">
+    <p>福袋は、開けるまで中身がわからないから、<br>わくわくする。</p>
+    <p>2027年も、たぶん同じです。<br>何が起きるかは、まだ誰にもわからない。</p>
+    <p><b>でも、ひとつだけ言えます。<br>あなたには、可能性しかない。</b></p>
+    <figure class="cats"><img src="img/cats.jpg" alt="寄り添って眠る、のむら家の猫たち" loading="lazy"><figcaption>のむら家の猫たちより。</figcaption></figure>
   </div>
 </section>
+
+<div class="last">
+  <picture>
+    <source media="(min-width: 900px)" srcset="img/fv-wide.jpg">
+    <img src="img/fv-couple.jpg" alt="" loading="lazy">
+  </picture>
+  <div class="last__shade"></div>
+  <p class="fv__en fv__en--bottom" aria-hidden="true">SHIKA NAI</p>
+  <div class="last__text">
+    <p class="last__big fade">今年は、どんな景色を<br>見にいこうか。</p>
+    <p class="script fade">Let's go, future</p>
+    <a class="btn btn--line fade" data-href="mainUrl" href="#">可能性しかない！福袋を申し込む</a>
+  </div>
+</div>
 
 </main>
 
 <footer class="footer">
+  <p class="footer__links"><a data-href="lawUrl" href="#">特定商取引法に基づく表記</a><a data-href="privacyUrl" href="#">プライバシーポリシー</a></p>
   <p class="footer__brand">Produced by ここふる</p>
-  <p><a data-href="lawUrl" href="#">特定商取引法に基づく表記</a><a data-href="privacyUrl" href="#">プライバシーポリシー</a></p>
   <p>© のむら ななえ</p>
 </footer>
 
-<a class="sticky" id="sticky" href="#apply">福袋を申し込む<span data-cfg="mainPrice" data-format="yen"></span>円</a>
+<a class="sticky" id="sticky" href="#apply">福袋を申し込む　<span data-cfg="mainPrice" data-format="yen"></span>円</a>
 
 <script src="script.js"></script>
 </body>
