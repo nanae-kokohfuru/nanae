@@ -245,3 +245,29 @@ body,.contents,.tee,.apply,.closing{background-image:var(--paper-tex)}
 /* 玄関の写真の帯 */
 .band{height:clamp(320px,56vw,640px);overflow:hidden}
 .band img{width:100%;height:100%;object-fit:cover;object-position:60% 30%}
+
+/* ---------- 暮らしの写真集 ---------- */
+.gallery__grid{max-width:var(--wrap);margin:0 auto;display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.g{margin:0}
+.g img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block}
+.g figcaption{font-family:var(--mincho);font-size:13px;color:var(--ink-soft);margin-top:10px;letter-spacing:.08em}
+.g--a,.g--e{grid-column:1/-1}
+.g--a img{aspect-ratio:4/5}
+.g--e img{aspect-ratio:4/5}
+.g--c img{aspect-ratio:1/1}
+@media(min-width:768px){
+  .gallery__grid{grid-template-columns:repeat(12,1fr);gap:28px;align-items:start}
+  .g--a{grid-column:1/8;grid-row:1/3}
+  .g--b{grid-column:9/13;margin-top:80px}
+  .g--c{grid-column:9/12}
+  .g--d{grid-column:2/6;margin-top:40px}
+  .g--e{grid-column:7/13;margin-top:32px}
+  .g--f{grid-column:1/5;margin-top:-120px}
+  .g--a img{aspect-ratio:3/4}
+}
+/* 最後にそっと、猫 */
+.closing__cats{width:160px;margin:3.6em 0 0}
+.closing__cats img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:50%}
+.closing__cats figcaption{font-size:12px;color:var(--ink-soft);margin-top:8px;letter-spacing:.1em}
+.closing__cats+.closing__big{margin-top:1.4em!important}
+.tee__photo img{object-fit:contain;background:#efe9e0}
