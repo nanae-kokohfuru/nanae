@@ -460,3 +460,9 @@ b{font-weight:700}
 .fv__badge,.fv__badge-main,.fv__badge-date{text-shadow:none!important}
 .fv__online{margin-left:.35em}
 @media (max-width:899px){ .fv picture{margin-top:-285px} .fv__ume--1{top:200px!important} }
+/* 囲みは1つだけ：問いは括弧だけ、突破口の帯は森に合わせたうすいカーキ */
+.fv__q{gap:4px!important}
+.fv__q span{border:0!important;background:none!important;padding:0!important;font-size:14px!important}
+.fv__q span::before{content:'「'}
+.fv__q span::after{content:'」'}
+.fv__lead>span{background:rgba(104,108,72,.34)!important;-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);text-shadow:0 1px 3px rgba(0,0,0,.35)!important}
