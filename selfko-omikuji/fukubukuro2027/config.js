@@ -35,7 +35,7 @@ window.LP_CONFIG = {
   premiumPrice: 111111,
   premiumLabel: '特上',
   premiumCapNote: '個別セッションの枠に限りがあるため、上限に達した時点で受付を終了します。受付は販売期間内のみです。',
-  premiumUrl: '',                    // MOSHの購入URL、または申込フォームURL
+  premiumUrl: '',                    // MOSHの購入URL（MOSH側の在庫数は5。LPには個数を出さない）
 
   // フッター
   lawUrl: '',                        // 特定商取引法に基づく表記
