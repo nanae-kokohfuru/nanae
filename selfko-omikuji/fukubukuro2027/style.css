@@ -19,12 +19,12 @@
 }
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-body{margin:0;background:#fff;color:var(--ink);font-family:var(--serif);font-size:14px;line-height:2.2;letter-spacing:.08em;-webkit-font-smoothing:antialiased}
+body{margin:0;background:#fff;color:var(--ink);font-family:var(--serif);font-weight:500;font-size:14px;line-height:2.2;letter-spacing:.08em;-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%}
 figure,p,dl,dd,ul{margin:0;padding:0}
 ul{list-style:none}
 a{color:inherit}
-b{font-weight:600}
+b{font-weight:700}
 .sp{display:inline}
 @media (min-width:900px){ .sp{display:none} body{font-size:15px} }
 
@@ -39,19 +39,19 @@ b{font-weight:600}
 .fv{position:relative;height:100svh;min-height:600px;max-height:1000px;overflow:hidden;color:#fff}
 .fv picture,.fv__bg{position:absolute;inset:0;width:100%;height:100%}
 .fv__bg{object-fit:cover;object-position:50% 70%;animation:fvZoom 14s ease-out both}
-@media (max-width:899px){.fv__bg,.last picture img{object-position:22% 78%}}
+@media (max-width:899px){.fv__bg{object-position:40% 50%}.last picture img{object-position:22% 78%}}
 @keyframes fvZoom{from{transform:scale(1.06)}to{transform:scale(1)}}
 .fv__shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,24,20,.2) 0%,rgba(30,24,20,.08) 35%,rgba(30,24,20,.3) 100%)}
 .fv__en{position:absolute;margin:0;font-family:var(--en);font-weight:300;color:rgba(255,255,255,.8);letter-spacing:.06em;line-height:.9;white-space:nowrap;pointer-events:none;font-size:clamp(56px,16vw,190px)}
 .fv__en--top{top:3%;left:-.04em}
 .fv__en--bottom{bottom:-.1em;right:-.04em}
-.fv__center{position:absolute;left:0;right:0;top:42%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:18px;padding:0 6px}
+.fv__center{position:absolute;left:0;right:0;top:40%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:18px;padding:0 6px}
 .fv__ja{text-align:center;text-shadow:0 0 14px rgba(0,0,0,.45),0 0 2px rgba(0,0,0,.3);padding:18px 20px;background:radial-gradient(ellipse at center,rgba(30,22,16,.42) 0%,rgba(30,22,16,.22) 50%,transparent 72%)}
 .fv__thanks{font-size:11px;letter-spacing:.16em;margin-bottom:6px}
 .fv__catch{font-size:clamp(18px,5vw,32px);letter-spacing:.1em;white-space:nowrap;line-height:1.7;font-weight:500;margin:10px 0 10px}
 .fv__lead{font-size:clamp(13px,3.6vw,17px);letter-spacing:.12em;line-height:1.9}
 .fv__lead b{font-weight:600;font-size:1.12em}
-.fv__badge{display:inline-block;margin-top:14px;padding:5px 18px;border:1px solid rgba(232,215,168,.95);box-shadow:inset 0 0 0 2px rgba(194,90,63,.85),inset 0 0 0 3px rgba(232,215,168,.7);font-size:12px;letter-spacing:.2em;text-shadow:none;background:rgba(194,90,63,.85)}
+.fv__badge{display:inline-block;margin-top:16px;padding:7px 20px;background:var(--foil);color:#3d2c10;font-size:12.5px;font-weight:600;letter-spacing:.2em;text-shadow:0 1px 0 rgba(255,255,255,.45);box-shadow:inset 0 0 0 3px rgba(255,255,255,.0),inset 0 0 0 1px rgba(255,255,255,.55),0 6px 16px -6px rgba(0,0,0,.45)}
 
 /* 掛け札 */
 .tag{position:relative;width:150px;background:var(--tag);color:var(--ink);padding:34px 0 16px;text-align:center;box-shadow:0 14px 30px -12px rgba(30,20,10,.45);animation:tagSwing 3.2s ease-out both;transform-origin:50% -60px}
@@ -284,3 +284,19 @@ b{font-weight:600}
 .item__catch{font-size:15px;color:var(--accent);letter-spacing:.12em;margin-bottom:6px}
 .for__big{display:block;font-size:18px;letter-spacing:.16em;margin-bottom:16px}
 .fv__badge-sep{margin:0 .4em;opacity:.7}
+
+/* ---------- 文字に少しだけ太さと立体感 ---------- */
+.fv__ja{text-shadow:0 1px 1px rgba(0,0,0,.35),0 2px 10px rgba(0,0,0,.4)!important}
+.fv__catch{font-weight:700!important;text-shadow:0 1px 0 rgba(0,0,0,.25),0 2px 2px rgba(0,0,0,.25),0 4px 18px rgba(0,0,0,.45)}
+.fv__lead,.fv__thanks{font-weight:600}
+.fv__en{font-weight:400!important;text-shadow:0 2px 14px rgba(0,0,0,.18)}
+.tag__t1{font-weight:600}
+.tag__t2{font-weight:700!important;text-shadow:0 1px 0 rgba(255,255,255,.8),0 2px 3px rgba(120,40,20,.18)}
+.tag{box-shadow:0 2px 0 rgba(0,0,0,.04),0 18px 36px -14px rgba(30,20,10,.55)!important}
+.band__big,.last__big,.apply__name b,.for__title{font-weight:600}
+.band__text,.last__text,.for__inner{text-shadow:0 1px 1px rgba(0,0,0,.3),0 2px 12px rgba(0,0,0,.35)}
+@media (max-width:899px){
+  .fv__lead{font-size:12.5px;letter-spacing:.06em;white-space:nowrap}
+  .fv__ja{padding:12px 10px}
+  .fv__catch{margin:6px 0}
+}
