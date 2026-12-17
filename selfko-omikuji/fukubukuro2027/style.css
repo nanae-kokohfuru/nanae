@@ -466,3 +466,22 @@ b{font-weight:700}
 .fv__q span::before{content:'「'}
 .fv__q span::after{content:'」'}
 .fv__lead>span{background:rgba(104,108,72,.34)!important;-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);text-shadow:0 1px 3px rgba(0,0,0,.35)!important}
+
+/* ---------- 4行をギュッと：キャッチだけ目立たせ、問いと突破口はセット ---------- */
+.fv__thanks{margin:0!important}
+.fv__catch--img{margin:12px 0 16px!important;line-height:0}
+.fv__catch--img img{display:block;width:330px;max-width:90vw;height:auto;margin:0 auto;filter:drop-shadow(0 1px 1px rgba(0,0,0,.4)) drop-shadow(0 3px 12px rgba(0,0,0,.45))}
+.fv__q{margin:0 0 6px!important;line-height:1.4}
+.fv__lead>span{padding:1px 14px!important;line-height:1.75;background:rgba(104,108,72,.2)!important;border:0!important;position:relative}
+.fv__lead>span::before,.fv__lead>span::after{content:'';position:absolute;left:0;right:0;height:1px;background:linear-gradient(90deg,rgba(246,227,168,0),#f6e3a8 15%,#fffbea 50%,#f6e3a8 85%,rgba(246,227,168,0));background-size:200% 100%;box-shadow:0 0 6px rgba(255,236,180,.6);animation:kira 4s linear infinite}
+.fv__lead>span::before{top:0}
+.fv__lead>span::after{bottom:0}
+.kira{background:linear-gradient(110deg,#f0d48a 0%,#fffbe8 16%,#f0d48a 32%,#fff3c4 55%,#e2bd68 100%)!important;background-size:260% 100%!important;-webkit-background-clip:text!important;background-clip:text!important;filter:drop-shadow(0 1px 1px rgba(0,0,0,.55)) drop-shadow(0 0 8px rgba(255,236,170,.65))!important}
+
+/* ---------- 金の札：もっと透かす、講義＋Tシャツ6：日付4 ---------- */
+.fv__badge{background:linear-gradient(120deg,rgba(184,149,90,.72) 0%,rgba(233,214,162,.72) 30%,rgba(199,168,104,.72) 50%,rgba(242,228,186,.72) 72%,rgba(184,149,90,.72) 100%)!important;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.fv__badge-main{font-size:15.5px!important;letter-spacing:.1em!important}
+.fv__badge-date{font-size:11px!important;letter-spacing:.06em!important}
+.fv__online{margin-left:.5em!important;letter-spacing:.12em}
+.fv__badge-main{font-size:14.5px!important;letter-spacing:.05em!important}
+.fv__badge-date{font-size:10.5px!important}
