@@ -25,7 +25,7 @@ window.LP_CONFIG = {
 
   // Tシャツ
   tshirtSizes: 'レディース M・L／メンズ M・L',
-  tshirtShipping: null,              // 例：'2027年1月下旬に発送予定'
+  tshirtShipping: '2月上旬より順次発送',
   tshirtOnly: null,                  // 例：'Tシャツは福袋の中身としてのみお届けします。単品販売はありません。'
 
   payment: 'クレジットカード',

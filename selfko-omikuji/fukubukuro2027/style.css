@@ -224,3 +224,9 @@ body,.contents,.tee,.apply,.closing{background-image:var(--paper-tex)}
 .premium__rule{margin-top:8px}
 .btn--line{background:#fbf3e6;color:var(--shu-deep);border:0}
 .btn--line:hover{background:#fff;color:var(--shu-deep)}
+
+/* 仮写真（本物の写真が届いたら img のファイルを差し替えるだけでOK） */
+.ph{overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover}
+.ph:has(img)::after{display:none}
+.tee__photo img{object-position:center 30%}
