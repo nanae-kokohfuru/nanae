@@ -183,3 +183,44 @@ section{padding:clamp(88px,12vw,160px) 28px}
 /* 数字は「1」がローマ数字に見えないよう、ライニング数字に */
 .apply__price,.premium__yen,.profile__facts b,.item__no,.sticky span,.head__ja .num{font-variant-numeric:lining-nums}
 @media(max-width:767px){.btn{font-size:15px;letter-spacing:.06em;padding:20px 12px}}
+
+/* ======================================================
+   お正月の空気（朱・梅・紙）
+   朱は「初日の出」「梅」「特上」だけに使い、面で塗るのは一粒万倍だけ
+   ====================================================== */
+:root{
+  --shu:#c4472d;
+  --shu-deep:#ad3b25;
+  --paper-tex:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .3 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+body,.contents,.tee,.apply,.closing{background-image:var(--paper-tex)}
+
+/* 初日の出 */
+.fv__sun{width:96px;height:96px;border-radius:50%;background:var(--shu);color:#fbf3e6;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--mincho);line-height:1.3;margin-bottom:28px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.fv__sun span:first-child{font-size:15px;letter-spacing:.3em;padding-left:.3em}
+.fv__sun span:last-child{font-family:var(--en);font-size:14px;letter-spacing:.14em;font-variant-numeric:lining-nums}
+@media(max-width:767px){.fv__sun{width:76px;height:76px;margin-bottom:20px}.fv__sun span:first-child{font-size:13px}.fv__sun span:last-child{font-size:12px}}
+
+/* 見出しの小さな梅 */
+.ume-mark{width:13px;height:13px;fill:var(--shu);vertical-align:-1px;margin-right:10px}
+.head__en{display:flex;align-items:center}
+.premium .ume-mark{fill:#fbf3e6}
+
+/* 大吉の梅判 */
+.apply__bag{font-family:var(--mincho);font-size:clamp(30px,4vw,40px);font-weight:700;letter-spacing:.2em;display:flex;align-items:center;gap:6px;margin-top:10px}
+.apply__ume{position:relative;width:86px;height:86px;display:inline-grid;place-items:center}
+.apply__ume svg{position:absolute;inset:0;width:100%;height:100%;fill:var(--shu)}
+.apply__ume b{position:relative;color:#fbf3e6;font-size:24px;letter-spacing:.08em;padding-left:.08em}
+.apply__name{font-size:14px;color:var(--ink-soft)}
+.apply__goro{color:var(--shu)}
+
+/* 特上 一粒万倍福袋：朱のポチ袋のように */
+.premium{background:var(--shu) var(--paper-tex);color:#fbf3e6}
+.premium__limit{border-color:rgba(251,243,230,.7);font-family:var(--mincho);font-size:16px;letter-spacing:.6em;padding:6px 10px 6px 18px}
+.premium__steps,.step{border-color:rgba(251,243,230,.35)!important}
+.step__head span{color:#fbf3e6;opacity:.75}
+.step li small,.step__note,.premium__tax,.premium__rule,.premium__cap{color:rgba(251,243,230,.78)}
+.premium__cap{font-size:13px;margin-top:20px}
+.premium__rule{margin-top:8px}
+.btn--line{background:#fbf3e6;color:var(--shu-deep);border:0}
+.btn--line:hover{background:#fff;color:var(--shu-deep)}

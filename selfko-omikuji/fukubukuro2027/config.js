@@ -33,7 +33,8 @@ window.LP_CONFIG = {
   // 上位の福袋
   premiumName: '一粒万倍福袋',
   premiumPrice: 111111,
-  premiumLimit: '限定1袋・先着順',
+  premiumLabel: '特上',
+  premiumCapNote: '個別セッションの枠に限りがあるため、上限に達した時点で受付を終了します。受付は販売期間内のみです。',
   premiumUrl: '',                    // MOSHの購入URL、または申込フォームURL
 
   // フッター

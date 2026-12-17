@@ -13,6 +13,11 @@
 <script src="config.js"></script>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="ume" viewBox="0 0 100 100">
+    <circle cx="50" cy="24" r="22"/><circle cx="74.7" cy="42" r="22"/><circle cx="65.3" cy="71" r="22"/><circle cx="34.7" cy="71" r="22"/><circle cx="25.3" cy="42" r="22"/><circle cx="50" cy="50" r="24"/>
+  </symbol>
+</svg>
 
 <!-- ============ 01 ファーストビュー ============ -->
 <header class="fv">
@@ -23,6 +28,7 @@
   <div class="fv__veil"></div>
 
   <div class="fv__copy">
+    <div class="fv__sun" aria-hidden="true"><span>初春</span><span>2027</span></div>
     <p class="fv__thanks">Instagram 5万人フォロワー突破<br>ありがとう記念</p>
     <h1 class="fv__title">可能性しかない！<br><span>福袋</span></h1>
     <p class="fv__lead">2027年、<br>できる自分で生きていく。</p>
@@ -40,7 +46,7 @@
 <!-- ============ 02 福袋の中身 ============ -->
 <section class="contents" id="contents">
   <div class="head fade">
-    <p class="head__en">What's inside</p>
+    <p class="head__en"><svg class="ume-mark"><use href="#ume"/></svg>四つの縁起物</p>
     <h2 class="head__ja">福袋の中身は、この<span class="num">4</span>つ！</h2>
   </div>
 
@@ -76,7 +82,7 @@
 <section class="letter">
   <div class="letter__photo ph fade" data-label="写真：ななえさんの自然な笑顔"></div>
   <div class="letter__body">
-    <p class="head__en fade">Why</p>
+    <p class="head__en fade"><svg class="ume-mark"><use href="#ume"/></svg>Why</p>
     <h2 class="letter__title fade">ありがとうを、<br>ただのありがとうで<br>終わらせたくなかった。</h2>
     <p class="fade">2026年は、私たち夫婦にとって挑戦の一年でした。夢だった家を建て、Instagramでは、1年で4万人の方と新しく出会いました。</p>
     <p class="fade">その出会いに、ちゃんとお礼がしたい。<br>でも、お礼の言葉を伝えて終わり、というのは、なんだか私らしくない。</p>
@@ -90,7 +96,7 @@
 <section class="tee">
   <div class="tee__photo ph fade" data-label="写真：Tシャツの着用写真"></div>
   <div class="tee__body">
-    <p class="head__en fade">DEKIRU</p>
+    <p class="head__en fade"><svg class="ume-mark"><use href="#ume"/></svg>DEKIRU</p>
     <h2 class="tee__title fade">「あ、私、<br>できるんだった。」</h2>
     <p class="fade">講義で感じたことは、日常に戻ると、意外とすぐに忘れてしまいます。だから、着られる形にしました。</p>
     <p class="fade">朝、袖を通すたびに思い出す。<br>くせつよな名言を、全身で主張する一枚です。</p>
@@ -102,7 +108,7 @@
 <section class="profile">
   <div class="profile__photo ph fade" data-label="写真：夫婦のポートレート"></div>
   <div class="profile__body">
-    <p class="head__en fade">Profile</p>
+    <p class="head__en fade"><svg class="ume-mark"><use href="#ume"/></svg>Profile</p>
     <h2 class="profile__name fade">のむら ななえ</h2>
     <p class="profile__role fade">株式会社ここふる 代表<br>ライフコーチ・ビジネスコーチ・デザイナー</p>
     <p class="fade">北海道旭川出身。夫の修一と会社を経営しながら、二人の息子を育てています。</p>
@@ -120,12 +126,13 @@
 <!-- ============ 06 開催概要・申し込み ============ -->
 <section class="apply" id="apply">
   <div class="head fade">
-    <p class="head__en">Entry</p>
+    <p class="head__en"><svg class="ume-mark"><use href="#ume"/></svg>Entry</p>
     <h2 class="head__ja">2027年の福袋を、<br class="sp">受け取ってください。</h2>
   </div>
 
   <div class="apply__box fade">
-    <p class="apply__name"><span data-cfg="campaign"></span><br><b data-cfg="mainName"></b></p>
+    <p class="apply__name"><span data-cfg="campaign"></span></p>
+    <p class="apply__bag"><span class="apply__ume"><svg><use href="#ume"/></svg><b>大吉</b></span>福袋</p>
     <p class="apply__price"><span data-cfg="mainPrice" data-format="yen"></span><small>円</small></p>
     <p class="apply__tax" data-cfg="mainPriceNote"></p>
     <p class="apply__goro">1（い）5（こ）4（よ）3（み）0（らい）<br>いこうよ、みらい。</p>
@@ -148,9 +155,9 @@
 <!-- ============ 07 一粒万倍福袋 ============ -->
 <section class="premium" id="premium">
   <div class="premium__inner">
-    <p class="premium__limit fade" data-cfg="premiumLimit"></p>
+    <p class="premium__limit fade"><span data-cfg="premiumLabel"></span></p>
     <h2 class="premium__title fade" data-cfg="premiumName"></h2>
-    <p class="premium__lead fade">一粒の種が、万倍に実る。<br>2027年の始まりに、ひと袋だけ。</p>
+    <p class="premium__lead fade">一粒の種が、万倍に実る。<br>のむら夫婦が、あなたの2027年に直接まきにいく、特上の縁起物です。</p>
 
     <div class="premium__steps">
       <div class="step fade">
@@ -185,9 +192,10 @@
 
     <div class="premium__price fade">
       <p class="premium__yen"><span data-cfg="premiumPrice" data-format="yen"></span><small>円</small></p>
-      <p class="premium__tax">税込</p>
+      <p class="premium__tax">税込・先着順</p>
       <p class="premium__goro">「一」が並ぶ、はじまりの数字。</p>
     </div>
+    <p class="premium__cap fade" data-cfg="premiumCapNote"></p>
     <p class="premium__rule fade"><span data-cfg="mainName"></span>と<span data-cfg="premiumName"></span>は、どちらか一方をお選びください。</p>
     <a class="btn btn--line fade" data-href="premiumUrl" href="#">一粒万倍福袋を申し込む</a>
   </div>
@@ -196,7 +204,7 @@
 <!-- ============ 08 よくある質問 ============ -->
 <section class="faq">
   <div class="head fade">
-    <p class="head__en">Q&amp;A</p>
+    <p class="head__en"><svg class="ume-mark"><use href="#ume"/></svg>Q&amp;A</p>
     <h2 class="head__ja">よくあるご質問</h2>
   </div>
   <dl class="faq__list">
