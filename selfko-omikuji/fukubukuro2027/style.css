@@ -49,7 +49,9 @@ b{font-weight:600}
 .fv__ja{text-align:center;text-shadow:0 0 14px rgba(0,0,0,.45),0 0 2px rgba(0,0,0,.3);padding:18px 20px;background:radial-gradient(ellipse at center,rgba(30,22,16,.42) 0%,rgba(30,22,16,.22) 50%,transparent 72%)}
 .fv__thanks{font-size:11px;letter-spacing:.16em;margin-bottom:6px}
 .fv__catch{font-size:clamp(18px,5vw,32px);letter-spacing:.1em;white-space:nowrap;line-height:1.7;font-weight:500;margin:10px 0 10px}
-.fv__lead{font-size:clamp(12.5px,3.4vw,16px);letter-spacing:.12em;line-height:2}
+.fv__lead{font-size:clamp(13px,3.6vw,17px);letter-spacing:.12em;line-height:1.9}
+.fv__lead b{font-weight:600;font-size:1.12em}
+.fv__badge{display:inline-block;margin-top:14px;padding:4px 20px;border:1px solid rgba(232,215,168,.95);font-size:12px;letter-spacing:.3em;text-shadow:none;background:rgba(194,90,63,.85)}
 
 /* 掛け札 */
 .tag{position:relative;width:132px;background:var(--tag);color:var(--ink);padding:34px 0 16px;text-align:center;box-shadow:0 14px 30px -12px rgba(30,20,10,.45);animation:tagSwing 3.2s ease-out both;transform-origin:50% -60px}
@@ -67,9 +69,9 @@ b{font-weight:600}
 .tag__year{margin-top:18px;font-size:10.5px;letter-spacing:.24em;line-height:1.6;color:#9a7b3f}
 .tag__en{font-family:var(--en);font-size:10px;letter-spacing:.26em;color:#9a7b3f;line-height:1.4;margin-top:10px;font-variant-numeric:lining-nums}
 @media (min-width:900px){
-  .fv__center{left:38%;right:auto;top:46%;transform:translate(-50%,-50%);padding:0}
-  .tag{width:180px;padding-top:40px}
-  .tag__t1{font-size:23px}.tag__t2{font-size:42px}
+  .fv__center{left:38%;right:auto;top:43%;transform:translate(-50%,-50%);padding:0;gap:12px}
+  .tag{width:150px;padding-top:36px}
+  .tag__t1{font-size:20px}.tag__t2{font-size:36px}
   .tag__sun{width:62px;height:62px;font-size:13px}
 }
 
@@ -272,3 +274,11 @@ b{font-weight:600}
 .divider::before,.divider::after{content:'';width:70px;height:1px;background:var(--foil)}
 .divider svg{width:16px;height:16px;fill:var(--gold)}
 
+
+/* ---------- LPのあちこちに置く一言 ---------- */
+.aside__big{display:block;font-size:20px;color:var(--ink);letter-spacing:.14em;margin-bottom:18px}
+.corners__head{font-size:19px;letter-spacing:.14em;line-height:1.9;margin-bottom:26px}
+.tp__catch{font-size:21px;letter-spacing:.14em;line-height:1.8;margin-bottom:26px}
+.tp__catch+.small{margin-top:0!important}
+.item__catch{font-size:15px;color:var(--accent);letter-spacing:.12em;margin-bottom:6px}
+.for__big{display:block;font-size:18px;letter-spacing:.16em;margin-bottom:16px}
