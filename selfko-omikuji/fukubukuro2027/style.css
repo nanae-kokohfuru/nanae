@@ -376,3 +376,54 @@ b{font-weight:700}
   .tag__num{font-size:28px}
   .fv__badge{bottom:40px!important}
 }
+
+/* ==========================================================
+   縦FV：写真は写真として見せる（顔・体に文字をのせない）
+   札とコピー → 写真 → 金の札、の順に並べる
+   ========================================================== */
+@media (max-width:899px){
+  .fv{height:auto!important;min-height:0!important;max-height:none!important;padding:14px 0 14px;display:flex;flex-direction:column;align-items:center}
+  .fv__shade{display:none}
+  .fv__center{position:relative!important;inset:auto!important;top:auto!important;transform:none!important;order:1;z-index:2;display:flex;flex-direction:column;align-items:center;gap:10px!important;padding:0!important}
+  .fv picture{position:relative!important;inset:auto!important;top:auto!important;bottom:auto!important;width:100%;height:auto;order:2;z-index:1;margin-top:-200px}
+  .fv__badge{position:relative!important;inset:auto!important;left:auto!important;bottom:auto!important;transform:none!important;order:3;margin-top:10px}
+  /* 文字の後ろだけ、木と壁のトーンを自然に落とす（顔の上までは届かない） */
+  .fv__ja{position:relative}
+  .fv__ja::before{content:'';position:absolute;z-index:-1;left:50%;width:100vw;margin-left:-50vw;top:-34px;bottom:-26px;background:linear-gradient(180deg,rgba(44,32,22,0) 0%,rgba(44,32,22,.42) 26%,rgba(44,32,22,.46) 70%,rgba(44,32,22,0) 100%)}
+  .fv__ume--1{top:230px!important}
+  .fv__ume--2{top:120px!important}
+  .fv__ume--3{top:300px!important}
+}
+
+/* 金の札：金をベースに、赤は梅だけ */
+.fv__badge{background:linear-gradient(120deg,#b8955a 0%,#e9d6a2 30%,#c7a868 50%,#f2e4ba 72%,#b8955a 100%)!important;color:#3a2a10!important;text-shadow:0 1px 0 rgba(255,255,255,.45)!important}
+.fv__badge::before{border-color:rgba(255,255,255,.75)!important}
+.fv__badge::after{border-color:rgba(120,88,40,.45)!important}
+.fv__plus{color:#7a5a26!important}
+.tee-ico{fill:#3a2a10!important}
+.fv__mizuhiki{background:linear-gradient(#8a6c34,#8a6c34) 0 0/100% 1px no-repeat,linear-gradient(90deg,#fff,#fff8e2,#fff) 0 4px/100% 1px no-repeat,linear-gradient(#8a6c34,#8a6c34) 0 8px/100% 1px no-repeat!important}
+.fv__mizuhiki svg{fill:var(--accent)!important;stroke:#f2e4ba!important}
+.fv__badge-main,.fv__badge-date{font-weight:700!important}
+
+/* ---------- 横長の掛け札 ---------- */
+.tag{width:auto!important;padding:30px 20px 10px!important;display:flex;flex-direction:column;align-items:center}
+.tag::before{top:20px!important}
+.tag::after{bottom:38px!important}
+.tag__row{display:flex;align-items:center;gap:12px;margin:10px 0 14px}
+.tag__sun{margin:0!important;width:50px!important;height:50px!important;flex:none;font-size:19px!important}
+.tag__title{display:flex!important;flex-direction:row!important;align-items:baseline!important;gap:2px!important;margin:0!important;white-space:nowrap}
+.tag__t1,.tag__t2{writing-mode:horizontal-tb!important;line-height:1.2!important}
+.tag__t1{font-size:19px!important;letter-spacing:.06em!important;margin:0!important}
+.tag__t2{font-size:34px!important;letter-spacing:.06em!important}
+.tag__foot{display:flex;align-items:center;justify-content:center;gap:16px;line-height:1;padding-top:6px}
+.tag__year{margin:0!important}
+.tag__num{font-size:20px!important;margin:0!important;letter-spacing:.12em}
+@media (max-width:899px){
+  .fv picture{margin-top:-170px}
+}
+@media (max-width:899px){
+  .fv__ume{z-index:3}
+  .fv__ume--1{width:116px!important;height:116px!important;left:-38px!important;top:338px!important}
+  .fv__ume--2{width:84px!important;height:84px!important;right:-18px!important;top:118px!important}
+  .fv__ume--3{width:50px!important;height:50px!important;right:10px!important;top:360px!important}
+}
