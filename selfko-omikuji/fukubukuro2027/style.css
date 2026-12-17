@@ -39,7 +39,7 @@ b{font-weight:700}
 .fv{position:relative;height:100svh;min-height:600px;max-height:1000px;overflow:hidden;color:#fff}
 .fv picture,.fv__bg{position:absolute;inset:0;width:100%;height:100%}
 .fv__bg{object-fit:cover;object-position:50% 70%;animation:fvZoom 14s ease-out both}
-@media (max-width:899px){.fv__bg{object-position:40% 50%}.last picture img{object-position:22% 78%}}
+@media (max-width:899px){.fv__bg,.last picture img{object-position:22% 78%}}
 @keyframes fvZoom{from{transform:scale(1.06)}to{transform:scale(1)}}
 .fv__shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,24,20,.2) 0%,rgba(30,24,20,.08) 35%,rgba(30,24,20,.3) 100%)}
 .fv__en{position:absolute;margin:0;font-family:var(--en);font-weight:300;color:rgba(255,255,255,.8);letter-spacing:.06em;line-height:.9;white-space:nowrap;pointer-events:none;font-size:clamp(56px,16vw,190px)}
@@ -51,7 +51,6 @@ b{font-weight:700}
 .fv__catch{font-size:clamp(18px,5vw,32px);letter-spacing:.1em;white-space:nowrap;line-height:1.7;font-weight:500;margin:10px 0 10px}
 .fv__lead{font-size:clamp(13px,3.6vw,17px);letter-spacing:.12em;line-height:1.9}
 .fv__lead b{font-weight:600;font-size:1.12em}
-.fv__badge{display:inline-block;margin-top:16px;padding:7px 20px;background:var(--foil);color:#3d2c10;font-size:12.5px;font-weight:600;letter-spacing:.2em;text-shadow:0 1px 0 rgba(255,255,255,.45);box-shadow:inset 0 0 0 3px rgba(255,255,255,.0),inset 0 0 0 1px rgba(255,255,255,.55),0 6px 16px -6px rgba(0,0,0,.45)}
 
 /* 掛け札 */
 .tag{position:relative;width:150px;background:var(--tag);color:var(--ink);padding:34px 0 16px;text-align:center;box-shadow:0 14px 30px -12px rgba(30,20,10,.45);animation:tagSwing 3.2s ease-out both;transform-origin:50% -60px}
@@ -79,8 +78,8 @@ b{font-weight:700}
 .fv__ume{position:absolute;color:var(--accent);pointer-events:none;opacity:.95}
 .fv__ume--1{width:170px;height:170px;left:-48px;top:27%;transform:rotate(-12deg)}
 .fv__ume--2{width:110px;height:110px;right:3%;top:17%;transform:rotate(14deg)}
-.fv__ume--3{width:60px;height:60px;right:3%;top:41%;transform:rotate(-20deg)}
-@media (min-width:900px){.fv__ume--1{width:250px;height:250px;left:-80px;top:9%}.fv__ume--2{width:170px;height:170px;right:11%;top:16%}.fv__ume--3{width:90px;height:90px;right:4%;top:58%}}
+.fv__ume--3{width:56px;height:56px;right:3%;top:35%;transform:rotate(-20deg)}
+@media (min-width:900px){.fv__ume--1{width:250px;height:250px;left:-80px;top:9%}.fv__ume--2{width:170px;height:170px;right:11%;top:16%}.fv__ume--3{width:80px;height:80px;right:1.5%;top:70%}}
 .deco-ume{position:absolute;color:var(--accent);pointer-events:none;opacity:.9}
 .deco-ume--intro{width:150px;height:150px;right:-30px;top:20px;transform:rotate(18deg)}
 .deco-ume--faq{width:120px;height:120px;left:-24px;top:70px;transform:rotate(-10deg)}
@@ -283,7 +282,6 @@ b{font-weight:700}
 .tp__catch+.small{margin-top:0!important}
 .item__catch{font-size:15px;color:var(--accent);letter-spacing:.12em;margin-bottom:6px}
 .for__big{display:block;font-size:18px;letter-spacing:.16em;margin-bottom:16px}
-.fv__badge-sep{margin:0 .4em;opacity:.7}
 
 /* ---------- 文字に少しだけ太さと立体感 ---------- */
 .fv__ja{text-shadow:0 1px 1px rgba(0,0,0,.35),0 2px 10px rgba(0,0,0,.4)!important}
@@ -295,8 +293,35 @@ b{font-weight:700}
 .tag{box-shadow:0 2px 0 rgba(0,0,0,.04),0 18px 36px -14px rgba(30,20,10,.55)!important}
 .band__big,.last__big,.apply__name b,.for__title{font-weight:600}
 .band__text,.last__text,.for__inner{text-shadow:0 1px 1px rgba(0,0,0,.3),0 2px 12px rgba(0,0,0,.35)}
+
+/* ---------- FV 2027-12 調整：顔に文字をかけない ---------- */
+.pc{display:none}
+@media (min-width:900px){.pc{display:inline}}
+.tag{background:rgba(251,249,245,.84)!important;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.tag__year{margin-bottom:16px}
+.fv__catch{white-space:nowrap}
+.fv__q{display:flex;justify-content:center;gap:10px;margin:12px 0 8px}
+.fv__q span{border:1px solid rgba(255,255,255,.85);border-radius:30px;padding:2px 14px;font-size:13px;letter-spacing:.08em;font-weight:600;background:rgba(30,22,16,.18)}
+.fv__lead{font-size:14px;letter-spacing:.12em;font-weight:600}
+/* 金の札：少し透ける */
+.fv__badge{position:absolute;left:50%;transform:translateX(-50%);bottom:96px;z-index:2;margin:0;display:flex;flex-direction:column;align-items:center;white-space:nowrap;padding:8px 22px;color:#3a2a10;font-weight:600;letter-spacing:.16em;line-height:1.7;text-shadow:0 1px 0 rgba(255,255,255,.4);isolation:isolate;box-shadow:0 6px 16px -8px rgba(0,0,0,.5)}
+.fv__badge::before{content:'';position:absolute;inset:0;z-index:-1;background:var(--foil);opacity:.78;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.fv__badge::after{content:'';position:absolute;inset:3px;border:1px solid rgba(255,255,255,.6);pointer-events:none}
+.fv__badge-main{font-size:13px}
+.fv__badge-date{font-size:11.5px;letter-spacing:.2em}
 @media (max-width:899px){
-  .fv__lead{font-size:12.5px;letter-spacing:.06em;white-space:nowrap}
-  .fv__ja{padding:12px 10px}
-  .fv__catch{margin:6px 0}
+  .fv__center{top:3%!important;transform:none!important;gap:14px!important}
+  .tag{width:136px!important;padding:30px 0 12px!important}
+  .tag__sun{width:44px!important;height:44px!important;margin:6px auto 10px!important}
+  .tag__t1{font-size:18px!important}.tag__t2{font-size:32px!important}
+  .tag__year{margin-top:12px!important}
+  .fv__catch{font-size:22px!important;letter-spacing:.06em!important;margin:4px 0 0!important}
+  .fv__ja{padding:6px 10px 14px!important}
 }
+@media (min-width:900px){
+  .fv__center{inset:0!important;transform:none!important;display:block!important;padding:0!important}
+  .fv__center .tag{position:absolute;left:38%;top:0;margin-left:-86px}
+  .fv__ja{position:absolute;right:3%;top:36%;width:34%;padding:26px 10px!important}
+  .fv__badge{left:auto;right:calc(3% + 17%);transform:translateX(50%);bottom:auto;top:73%}
+}
+
