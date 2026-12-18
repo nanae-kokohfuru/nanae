@@ -595,3 +595,7 @@ b{font-weight:700}
 .fv__catch--2l .fv__c1{width:min(66vw,300px)!important;margin:0 18% 0 0!important}
 .fv__catch--2l .fv__c2{width:min(88vw,400px)!important;margin:-12px 0 0 10%!important}
 @media (max-width:899px){ .fv picture{margin-top:-318px!important} }
+/* キャッチ2行：中央寄せ・左右の余白をそろえる（2行目の幅を基準に同じ倍率） */
+.fv__catch--2l{align-items:center!important}
+.fv__catch--2l .fv__c2{width:min(84vw,380px)!important;margin:-4px auto 0!important}
+.fv__catch--2l .fv__c1{width:calc(min(84vw,380px) * 735 / 1053)!important;margin:0 auto!important}
