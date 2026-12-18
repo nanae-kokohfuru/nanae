@@ -34,7 +34,7 @@
   // 3) 追従ボタン：ファーストビューを過ぎたら出す。申込エリアが見えている間は隠す
   var sticky = document.getElementById('sticky');
   var fv = document.querySelector('.fv');
-  var hideOn = document.querySelectorAll('.apply, .premium, .last');
+  var hideOn = document.querySelectorAll('.apply, .premium, .last, .door');
   function update(){
     var past = fv.getBoundingClientRect().bottom < 0;
     var over = Array.prototype.some.call(hideOn, function(s){
