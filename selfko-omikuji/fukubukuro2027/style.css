@@ -568,3 +568,4 @@ b{font-weight:700}
 .info__box{color:#3b2a14;text-shadow:none}
 .info .info__box dt{color:#3b2a14;border-bottom-color:rgba(90,64,24,.45)}
 .info__list span{color:#fff;background:var(--accent)}
+.item__photo--full img{aspect-ratio:auto!important;height:auto!important;object-fit:initial!important}
