@@ -859,3 +859,66 @@ main{overflow-x:clip}
   .deco-ume--intro{top:450px!important;right:-30px!important}
 }
 @media (max-width:899px){.intro__v{height:310px!important;margin-bottom:56px!important}}
+
+/* ===== 第3ラウンド修正 ===== */
+/* C1 最後：文字を顔にかけない（上の空・壁へ） */
+.last__shade{background:rgba(84,88,72,.10)!important}
+.last__head{position:absolute;left:0;right:0;top:5%;text-align:center;color:#fff;padding:26px 16px 40px;background:linear-gradient(180deg,rgba(84,88,72,.34),rgba(84,88,72,.22) 60%,rgba(84,88,72,0));text-shadow:0 1px 2px rgba(50,52,40,.45),0 0 14px rgba(60,62,48,.35)}
+.last__head .last__big{margin:0 0 10px}
+.last__text{bottom:4%!important}
+/* C9 得られるもの：表紙と同じカーキグレーの影＋白文字 */
+.for__photo .for__title{top:0!important;padding:26px 10px 46px;color:#fff!important;background:linear-gradient(180deg,rgba(84,88,72,.40),rgba(84,88,72,.26) 60%,rgba(84,88,72,0));text-shadow:0 1px 2px rgba(50,52,40,.45),0 0 14px rgba(60,62,48,.4)!important}
+.minibag{--bagline:#f6e7bb;width:52px;height:58px;filter:none}
+/* C10 */
+.red{color:var(--accent);font-weight:700}
+/* C11 見出しは2行で */
+.item__head{display:block!important;font-size:17px!important;letter-spacing:.06em!important;line-height:1.75!important;text-wrap:balance}
+/* C13 */
+.item__gift{justify-content:center;text-align:center;line-height:1.8}
+.item__gift small{display:block;font-size:12px;font-weight:500;margin-top:2px}
+/* C14 金の帯に福袋の線画 */
+.goldband__bag{position:absolute;top:50%;width:50px;height:56px;margin-top:-34px;--bagline:#6b4f22}
+.goldband__bag--l{left:10px;transform:rotate(-8deg)}
+.goldband__bag--r{right:10px;transform:rotate(8deg)}
+.goldband__ume{display:none}
+/* C15 縁起物 福袋の中身：金文字＋水引 */
+.items__title{background:linear-gradient(100deg,#8a6a32 0%,#c9a65e 35%,#7a5a2a 55%,#b8995a 80%,#8a6a32 100%);-webkit-background-clip:text;background-clip:text;color:transparent!important}
+.items__mizu{display:block;width:270px;height:34px;margin:4px auto 0}
+/* C17 映画フレーム：黒をやめて淡いカーキグレー */
+.film__scene{background:#dcd6c2!important;padding:12px 0 6px!important}
+.film__scene figcaption{color:#3b3424!important}
+.film__scene figcaption span{color:#8a6a32!important}
+/* C25 金の福袋 */
+.rules__kado{width:64px!important;height:72px!important;margin:30px auto 0!important}
+/* C26 2日間の福袋講義 */
+.piece__banner{display:flex;align-items:center;justify-content:center;gap:10px;margin:14px -4px 2px;padding:12px 8px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22400%22%20height%3D%22400%22%3E%3Cfilter%20id%3D%22f%22%20x%3D%220%22%20y%3D%220%22%20width%3D%22100%25%22%20height%3D%22100%25%22%3E%3CfeTurbulence%20type%3D%22turbulence%22%20baseFrequency%3D%22.06%22%20numOctaves%3D%224%22%20seed%3D%227%22%20stitchTiles%3D%22stitch%22/%3E%3CfeColorMatrix%20values%3D%220%200%200%200%201%20%200%200%200%200%20.98%20%200%200%200%200%20.92%20%20-3%200%200%200%20.95%22/%3E%3C/filter%3E%3Crect%20width%3D%22400%22%20height%3D%22400%22%20filter%3D%22url%28%23f%29%22%20opacity%3D%22.2%22/%3E%3C/svg%3E") 0 0/400px 400px,url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22400%22%20height%3D%22400%22%3E%3Cfilter%20id%3D%22m%22%20x%3D%220%22%20y%3D%220%22%20width%3D%22100%25%22%20height%3D%22100%25%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.015%22%20numOctaves%3D%223%22%20seed%3D%222%22%20stitchTiles%3D%22stitch%22/%3E%3CfeColorMatrix%20values%3D%220%200%200%200%201%20%200%200%200%200%20.97%20%200%200%200%200%20.88%20%200%200%200%20.6%20-.25%22/%3E%3C/filter%3E%3Crect%20width%3D%22400%22%20height%3D%22400%22%20filter%3D%22url%28%23m%29%22/%3E%3C/svg%3E") 0 0/400px 400px,linear-gradient(120deg,rgba(190,156,96,.74) 0%,rgba(232,212,160,.74) 30%,rgba(204,174,112,.74) 52%,rgba(240,225,182,.74) 74%,rgba(190,156,96,.74) 100%);outline:1px solid rgba(255,255,255,.8);outline-offset:-5px;color:#3b2a14;font-size:clamp(20px,5.8vw,28px);letter-spacing:.08em;box-shadow:0 3px 10px rgba(138,118,72,.25)}
+.piece__ume{flex:none;width:18px;height:18px;fill:var(--accent)}
+.piece__mizu{display:block;width:240px;height:30px;margin:0 auto 6px}
+/* C27 */
+.rules__list--s li{font-size:15.5px!important;letter-spacing:.02em}
+.steps .rules__list li{font-size:17.5px}
+/* C30 */
+.shiten__list li{font-size:15px!important;letter-spacing:.03em!important}
+/* 3つの壁の絵 */
+.kabe__list li{padding:8px 4px 10px!important}
+.kabe__list img{display:block;width:100%;height:auto;mix-blend-mode:multiply;margin:0 0 8px;border-radius:2px}
+.kabe__list .kabe__photo{mix-blend-mode:normal}
+/* 暮らしのシーン写真 */
+.scene{margin:2.2em -24px 0}
+.scene img{display:block;width:100%;height:auto}
+.scene figcaption{font-size:13.5px;line-height:2;padding:14px 20px 0;letter-spacing:.06em}
+.scene figcaption span{display:block;font-family:var(--en);font-size:11px;letter-spacing:.4em;color:#9a7b42}
+/* 猫 */
+.nyan__q{font-size:17px!important;letter-spacing:.04em!important}
+/* C1改：頭の上の真ん中に縦書き、下に小さく横書き */
+.last__head{top:3%!important;left:50%!important;right:auto!important;transform:translateX(-50%);padding:24px 34px 30px!important;background:radial-gradient(ellipse at center,rgba(84,88,72,.42) 0%,rgba(84,88,72,.26) 55%,rgba(84,88,72,0) 75%)!important}
+.last__head .last__big{writing-mode:vertical-rl;text-orientation:upright;font-size:clamp(24px,6.6vw,36px)!important;letter-spacing:.22em!important;line-height:1.9!important;margin:0 auto!important;white-space:nowrap}
+.last__text .last__sub{font-size:13.5px;letter-spacing:.2em;margin:0 0 12px;color:#fff}
+/* ベージュ・金の上の福袋：濃い金＋光沢で輪郭をはっきり */
+.rules__kado,.goldband__bag{--bagline:url(#foil-deep);filter:drop-shadow(0 1px 0 rgba(255,250,235,.9)) drop-shadow(0 0 .5px rgba(94,68,28,.6))}
+.kabe__list b{font-size:13.5px!important;letter-spacing:0!important}
+.corners__text .scene+p{margin-top:2.4em}
+.goldband__bag{width:64px!important;height:72px!important;margin-top:-46px!important}
+.goldband__bag--l{left:6px!important}.goldband__bag--r{right:6px!important}
+.minibag{--bagline:url(#foil-deep)!important;width:68px!important;height:76px!important;margin-top:6px;filter:drop-shadow(0 0 1px rgba(255,250,235,1)) drop-shadow(0 0 6px rgba(255,248,225,.9))!important}
+.for__photo .minibag{--bagline:#fbefcb!important;filter:drop-shadow(0 1px 2px rgba(50,52,40,.7)) drop-shadow(0 0 8px rgba(60,62,48,.45))!important}.for__photo .for__title{padding-bottom:70px!important}

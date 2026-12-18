@@ -18,6 +18,7 @@
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <linearGradient id="foil" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a8864a"/><stop offset=".38" stop-color="#e2cd94"/><stop offset=".55" stop-color="#b4955a"/><stop offset=".78" stop-color="#efe0b4"/><stop offset="1" stop-color="#a8864a"/></linearGradient>
+    <linearGradient id="foil-deep" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6b4f22"/><stop offset=".42" stop-color="#b08a45"/><stop offset=".52" stop-color="#fff1c4"/><stop offset=".62" stop-color="#a07a3a"/><stop offset="1" stop-color="#5e441c"/></linearGradient>
     <filter id="brush" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="2.4"/></filter>
   </defs>
   <symbol id="tee" viewBox="0 0 24 24"><path d="M8 3 4.2 4.9 1 9l3.2 2.2L6 10.2V21h12V10.2l1.8 1L23 9l-3.2-4.1L16 3c-.8 1.8-2.3 2.8-4 2.8S8.8 4.8 8 3Z"/></symbol>
@@ -44,14 +45,23 @@
     <circle cx="47" cy="16.5" r="3.4" fill="#fffaf0" stroke="#7a5a2a" stroke-width="1.4"/><circle cx="51" cy="15.5" r="3" fill="#fffaf0" stroke="#7a5a2a" stroke-width="1.4"/>
     <circle cx="51.6" cy="23" r="1.3" fill="#5a3f1c"/><circle cx="53" cy="27" r="1.6" fill="#e8a092" opacity=".8"/>
   </symbol>
-  <!-- 門松 -->
-  <symbol id="kadomatsu" viewBox="0 0 40 60">
-    <g fill="#7d8a55" stroke="#55603a" stroke-width=".8"><path d="M13 14 L19 8 V44 H13Z"/><path d="M19.5 4 L25.5 -1 V44 H19.5Z" transform="translate(0 5)"/><path d="M26 16 L32 11 V44 H26Z"/></g>
-    <g fill="#f3ead2"><ellipse cx="16" cy="12" rx="2.6" ry="1.4" transform="rotate(-40 16 12)"/><ellipse cx="22.5" cy="7.5" rx="2.6" ry="1.4" transform="rotate(-40 22.5 7.5)"/><ellipse cx="29" cy="14" rx="2.6" ry="1.4" transform="rotate(-40 29 14)"/></g>
-    <g fill="#6f8048"><circle cx="9" cy="40" r="4"/><circle cx="31" cy="40" r="4"/><circle cx="6" cy="44" r="3"/><circle cx="34" cy="44" r="3"/></g>
-    <rect x="7" y="42" width="26" height="16" rx="2" fill="#d9c08a" stroke="#a8864a" stroke-width=".8"/>
-    <g stroke="#a8864a" stroke-width=".8"><line x1="7" y1="47" x2="33" y2="47"/><line x1="7" y1="53" x2="33" y2="53"/></g>
-    <rect x="7" y="49" width="26" height="2.2" fill="#c25a3f"/>
+  <!-- 金の福袋（細い金の線画・手書きの福） -->
+  <symbol id="fukubag" viewBox="0 0 100 112">
+    <g fill="none" style="stroke:var(--bagline,url(#foil))" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M36 46C20 56 11 74 15 90c3 12 17 17 35 17s32-5 35-17c4-16-5-34-21-44" stroke-width="1.6"/>
+      <path d="M36 46c-6-5-9-13-7-20M40 44c-3-7-2-16 3-22M50 43c0-8 1-15 4-21M58 44c3-7 6-13 11-17M64 46c5-4 9-9 10-15" stroke-width="1.2"/>
+      <path d="M33 47c11 4 23 4 34 0M33 50.5c11 4 23 4 34 0" stroke-width="1.1"/>
+      <path d="M50 51c-4 9-9 15-15 18M50 51c4 9 9 15 15 18" stroke-width="1"/>
+      <path d="M22 96c9 5 19 7 28 7" stroke-width=".8" opacity=".7"/>
+    </g>
+    <circle cx="50" cy="50.5" r="2.4" fill="#b5432c"/>
+    <text x="51" y="92" text-anchor="middle" font-family="'Yuji Mai',serif" font-size="27" style="fill:var(--bagline,url(#foil))">福</text>
+  </symbol>
+  <!-- 水引（金と朱が中央で結ぶ） -->
+  <symbol id="mizuhiki" viewBox="0 0 320 40">
+    <g fill="none" stroke="url(#foil)" stroke-width="1.8" stroke-linecap="round"><path d="M6 21 C60 21 100 27 138 21 C150 19 154 11 160 7"/><path d="M6 24 C60 24 100 30 138 24 C150 22 154 14 160 10"/><path d="M6 27 C60 27 100 33 138 27 C150 25 154 17 160 13"/><path d="M160 22 C146 6 128 12 136 24 C142 33 156 30 160 22"/><path d="M158 24 C150 34 142 36 136 36"/></g>
+    <g fill="none" stroke="#c0432c" stroke-width="1.8" stroke-linecap="round"><path d="M314 21 C260 21 220 27 182 21 C170 19 166 11 160 7"/><path d="M314 24 C260 24 220 30 182 24 C170 22 166 14 160 10"/><path d="M314 27 C260 27 220 33 182 27 C170 25 166 17 160 13"/><path d="M160 22 C174 6 192 12 184 24 C178 33 164 30 160 22"/><path d="M162 24 C170 34 178 36 184 36"/></g>
+    <circle cx="160" cy="22" r="2.6" fill="#c0432c"/>
   </symbol>
 </svg>
 
@@ -131,7 +141,7 @@
   </ul>
   <div class="kabe fade">
     <p class="kabe__head">人生のあちこちに<br>頼んでもいないのに出てくる　3つの壁</p>
-    <ul class="kabe__list"><li><b>ムリカベ</b><small>「どうせ無理」</small></li><li><b>カベ・たかし</b><small>（夫）</small></li><li><b>カネのかーベー</b><small>「カネーがネー」</small></li></ul>
+    <ul class="kabe__list"><li><img src="img/kabe-muri.jpg" alt="「無理」と書かれたレンガの壁" width="402" height="522" loading="lazy"><b>ムリカベ</b><small>「どうせ無理」</small></li><li><img class="kabe__photo" src="img/kabe-takashi.jpg" alt="うなだれる妻のそばに立つ、しかめ面の壁" width="381" height="489" loading="lazy"><b>カベ・たかし</b><small>（夫）</small></li><li><img src="img/kabe-kane.jpg" alt="「カネーがネー」の札をさげた壁" width="426" height="570" loading="lazy"><b>カネのかーベー</b><small>「カネーがネー」</small></li></ul>
     <p class="kabe__foot">でも　壁が全部なくなってから<br>幸せになろうとしていたら<br>いつになるか　わからないのだ</p>
   </div>
   <p class="worry__end fade">いいものを持っているのに<br>埋もれてしまう<br><b>それは　あなたの才能が<br class="sp">足りないからではありません</b></p>
@@ -142,7 +152,7 @@
   <p class="sec__en fade">Point of view</p>
   <p class="sec__title fade">たぶん　煮詰まっているのは<br>ノウハウではなく　ここ</p>
   <ol class="shiten__list">
-    <li class="fade"><span>一</span><p>発信が　我流のまま<br>になっていませんか</p></li>
+    <li class="fade"><span>一</span><p>インスタの発信が<br>我流のままになっていませんか</p></li>
     <li class="fade"><span>二</span><p>うすうす気づいていることを<br>見て見ぬふりしていませんか</p></li>
     <li class="fade"><span>三</span><p>仕事と家庭を切り離して<br>バランスを取ろうとしていませんか</p></li>
     <li class="fade"><span>四</span><p>数字の追いかけっこが<br>目的になっていませんか</p></li>
@@ -150,7 +160,6 @@
   <div class="toi fade">
     <p class="toi__pre">ここで　ひとつだけ<br>質問させてください</p>
     <p class="toi__big">その売上で<br>誰を<br class="sp">笑わせたかったんだっけ</p>
-    <p class="toi__post">答えは　たぶん　数字じゃない</p>
   </div>
 </section>
 
@@ -160,11 +169,11 @@
   <div class="corners__text fade">
     <p class="sec__en">Beyond the numbers</p>
     <p class="corners__head">稼いだ先に<br>ほんとうにほしいもの</p>
-    <p>この福袋では<br>売上の金額はお見せしません<br>見てほしいのは　その先の景色です</p>
     <p>「どう生きたいか」じゃなくて<br><b class="corners__key">「どんな暮らしがしたいか」</b></p>
     <p>庭に森がある<br>猫が日だまりで寝ている<br>夕方には　家族で同じ食卓を囲む</p>
     <p>その暮らしには　毎月いくらかかる？<br>その時間の中で働くなら<br>何を　いくらで　どれだけ売ればいい？<br>家族に応援されることも<br>子どもへの罪悪感も　ぜんぶ込みで</p>
     <p>仕事と家庭は　切り分けるものじゃない<br>暮らしの中に　やりたいことがある</p>
+    <figure class="scene"><img src="img/scene-game.jpg" alt="キッチンに立つ、ななえと、リビングでゲームをする息子たち" width="1320" height="1140" loading="lazy"><figcaption><span>Scene</span>ママはキッチンで　ひと仕事<br>息子たちは　テレビの前で　ひと勝負<br>誰も　誰にも　怒っていない　土曜の午後</figcaption></figure>
     <p>追いかけるのは<br>ペルソナ設計でも　フォロワー数でもなく<br><b class="corners__key">「どう暮らしたいか」</b></p>
     <p>そこにピンが刺さった瞬間<br>必要なものが　ぜんぶ見える<br>あとは　逆算して動くだけ</p>
     <p class="corners__aha">……そういうことだったのか</p>
@@ -185,13 +194,13 @@
   <p class="sec__en fade">How</p>
   <p class="sec__title fade">じゃあ　どうすればいいの？</p>
   <ol class="steps">
-    <li class="fade"><p class="steps__no">STEP 1</p><p class="steps__head">暮らしに　ピンを刺す</p><p>売上目標より先に<br>「どんな暮らしがしたいか」を決める<br>そこから逆算すると<br>やることは　驚くほど少ない</p></li>
-    <li class="fade"><p class="steps__no">STEP 2</p><p class="steps__head">家庭を　土台にする</p><p>家族に本音が言える<br>仕事の話で　家の空気が重くならない<br>土台が整うと<br>発信は　勝手にのびのびしだす</p></li>
+    <li class="fade"><p class="steps__no">STEP 1</p><p class="steps__head">望む暮らしを　鮮明に描く</p><ul class="rules__list"><li><small>数字より</small>暮らし</li><li><small>我慢より</small>本音</li><li><small>正解より</small>自分の答え</li><li><small>他人軸より</small>自分軸</li></ul><p>セルフコーチングで　売上目標より先に<br>「どう暮らしたいか」を言葉にする<br>逆算すると　やることは驚くほど少ない</p></li>
+    <li class="fade"><p class="steps__no">STEP 2</p><p class="steps__head">家と家庭を　整える</p><ul class="rules__list rules__list--s"><li><small>家の</small>お片付け</li><li><small>夫婦の</small>パートナーシップ</li><li><small>子どもとの</small>親子関係</li><li><small>まず</small>自分を満たす</li></ul><p>家族に本音が言えて　家の空気が軽くなる<br>土台が整うと　発信は勝手にのびのびしだす</p></li>
     <li class="fade"><p class="steps__no">STEP 3</p><p class="steps__head">ノウハウより　影響力</p><ul class="rules__list"><li><small>正論より</small>面白く</li><li><small>苦行より</small>夢中で</li><li><small>きれいごとより</small>リアル</li><li><small>ドブ板も</small>楽しむ</li></ul><p>人は　楽しそうな人から買う</p></li>
   </ol>
   <div class="piece fade">
     <p class="piece__pre">でも　いちばん大事な<b>最後のピース</b>は<br>これを　あなたの暮らしと事業に<br>どう当てはめるか</p>
-    <p class="piece__big">それを<br>2日間の福袋講義で<br>ぜんぶ話します</p>
+    <p class="piece__big">それを<span class="piece__banner"><svg class="piece__ume" aria-hidden="true"><use href="#ume"/></svg>2日間の福袋講義で<svg class="piece__ume" aria-hidden="true"><use href="#ume"/></svg></span><svg class="piece__mizu" aria-hidden="true"><use href="#mizuhiki"/></svg>ぜんぶ話します</p>
     <ul class="piece__three">
       <li><span>一</span>聞けば　あなたにもできる<small>明日から使える即効性</small></li>
       <li><span>二</span>のむら夫婦の　ぜんぶ実話<small>きれいな成功談だけじゃない</small></li>
@@ -201,7 +210,7 @@
   </div>
   <a class="btn fade" data-href="mainUrl" href="#"><svg class="btn__sheep" aria-hidden="true"><use href="#hitsuji"/></svg><span>可能性しかない！福袋を申し込む</span><svg class="btn__ume" aria-hidden="true"><use href="#ume"/></svg></a>
   <p class="rules__price fade"><span data-cfg="mainName"></span>　<span data-cfg="mainPrice" data-format="yen"></span>円<small>（税込・Tシャツ送料込）</small></p>
-  <svg class="rules__kado" aria-hidden="true"><use href="#kadomatsu"/></svg>
+  <svg class="rules__kado" viewBox="0 0 100 112" aria-hidden="true"><use href="#fukubag"/></svg>
 </section>
 
 <!-- ============ 二人の物語 ============ -->
@@ -225,18 +234,17 @@
 <section class="tp tp--rev">
   <div class="crowd">
     <p class="crowd__cap fade"><span class="script">Real gathering</span>笑うところに<br>人が集まる</p>
-    <figure class="crowd__big fade"><img src="img/auth-hall.jpg" alt="ホール会場いっぱいのセミナー" width="1080" height="608" loading="lazy"><figcaption>年に1度のセミナーは　毎年<b>500〜1000名</b>がお申し込み</figcaption></figure>
-    <figure class="crowd__big crowd__big--2 fade"><img src="img/auth-bonen.jpg" alt="ここらぼ望年会に集まった仲間たち" width="1600" height="901" loading="lazy"><figcaption>ここらぼ・インスタLIVEの声かけだけで　累計<b>500名超え</b></figcaption></figure>
-    <div class="crowd__strip fade" aria-label="イベントの写真"><div class="crowd__track"><img src="img/auth-cup.jpg" alt="49歳の誕生日に、カップタワーを囲んで" width="900" height="1200" loading="lazy"><img src="img/auth-heart.jpg" alt="会場いっぱいのハート" width="1200" height="900" loading="lazy"><img src="img/auth-pom.jpg" alt="ポンポンを持って笑う仲間たち" width="900" height="1200" loading="lazy"><img src="img/auth-balloon.jpg" alt="バルーンで祝うお誕生日会" width="1200" height="900" loading="lazy"><img src="img/auth-hotel.jpg" alt="ホテルの会場に集まった仲間たち" width="927" height="637" loading="lazy"><img src="img/auth-cafe.jpg" alt="カフェで笑う仲間たち" width="900" height="1200" loading="lazy"><img src="img/auth-ok.jpg" alt="OKポーズの集合写真" width="900" height="1200" loading="lazy"><img src="img/auth-cafe2.jpg" alt="カフェに集まった仲間たち" width="1200" height="900" loading="lazy"><img src="img/auth-cup2.jpg" alt="カップタワーの前で" width="1200" height="900" loading="lazy"><span aria-hidden="true"><img src="img/auth-cup.jpg" alt="" width="900" height="1200" loading="lazy"><img src="img/auth-heart.jpg" alt="" width="1200" height="900" loading="lazy"><img src="img/auth-pom.jpg" alt="" width="900" height="1200" loading="lazy"><img src="img/auth-balloon.jpg" alt="" width="1200" height="900" loading="lazy"><img src="img/auth-hotel.jpg" alt="" width="927" height="637" loading="lazy"><img src="img/auth-cafe.jpg" alt="" width="900" height="1200" loading="lazy"><img src="img/auth-ok.jpg" alt="" width="900" height="1200" loading="lazy"><img src="img/auth-cafe2.jpg" alt="" width="1200" height="900" loading="lazy"><img src="img/auth-cup2.jpg" alt="" width="1200" height="900" loading="lazy"></span></div></div>
+    <figure class="crowd__big fade"><img src="img/auth-hall.jpg" alt="ホール会場いっぱいのセミナー" width="1080" height="608" loading="lazy"></figure>
+    <figure class="crowd__big crowd__big--2 fade"><img src="img/auth-bonen.jpg" alt="ここらぼ望年会に集まった仲間たち" width="1600" height="901" loading="lazy"></figure>
+    <div class="crowd__strip fade" aria-label="イベントの写真"><div class="crowd__track"><img src="img/auth-cup.jpg" alt="49歳の誕生日に、カップタワーを囲んで" width="900" height="1200" loading="lazy"><img src="img/auth-heart.jpg" alt="会場いっぱいのハート" width="1200" height="900" loading="lazy"><img src="img/auth-sign1.jpg" alt="日本橋駅のデジタルサイネージ" width="208" height="488" loading="lazy"><img src="img/auth-rank.jpg" alt="書籍　人気ギフトランキング1位" width="316" height="420" loading="lazy"><img src="img/auth-pom.jpg" alt="ポンポンを持って笑う仲間たち" width="900" height="1200" loading="lazy"><img src="img/auth-balloon.jpg" alt="バルーンで祝うお誕生日会" width="1200" height="900" loading="lazy"><img src="img/auth-hotel.jpg" alt="ホテルの会場に集まった仲間たち" width="927" height="637" loading="lazy"><img src="img/auth-sign2.jpg" alt="品川駅のデジタルサイネージ" width="304" height="488" loading="lazy"><img src="img/auth-cafe.jpg" alt="カフェで笑う仲間たち" width="900" height="1200" loading="lazy"><img src="img/auth-ok.jpg" alt="OKポーズの集合写真" width="900" height="1200" loading="lazy"><img src="img/auth-cafe2.jpg" alt="カフェに集まった仲間たち" width="1200" height="900" loading="lazy"><img src="img/auth-cup2.jpg" alt="カップタワーの前で" width="1200" height="900" loading="lazy"><span aria-hidden="true"><img src="img/auth-cup.jpg" alt="" width="900" height="1200" loading="lazy"><img src="img/auth-heart.jpg" alt="" width="1200" height="900" loading="lazy"><img src="img/auth-sign1.jpg" alt="" width="208" height="488" loading="lazy"><img src="img/auth-rank.jpg" alt="" width="316" height="420" loading="lazy"><img src="img/auth-pom.jpg" alt="" width="900" height="1200" loading="lazy"><img src="img/auth-balloon.jpg" alt="" width="1200" height="900" loading="lazy"><img src="img/auth-hotel.jpg" alt="" width="927" height="637" loading="lazy"><img src="img/auth-sign2.jpg" alt="" width="304" height="488" loading="lazy"><img src="img/auth-cafe.jpg" alt="" width="900" height="1200" loading="lazy"><img src="img/auth-ok.jpg" alt="" width="900" height="1200" loading="lazy"><img src="img/auth-cafe2.jpg" alt="" width="1200" height="900" loading="lazy"><img src="img/auth-cup2.jpg" alt="" width="1200" height="900" loading="lazy"></span></div></div>
     <ul class="nums fade">
       <li><b>5.1<small>万</small></b>Instagram<br>フォロワー</li>
       <li><b>4<small>万人</small></b>1年で増えた<br>フォロワー</li>
       <li><b>130<small>名</small></b>出版記念イベント<br>即満席</li>
-      <li><b>1<small>位</small></b>Amazon<br>ランキング</li>
+      <li><b>1<small>位</small></b>書籍<br>Amazonランキング</li>
       <li><b>600<small>名超</small></b>1dayシンカ<br>セミナー参加</li>
       <li><b>1,000<small>人超</small></b>累計<br>コーチング</li>
     </ul>
-    <p class="nums__note fade">日本橋・品川駅　デジタルサイネージにも出稿しました</p>
   </div>
   <div class="tp__text fade">
     <p class="tp__catch">笑いながら<br>仕事を育てる</p>
@@ -250,16 +258,18 @@
           <tr><th>年齢</th><td>46歳</td><td>49歳</td></tr>
           <tr><th>血液型</th><td>A型</td><td>B型</td></tr>
           <tr><th>好きな食べ物</th><td>辛いラーメン</td><td>おせんべい</td></tr>
-          <tr><th>好きな名言</th><td>ただいま考え中</td><td>どうせうまくいく<br>私は国宝</td></tr>
+          <tr><th>好きな名言</th><td>なんとかしろ</td><td>どうせうまくいく<br>私は国宝</td></tr>
           <tr><th>好きなドラマ</th><td>VIVANT</td><td>VIVANT</td></tr>
           <tr><th>好きなYouTube</th><td>大食い</td><td>のむらななえ<small>（自分）</small></td></tr>
           <tr><th>マイブーム</th><td>猫と遊ぶこと</td><td>猫の匂いを嗅ぐこと</td></tr>
+          <tr><th>運動神経</th><td>—</td><td>運動音痴</td></tr>
+          <tr><th>特技</th><td>—</td><td>毎日メモをなくす</td></tr>
         </tbody>
       </table>
       <p class="spec__note">ドラマの趣味だけ　完全一致</p>
       <p class="kuro"><span>法人6期目</span><b>ずっと黒字</b></p>
       <ul class="biz">
-        <li>心とおうちの片付け塾</li>
+        <li>こころとおうちの片付け塾</li>
         <li>ココフルネスセルフコーチング講座<small>民間資格　セルフコーチ認定養成講座</small></li>
         <li>コミュニティスクール　ここらぼ</li>
       </ul>
@@ -269,9 +279,9 @@
     </div>
     <p class="small">Profile 02</p>
     <p class="tp__name">講師　のむら ななえ</p>
-    <p class="small">株式会社KOKOFURU 代表<br>ライフコーチ・ビジネスコーチ・デザイナー</p>
+    <p class="small">株式会社KOKOFURU 代表<br>ライフコーチ・ビジネスコーチ・デザイナー<br>元 JOURNAL STANDARD アパレルデザイナー</p>
     <div class="film">
-      <p>北海道旭川出身<br>7年前の私は<b>ど貧乏</b>でした</p>
+      <p>北海道出身<br>7年前の私は<b>ど貧乏</b>でした</p>
       <p>「お金が足りない」<br>「もっと稼がないといけない」<br>くり返し自分に言い聞かせて<br>自分を「貧乏」だと信じ込んでいました</p>
       <p>初売上は<b>1,500円</b><br>ママ友の家の押し入れ　お片付けサポート4時間<br>そこから　発信は毎日<br>みんながめんどくさがることを<br>コツコツぜんぶやりました<br>売上も実績も　伸びてきた　その矢先</p>
       <figure class="film__scene"><img src="img/story-hospital.jpg" alt="病室のベッドで眠る、ななえ" width="1200" height="900" loading="lazy"><figcaption><span>Scene 1</span>乳がんになった</figcaption></figure>
@@ -283,7 +293,6 @@
       <figure class="film__scene"><img src="img/story-now.jpg" alt="今のリビングで過ごす家族" width="1200" height="1036" loading="lazy"><figcaption><span>Scene 4</span>今日も　ふつうの毎日が続いていく</figcaption></figure>
       <p><b>「可能性しかない」は　きれいごとではなく<br>私自身が　通ってきた道です</b></p>
     </div>
-    <p class="small">Voicy 毎朝6:30配信</p>
   </div>
 </section>
 
@@ -291,13 +300,14 @@
 <div class="goldband fade">
   <svg class="goldband__ume" aria-hidden="true"><use href="#ume-line"/></svg>
   <p class="goldband__en">Lucky bag</p>
+  <svg class="goldband__bag goldband__bag--l" viewBox="0 0 100 112" aria-hidden="true"><use href="#fukubag"/></svg><svg class="goldband__bag goldband__bag--r" viewBox="0 0 100 112" aria-hidden="true"><use href="#fukubag"/></svg>
   <p class="goldband__big">福袋の中身は<br class="sp">この4つ</p>
   <p class="goldband__sub">どれも　おまけではありません<br>ひとつずつが　四つの縁起物です</p>
 </div>
 
 <!-- ============ 中身 ============ -->
 <section class="items" id="contents">
-  <div class="items__label fade"><span class="items__pre">年のはじめに　福を呼びこむ</span><span class="items__title">縁起物 福袋の中身</span><span class="items__lead">こんなに笑って　緩んで<br>心震える講義があったんだ</span></div>
+  <div class="items__label fade"><span class="items__pre">年のはじめに　福を呼びこむ</span><span class="items__title">縁起物 福袋の中身</span><svg class="items__mizu" viewBox="0 0 320 40" aria-hidden="true"><use href="#mizuhiki"/></svg><span class="items__lead">こんなに笑って　緩んで<br>心震える講義があったんだ</span></div>
 
   <div class="items__list">
     <div class="item fade">
@@ -307,7 +317,7 @@
         <p class="item__head">夫婦で夢を叶える<br>のむら家の舞台裏</p>
         <p class="item__catch">聞き終わるころ　今夜　家族に話したいことが<br>ひとつ見つかっています</p>
         <p>貧乏で　とっちらかっていた夫婦が　事業を育て　家を建てるまで。仕事と家庭を切り分けない暮らし方、本音の伝え方、稼いだ先の暮らしのつくり方を、夫婦の掛け合いで包み隠さずお話しします。メモは取れないと思うので、丸腰でどうぞ</p>
-        <p class="item__gift"><svg aria-hidden="true"><use href="#ume"/></svg>のむら家の森庭ツアー<br>＋ちょっとだけ　おうちツアー付き</p>
+        <p class="item__gift"><svg aria-hidden="true"><use href="#ume"/></svg><span>のむら家の森＋おうちツアー付き<small>ここでしか見られない<br>冷蔵庫の中も　お見せします</small></span></p>
       </div>
     </div>
     <div class="item item--rev fade">
@@ -316,7 +326,7 @@
         <p class="item__no"><span class="item__tag">福 その二</span><span class="item__day">ななえ講義｜<span data-cfg="day2"></span></span></p>
         <p class="item__head">自分の物語が届く<br>売れる発信のつくり方</p>
         <p class="item__catch">明日の投稿が　ちょっと楽しみになる</p>
-        <p>なぜ1年で4万人増えたのか。その研究の集大成です。フォロワーを増やす小技ではなく、煽らずに、あなたという存在が指名される視点と言葉と影響力の話。我流のインスタは、ここで卒業です</p>
+        <p>再生数にも　フォロワー数にも　魂は売らない<br>影響力と　美しさと　面白さで<br>想像以上に　メッセージが届いて<br>ちゃんと売れていく<br>なぜ1年で4万人増えたのか　その研究の集大成です</p>
       </div>
     </div>
     <div class="item fade">
@@ -341,7 +351,7 @@
         <p class="item__no"><span class="item__tag">福 その四</span><span class="item__day">オリジナルTシャツ</span></p>
         <p class="item__head">くせつよ名言Tシャツ<br>「DEKIRU」</p>
         <p class="item__catch">朝　袖を通すたびに　「あ　私　できるんだった」</p>
-        <p>講義で感じたことは、日常に戻ると意外とすぐに忘れてしまう。だから、着られる形にしました。着るセルフコーチングです</p>
+        <p>講義で感じたことは、日常に戻ると意外とすぐに忘れてしまう。だから、着られる形にしました。<b class="red">着るセルフコーチングです</b></p>
         <p class="item__spec">サイズ：<span data-cfg="tshirtSizes"></span><span data-cfg-block="tshirtShipping"><br>発送：<span data-cfg="tshirtShipping"></span></span></p>
       </div>
     </div>
@@ -350,10 +360,10 @@
 
 <!-- ============ 得られるもの・こんな方へ ============ -->
 <section class="for">
-  <figure class="for__photo"><img src="img/for-couple.jpg" alt="庭でパソコンをのぞきこむ、のむら夫婦" width="1200" height="1600" loading="lazy"><div class="for__title"><p>可能性しかない！福袋で<br>得られるもの</p><svg class="minibag" viewBox="0 0 80 80" aria-hidden="true"><path d="M22 30c-6 8-12 20-10 32 2 10 14 14 28 14s26-4 28-14c2-12-4-24-10-32Z" fill="url(#foil)" stroke="#8a6a32" stroke-width="1.4"/><path d="M24 30c4-4 10-6 16-6s12 2 16 6" fill="none" stroke="#8a6a32" stroke-width="2"/><path d="M30 26c-6-8-4-16 2-16 4 0 6 6 8 12 2-6 4-12 8-12 6 0 8 8 2 16" fill="#c25a3f" stroke="#8a3a26" stroke-width="1.2"/><use href="#ume" x="31" y="44" width="18" height="18" fill="#c25a3f"/></svg></div></figure>
+  <figure class="for__photo"><img src="img/for-couple.jpg" alt="庭でパソコンをのぞきこむ、のむら夫婦" width="1200" height="1600" loading="lazy"><div class="for__title"><p>可能性しかない！福袋で<br>得られるもの</p><svg class="minibag" viewBox="0 0 100 112" aria-hidden="true"><use href="#fukubag"/></svg></div></figure>
   <div class="for__inner">
     <ul class="for__list">
-      <li class="fade">「どんな暮らしがしたいか」に<br>ピンが刺さる</li>
+      <li class="fade">幸せなお金持ちになる<br>種が手に入る</li>
       <li class="fade">家族に<br>応援される事業になる</li>
       <li class="fade">煽らずに<br>ちゃんと売れる発信</li>
       <li class="fade">我流のインスタを<br>卒業できる</li>
@@ -379,13 +389,19 @@
       </ul>
       <p class="who__head who__head--ok">大歓迎です</p>
       <ul class="who__ok">
+        <li>本気でビジネスを伸ばしたい</li>
+        <li>苦しい集客を　もう終わらせたい</li>
+        <li>インスタが伸びないの　いい加減にしてほしい</li>
+        <li>夫婦で参加したい</li>
+        <li>男性おひとりも　ウェルカム</li>
+        <li>嫁に内緒の参加も　ウェルカム</li>
         <li>面白そうだから行く</li>
-        <li>ななえさんが気になる</li>
+        <li>のむら夫婦が　なんか気になる</li>
         <li>猫が好き</li>
         <li>VIVANTが好き</li>
       </ul>
     </div>
-    <p class="for__last fade">看板は何でも　ご夫婦も　嫁に内緒も　大歓迎<br><a href="#faq">くわしくは「福人心得」へ ↓</a></p>
+    <p class="for__last fade"><a href="#faq">くわしくは「福人心得」へ ↓</a></p>
   </div>
 </section>
 
@@ -485,14 +501,14 @@
 
 <!-- ============ 猫たちからのメッセージ ============ -->
 <section class="nyan">
-  <figure class="nyan__photo fade"><img src="img/cats-sun.jpg" alt="日だまりのリビングで、くっついて眠るのむら家の猫たち" width="1050" height="1400" loading="lazy"></figure>
+  <figure class="nyan__photo fade"><img src="img/nyan-on.jpg" alt="日だまりで顔を洗う、のむら家の白猫おん" width="1050" height="1400" loading="lazy"></figure>
   <div class="nyan__text fade">
-    <p class="nyan__q">家庭も仕事も<br>両方うまくいくなんて<br>むずかしいにゃ？</p>
-    <p>いえいえ<br>まずは　自分を満たすにゃ</p>
-    <p>自分が満たされると<br>家の中が　あったかくなるにゃ<br>家庭という土台が整うと<br>仕事も　勝手にブレイクスルーしはじめるにゃ</p>
-    <p>これは正論じゃなくて<br>ぼくらが毎日　日だまりから見てる景色にゃ</p>
+    <p class="nyan__q">家庭も仕事も　両方うまくいくなんて<br>むずかしいと思っていませんか</p>
+    <p>まずは　自分を満たすこと<br>自分が満たされると　家の中があったかくなる</p>
+    <p>家庭という土台が整うと<br>仕事は　勝手にブレイクスルーしはじめます</p>
+    <p>これは正論じゃなくて<br>ぼくらが毎日　日だまりから見ている景色です</p>
     <p class="nyan__big">あなたも<br>可能性しかにゃい<svg class="paw" viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="27" rx="9" ry="7.5"/><ellipse cx="9" cy="17" rx="3.6" ry="4.6"/><ellipse cx="16" cy="10.5" rx="3.6" ry="4.8"/><ellipse cx="24" cy="10.5" rx="3.6" ry="4.8"/><ellipse cx="31" cy="17" rx="3.6" ry="4.6"/></svg></p>
-    <p class="nyan__from">のむら家の猫たちより</p>
+    <p class="nyan__from">♨ のむら家の保護猫兄弟　おん♀＆せん♂より</p>
   </div>
 </section>
 
@@ -502,8 +518,10 @@
     <img src="img/fv-couple.jpg" alt="" loading="lazy">
   </picture>
   <div class="last__shade"></div>
-  <div class="last__text">
+  <div class="last__head">
     <p class="last__big fade">笑う門に<br>ほんとに福は来る？</p>
+  </div>
+  <div class="last__text">
     <p class="last__sub fade">たしかめに　来ませんか</p>
     <a class="btn btn--line btn--big fade" data-href="mainUrl" href="#"><svg class="btn__sheep" aria-hidden="true"><use href="#hitsuji"/></svg><span>福袋を　受け取りにいく</span><svg class="btn__ume" aria-hidden="true"><use href="#ume"/></svg></a>
   </div>
