@@ -569,3 +569,10 @@ b{font-weight:700}
 .info .info__box dt{color:#3b2a14;border-bottom-color:rgba(90,64,24,.45)}
 .info__list span{color:#fff;background:var(--accent)}
 .item__photo--full img{aspect-ratio:auto!important;height:auto!important;object-fit:initial!important}
+/* 2026-12-18 文字の後ろの影：黒→庭に合わせたカーキグレー、明るく。文字は輪郭でくっきり */
+@media (max-width:899px){
+  .fv__shade{background:linear-gradient(180deg,rgba(84,88,72,.10) 0%,rgba(84,88,72,.12) 36%,rgba(84,88,72,.30) 45%,rgba(84,88,72,.32) 58%,rgba(84,88,72,.10) 66%,rgba(84,88,72,0) 74%,rgba(84,88,72,0) 84%,rgba(60,62,50,.35) 100%)!important}
+  .fv__ja::before{background:linear-gradient(180deg,rgba(96,100,82,0) 0%,rgba(96,100,82,.34) 22%,rgba(96,100,82,.36) 75%,rgba(96,100,82,0) 100%)!important}
+}
+.fv__ja{text-shadow:0 1px 1px rgba(36,40,28,.6),0 0 6px rgba(52,56,42,.45)!important}
+.fv__catch--img img{filter:drop-shadow(0 1px 1px rgba(36,40,28,.65)) drop-shadow(0 0 6px rgba(52,56,42,.5))!important}
