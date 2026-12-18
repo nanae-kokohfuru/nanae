@@ -922,3 +922,5 @@ main{overflow-x:clip}
 .goldband__bag--l{left:6px!important}.goldband__bag--r{right:6px!important}
 .minibag{--bagline:url(#foil-deep)!important;width:68px!important;height:76px!important;margin-top:6px;filter:drop-shadow(0 0 1px rgba(255,250,235,1)) drop-shadow(0 0 6px rgba(255,248,225,.9))!important}
 .for__photo .minibag{--bagline:#fbefcb!important;filter:drop-shadow(0 1px 2px rgba(50,52,40,.7)) drop-shadow(0 0 8px rgba(60,62,48,.45))!important}.for__photo .for__title{padding-bottom:70px!important}
+.premium__cap{display:inline-block;margin:6px auto 10px;padding:4px 16px;border:1px solid currentColor;font-size:13px;letter-spacing:.2em}
+.premium__cap b{font-size:20px;margin:0 2px}
