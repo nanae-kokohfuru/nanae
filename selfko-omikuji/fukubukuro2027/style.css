@@ -26,7 +26,7 @@ ul{list-style:none}
 a{color:inherit}
 b{font-weight:700}
 .sp{display:inline}
-@media (min-width:900px){ .sp{display:none} body{font-size:15px} }
+@media (min-width:100000px){/* 旧PC配置（停止） */ .sp{display:none} body{font-size:15px} }
 
 .script{font-family:var(--script);font-size:26px;letter-spacing:0;line-height:1.2;color:var(--gold)}
 .small{font-size:12px;color:var(--sub);letter-spacing:.12em}
@@ -105,7 +105,7 @@ b{font-weight:700}
 .intro__p--2{right:5%;top:120px;width:22%;aspect-ratio:3/4}
 .intro__p--3{left:14%;bottom:30px;width:24%;aspect-ratio:4/3}
 .intro__script{position:absolute;right:8%;bottom:70px;font-family:var(--script);font-size:30px;letter-spacing:0;line-height:1.2;color:var(--sub);text-align:right}
-@media (max-width:899px){
+/* SP配置（PCの中央列でも使う） */
   .intro{padding:80px 0 0;min-height:0;display:flex;flex-direction:column;gap:0}
   .intro__p{position:static;width:auto}
   .intro__p--1{width:84%;aspect-ratio:4/5;order:1}
@@ -113,7 +113,7 @@ b{font-weight:700}
   .intro__p--2{width:72%;margin-left:auto;aspect-ratio:3/4;order:3}
   .intro__p--3{width:84%;margin-top:60px;aspect-ratio:4/3;order:4}
   .intro__script{order:5;position:static;align-self:flex-end;margin:24px 24px 0;font-size:26px}
-}
+
 
 
 /* ---------- 写真の帯 ---------- */
@@ -133,7 +133,7 @@ b{font-weight:700}
 .tp__photo{position:relative;margin-top:56px}
 .tp__photo img{width:100%;aspect-ratio:4/5;object-fit:cover;-webkit-mask-image:linear-gradient(180deg,#000 70%,transparent 100%);mask-image:linear-gradient(180deg,#000 70%,transparent 100%)}
 .tp--rev .tp__photo,.closing .tp__photo{margin:0 0 40px}
-@media (min-width:900px){
+@media (min-width:100000px){/* 旧PC配置（停止） */
   .tp{grid-template-columns:1fr 1fr;gap:60px}
   .tp__text{padding:0 0 0 8vw}
   .tp--rev .tp__text,.closing .tp__text{padding:0 6vw 0 0}
@@ -145,7 +145,7 @@ b{font-weight:700}
 
 .aside{max-width:1000px;margin:0 auto 140px;padding:0 28px;text-align:right;color:var(--sub);font-size:13px}
 .aside .script{display:block;margin-top:10px}
-@media (min-width:900px){.aside{padding-right:14vw}}
+@media (min-width:100000px){/* 旧PC配置（停止） */.aside{padding-right:14vw}}
 
 /* ---------- 四隅の写真と中央の文章 ---------- */
 .corners{position:relative;max-width:1280px;margin:0 auto 140px;display:flex;flex-direction:column;gap:56px}
@@ -156,7 +156,7 @@ b{font-weight:700}
 .cn--3{aspect-ratio:4/3}
 .corners__text{text-align:center;padding:10px 24px}
 .corners__text p+p{margin-top:1.8em}
-@media (min-width:900px){
+@media (min-width:100000px){/* 旧PC配置（停止） */
   .corners{display:block;height:860px}
   .cn{position:absolute}
   .cn--1{left:0;top:0;width:21%}
@@ -182,7 +182,7 @@ b{font-weight:700}
 .item__badge{flex:none;width:58px;height:58px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px #fff,0 0 0 4px var(--gold);color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;letter-spacing:0}
 .item__body p:not(.item__head){font-size:13.5px}
 .item__body .item__spec{margin-top:1em;color:var(--sub);font-size:12.5px}
-@media (min-width:900px){
+@media (min-width:100000px){/* 旧PC配置（停止） */
   .items{display:grid;grid-template-columns:200px 1fr;gap:40px}
   .items__label{position:sticky;top:120px;align-self:start;margin:0}
   .items__num{font-size:84px}
@@ -200,7 +200,7 @@ b{font-weight:700}
 .for__list li{border:1px solid rgba(255,255,255,.85);padding:22px 8px;font-size:13px;line-height:1.9;display:flex;align-items:center;justify-content:center}
 .for__list li:last-child{grid-column:1/3}
 .for__last{margin-top:46px;font-size:14px;line-height:2.2}
-@media (min-width:900px){
+@media (min-width:100000px){/* 旧PC配置（停止） */
   .for{padding:150px 40px}
   .for__title{font-size:22px}
   .for__list{grid-template-columns:repeat(5,1fr);gap:18px}
@@ -267,7 +267,7 @@ b{font-weight:700}
 /* ---------- 追従ボタン ---------- */
 .sticky{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:50;background:var(--ink);color:#fff;text-decoration:none;text-align:center;padding:15px 10px;font-size:14px;letter-spacing:.1em;opacity:0;transform:translateY(20px);pointer-events:none;transition:.4s}
 .sticky.is-show{opacity:1;transform:none;pointer-events:auto}
-@media (min-width:900px){.sticky{left:auto;right:24px;width:300px}}
+@media (min-width:100000px){/* 旧PC配置（停止） */.sticky{left:auto;right:24px;width:300px}}
 
 /* ---------- 金の区切り ---------- */
 .divider{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:40px}
@@ -296,7 +296,7 @@ b{font-weight:700}
 
 /* ---------- FV 2027-12 調整：顔に文字をかけない ---------- */
 .pc{display:none}
-@media (min-width:900px){.pc{display:inline}}
+@media (min-width:100000px){/* 旧PC配置（停止） */.pc{display:inline}}
 .tag{background:rgba(251,249,245,.84)!important;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
 .tag__year{margin-bottom:16px}
 .fv__catch{white-space:nowrap}
@@ -555,7 +555,7 @@ b{font-weight:700}
 .info__list li+li{border-top:1px dashed rgba(110,84,40,.35)}
 .info__list span{flex:none;font-size:11px;font-weight:500;letter-spacing:.1em;color:#fff;background:var(--accent);padding:1px 8px;margin-right:10px;transform:translateY(-1px)}
 .info__list small{font-size:11.5px;font-weight:400;opacity:.85;margin-left:2px}
-@media (min-width:900px){
+@media (min-width:100000px){/* 旧PC配置（停止） */
   .corners{height:1100px}
   .band--door{display:flex;justify-content:center}
   .band--door>img{width:auto;max-height:90vh}
@@ -564,7 +564,7 @@ b{font-weight:700}
 }
 .tp--rev{grid-template-columns:minmax(0,1fr)}
 .crowd{min-width:0}
-@media (min-width:900px){.tp--rev{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media (min-width:100000px){/* 旧PC配置（停止） */.tp--rev{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 .info__box{color:#3b2a14;text-shadow:none}
 .info .info__box dt{color:#3b2a14;border-bottom-color:rgba(90,64,24,.45)}
 .info__list span{color:#fff;background:var(--accent)}
@@ -836,29 +836,29 @@ main{overflow-x:clip}
 .door__big{font-size:clamp(24px,6.6vw,36px);font-weight:700;letter-spacing:.18em;line-height:1.8;margin:0}
 .door__text .script{color:#fff;margin:4px 0 18px}
 .door__text .btn{text-shadow:none}
-@media (min-width:900px){
+@media (min-width:100000px){/* 旧PC配置（停止） */
   .door{display:flex;justify-content:center;background:#1f1a16}
   .door>img{width:auto;max-height:92vh}
   .steps{display:grid;grid-template-columns:repeat(3,1fr)}
 }
 /* 第2ラウンド 調整 */
-@media (max-width:899px){
+/* SP配置（PCの中央列でも使う） */
   .intro{padding-top:70px}
   .intro__v{order:0!important;height:350px!important;font-size:17px!important;margin:0 auto 70px!important;line-height:2.4}
   .intro__p{aspect-ratio:auto!important}
   .intro__p img{height:auto!important;object-fit:initial!important;display:block}
-}
+
 .intro__v b{font-size:1.12em}
 .kabe__list small{font-size:10px}
 .spec tbody th{width:27%;font-size:11px}
 .spec td{font-size:12px}
 .faq__item dd,.faq__check li,.who li,.film p,.prof p,.biz li,.item__body p,.steps p{text-wrap:pretty}
 .door .btn{font-size:15px!important}
-@media (max-width:899px){
+/* SP配置（PCの中央列でも使う） */
   .intro__v{font-size:16.5px!important;line-height:2.25}
   .deco-ume--intro{top:450px!important;right:-30px!important}
-}
-@media (max-width:899px){.intro__v{height:310px!important;margin-bottom:56px!important}}
+
+/* SP配置（PCの中央列でも使う） */.intro__v{height:310px!important;margin-bottom:56px!important}
 
 /* ===== 第3ラウンド修正 ===== */
 /* C1 最後：文字を顔にかけない（上の空・壁へ） */
@@ -924,3 +924,35 @@ main{overflow-x:clip}
 .for__photo .minibag{--bagline:#fbefcb!important;filter:drop-shadow(0 1px 2px rgba(50,52,40,.7)) drop-shadow(0 0 8px rgba(60,62,48,.45))!important}.for__photo .for__title{padding-bottom:70px!important}
 .premium__cap{display:inline-block;margin:6px auto 10px;padding:4px 16px;border:1px solid currentColor;font-size:13px;letter-spacing:.2em}
 .premium__cap b{font-size:20px;margin:0 2px}
+/* ===== 表紙：どの端末でも同じバランス（基準デザインを丸ごと拡大縮小） ===== */
+.fv{zoom:var(--fvz,1);margin-left:auto!important;margin-right:auto!important}
+@media (max-width:899px){
+  .fv{width:390px!important}
+  .fv__catch--2l .fv__c2{width:327.6px!important}
+  .fv__catch--2l .fv__c1{width:228.7px!important}
+  .fv__ja::before{width:390px!important;margin-left:-195px!important}
+}
+@media (min-width:900px){
+  .fv{width:1440px!important;height:900px!important;min-height:0!important;max-height:none!important}
+}
+/* ===== PC：表紙は横いっぱい、本文はスマホのデザインを中央の列で ===== */
+.last picture img{object-position:22% 78%}
+@media (min-width:900px){
+  body{background:linear-gradient(180deg,#f1f0ea,#e9e7dd)!important}
+  .fv-date,main,.footer{width:480px;margin-left:auto!important;margin-right:auto!important;box-shadow:0 0 40px rgba(84,88,72,.12)}
+  main{background:#fff}
+  .fv-date{box-sizing:border-box}
+  .sticky{left:50%!important;right:auto!important;width:456px!important;margin-left:-228px;box-sizing:border-box}
+  .band__big{font-size:21px}
+  .toi__big{font-size:29px}
+  .piece__big{font-size:26px}
+  .goldband__big{font-size:32px}
+  .last__big,.last__head .last__big,.door__big{font-size:29px!important}
+  .piece__banner{font-size:25px}
+}
+@media (min-width:600px) and (max-width:899px){
+  body{background:linear-gradient(180deg,#f1f0ea,#e9e7dd)!important}
+  .fv-date,main,.footer{width:468px;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box}
+  main{background:#fff}
+  .sticky{left:50%!important;right:auto!important;width:444px!important;margin-left:-222px;box-sizing:border-box}
+}
