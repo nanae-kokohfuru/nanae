@@ -1024,3 +1024,21 @@ main{overflow-x:clip}
 .tee__points p{letter-spacing:.04em}
 .btn span{letter-spacing:.06em}
 .door__big{letter-spacing:.08em!important;white-space:nowrap}
+/* round5 */
+.tee__wear{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:18px 0 6px;align-items:start}
+.tee__wear figure{margin:0}
+.tee__wear img{display:block;width:100%;height:auto}
+.tee__wearcap{grid-column:1/-1;text-align:center;font-size:13px!important;line-height:1.9;letter-spacing:.08em;margin:6px 0 0!important;color:var(--accent)}
+.compass{margin:18px 0 6px;text-align:center}
+.compass figure{margin:0}
+.compass img{display:block;width:100%;height:auto}
+.compass__cover img{border:1px solid rgba(232,212,160,.7);box-shadow:0 8px 22px rgba(84,88,72,.25)}
+.compass__lead{font-size:15px;font-weight:700;letter-spacing:.1em;line-height:1.9;margin:16px 0 14px;color:#f6e6bd}
+.compass__shots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;align-items:start}
+.compass__shots figure{padding:3px;border-radius:12px;background:linear-gradient(140deg,#e8d4a0,#b8995a 45%,#f0e1b6 70%,#b8995a);box-shadow:0 6px 16px rgba(84,88,72,.25)}
+.compass__shots figure:nth-child(2){margin-top:22px}
+.compass__shots img{border-radius:9px}
+.compass__note{font-size:12.5px;line-height:1.95;letter-spacing:.05em;margin:16px 0 0}
+.compass__note small{display:block;font-size:11px;opacity:.85;margin-top:4px}
+.ph-tbd{position:relative}
+.ph-tbd::after{content:attr(data-tbd);position:absolute;left:50%;top:16px;transform:translateX(-50%);background:rgba(255,255,255,.92);color:#c0432c;border:2px dashed #c0432c;font-size:14px;font-weight:700;letter-spacing:.1em;padding:6px 14px;white-space:nowrap;z-index:2}
