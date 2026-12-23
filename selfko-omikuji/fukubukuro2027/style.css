@@ -1042,3 +1042,45 @@ main{overflow-x:clip}
 .compass__note small{display:block;font-size:11px;opacity:.85;margin-top:4px}
 .ph-tbd{position:relative}
 .ph-tbd::after{content:attr(data-tbd);position:absolute;left:50%;top:16px;transform:translateX(-50%);background:rgba(255,255,255,.92);color:#c0432c;border:2px dashed #c0432c;font-size:14px;font-weight:700;letter-spacing:.1em;padding:6px 14px;white-space:nowrap;z-index:2}
+
+/* ===== round6：明朝キャッチ・構成ブラッシュアップ ===== */
+.fv__catch.fv__catch--min{display:flex!important;flex-direction:column;align-items:center;font-family:'Shippori Mincho',serif!important;font-weight:800!important;color:#fff;white-space:nowrap!important;line-height:1.22!important;margin:6px 0 12px!important;letter-spacing:.06em!important;font-size:39px!important;text-shadow:0 1px 2px rgba(84,88,72,.55),0 0 12px rgba(108,116,88,.6),0 0 28px rgba(108,116,88,.35)!important}
+.fv__catch--min .fv__m1{display:block;font-size:.86em;letter-spacing:.14em;margin-right:1.6em}
+.fv__catch--min .fv__m2{display:block;margin-left:.8em}
+.item__long{display:inline-block;margin:0 0 12px!important;padding:4px 14px;border:1px solid var(--gold);font-size:13px!important;letter-spacing:.12em;color:#6b5024}
+.item__long b{color:var(--accent);font-size:15px}
+.item__menu{list-style:none;margin:16px 0 14px;padding:0}
+.item__menu li{display:flex;flex-wrap:wrap;align-items:center;gap:0 10px;padding:11px 2px;border-top:1px solid rgba(184,153,90,.5);font-size:14.5px;font-weight:700;letter-spacing:.04em;line-height:1.7}
+.item__menu li:last-child{border-bottom:1px solid rgba(184,153,90,.5)}
+.item__menu li>span{flex:none;width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;font-size:12.5px;display:flex;align-items:center;justify-content:center}
+.item__menu li b{color:var(--accent)}
+.item__menu small{flex-basis:100%;padding-left:36px;font-size:12px;font-weight:500;color:var(--sub)}
+.item__note{font-size:13.5px!important;font-weight:700;color:#6b5024}
+.info__long{display:block;font-size:12px;color:var(--sub)}
+.tee__style{font-size:12.5px!important;color:var(--sub);line-height:1.9;margin:0 0 12px!important}
+.hakai{max-width:640px;margin:110px auto 100px;padding:0 22px;text-align:center}
+.hakai__photo{margin:0 -22px 30px}
+.hakai__photo img{display:block;width:100%;height:auto}
+.hakai__lead{font-size:15px;line-height:2.1;letter-spacing:.08em;margin:0 0 26px}
+.hakai__list{list-style:none;margin:0 auto 30px;padding:0;max-width:440px;text-align:left}
+.hakai__list li{display:flex;gap:14px;align-items:flex-start;padding:18px 4px;border-top:1px solid rgba(184,153,90,.5)}
+.hakai__list li:last-child{border-bottom:1px solid rgba(184,153,90,.5)}
+.hakai__list li>span{flex:none;width:34px;height:34px;border-radius:50%;background:var(--accent);color:#fff;font-size:15px;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.hakai__list p{margin:0;font-size:13.5px;line-height:1.95;letter-spacing:.04em}
+.hakai__list p b{display:block;font-size:17px;letter-spacing:.08em;margin-bottom:4px}
+.hakai__last{font-size:19px;font-weight:700;letter-spacing:.12em;line-height:1.9;color:var(--accent)}
+.naiyo{padding:0 22px 90px}
+.naiyo__en{font-family:var(--en);letter-spacing:.3em;font-size:13px!important;margin:0!important;color:#6b5024}
+.naiyo__title{font-size:25px!important;font-weight:800;letter-spacing:.14em;margin:4px 0 18px!important;color:var(--accent)}
+.naiyo__list{list-style:none;margin:0 auto 20px;padding:0;max-width:380px;text-align:left}
+.naiyo__list li{display:flex;align-items:center;gap:10px;padding:10px 4px;border-bottom:1px dashed rgba(107,80,36,.45);font-size:14px;font-weight:700;letter-spacing:.04em}
+.naiyo__list li>span{flex:none;font-size:11px;padding:2px 8px;background:var(--accent);color:#fff;letter-spacing:.08em}
+.naiyo__list li>b{margin-left:auto;white-space:nowrap;font-size:14px;color:#6b5024}
+.naiyo__sum{font-size:16px!important;font-weight:700;letter-spacing:.12em;margin:0 0 .4em!important}
+.naiyo__sum b{font-size:34px;color:var(--accent);margin:0 2px}
+.naiyo__per{font-size:15px!important;font-weight:700;letter-spacing:.08em;line-height:1.8!important}
+.naiyo__per b{font-size:24px;color:var(--accent);margin:0 2px}
+.naiyo__per small{font-size:12px;font-weight:500}
+.naiyo__last{font-size:14.5px!important;font-weight:700;margin:0!important}
+.apply .info__long{color:rgba(255,255,255,.85)}
+.naiyo__list li{font-size:13.5px}

@@ -18,6 +18,11 @@
     else { el.addEventListener('click', function(e){ e.preventDefault(); }); el.classList.add('is-pending'); }
   });
 
+  // 1b) 1時間あたりの金額（講義6時間）
+  document.querySelectorAll('[data-per-hour]').forEach(function(el){
+    if (C.mainPrice) el.textContent = Math.round(C.mainPrice / 6).toLocaleString('ja-JP');
+  });
+
   // 2) スクロールに合わせて、静かに現れる
   var els = document.querySelectorAll('.fade');
   if ('IntersectionObserver' in window) {
