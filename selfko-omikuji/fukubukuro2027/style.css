@@ -1084,3 +1084,13 @@ main{overflow-x:clip}
 .naiyo__last{font-size:14.5px!important;font-weight:700;margin:0!important}
 .apply .info__long{color:rgba(255,255,255,.85)}
 .naiyo__list li{font-size:13.5px}
+
+/* ===== round7：表紙　キャッチ75%・中央揃え・顔まわりを明るく ===== */
+.fv__catch.fv__catch--min{font-size:29px!important;margin:2px 0 6px!important;line-height:1.25!important}
+.fv__catch--min .fv__m1,.fv__catch--min .fv__m2{margin:0!important;text-align:center}
+.fv__catch--min .fv__m1{font-size:1em;letter-spacing:.1em}
+@media (max-width:899px){
+  .fv__shade{background:linear-gradient(180deg,rgba(84,88,72,0) 0%,rgba(84,88,72,.06) 36%,rgba(84,88,72,.16) 44%,rgba(84,88,72,.16) 54%,rgba(84,88,72,0) 60%)!important}
+  .fv__ja::before{top:-12px!important;bottom:-4px!important;background:linear-gradient(180deg,rgba(96,100,82,0) 0%,rgba(96,100,82,.26) 25%,rgba(96,100,82,.26) 80%,rgba(96,100,82,0) 100%)!important}
+}
+@media (max-width:899px){ .fv picture{margin-top:-280px!important} }
