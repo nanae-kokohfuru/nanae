@@ -8,7 +8,7 @@ window.LP_CONFIG = {
 
   // メインの福袋
   mainName: '大吉福袋',               // 名前が決まったらここだけ変更
-  mainPrice: 15430,
+  mainPrice: 18880,
   mainPriceNote: '税込・Tシャツ送料込',
   mainUrl: '',                       // MOSHの購入URL（未設定の間はボタンを押しても移動しません）
 
