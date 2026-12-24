@@ -1126,3 +1126,37 @@ main{overflow-x:clip}
 .shinan__en{font-family:var(--en);font-size:13px;letter-spacing:.3em;color:var(--gold)}
 .shinan__t{font-size:22px;font-weight:700;letter-spacing:.12em;line-height:1.6;color:#3b2a14}
 .shinan__s{font-size:11px;letter-spacing:.2em;color:var(--accent)}
+/* ===== round8: 実績・声・写真 ===== */
+.tee__deck{margin:22px 0 6px}
+.tee__deck img{display:block;width:100%;height:auto}
+.item__honest{margin:16px 0 0!important;padding:12px 14px;border:1px solid rgba(184,153,90,.55);background:#fbf8f1;font-size:13px!important;line-height:1.9!important}
+.jisseki{padding:72px 22px 64px;background:#fbf8f1;text-align:center}
+.jisseki__photo{margin:0 -22px 30px}
+.jisseki__photo img{display:block;width:100%;height:auto}
+.jisseki__lead{font-size:15px;line-height:2.1;margin-bottom:28px}
+.ladder{list-style:none;margin:0 auto;padding:0;max-width:360px;display:flex;flex-direction:column;gap:10px}
+.ladder li{display:flex;align-items:center;gap:14px;text-align:left;padding:14px 16px;background:#fff;border:1px solid rgba(184,153,90,.5);position:relative}
+.ladder li:nth-child(1){margin:0 0}.ladder li:nth-child(2){margin:0 8px}.ladder li:nth-child(3){margin:0 16px}.ladder li:nth-child(4){margin:0 24px}
+.ladder__p{flex:0 0 auto;min-width:112px;font-family:var(--serif,inherit);font-size:21px;font-weight:700;color:#8a6a2c;letter-spacing:.02em;line-height:1.2}
+.ladder__p small{font-size:.55em;margin-left:1px}
+.ladder li p{margin:0;font-size:12.5px;line-height:1.7}
+.ladder li p b{display:block;font-size:14.5px;color:var(--accent,#c25a3f)}
+.ladder .kari{position:absolute;right:6px;top:4px;font-style:normal;font-size:10px;color:#c0432c;border:1px dashed #c0432c;padding:0 4px}
+.ladder li.ladder__fuku{margin:6px 32px 0;background:#c25a3f;border-color:#c25a3f;color:#fff}
+.ladder__fuku .ladder__p,.ladder__fuku p b{color:#fff}
+.jisseki__last{margin-top:30px;font-size:15px;line-height:2.1;font-weight:700}
+.voice{padding:72px 22px 64px;text-align:center}
+.voice__photo{margin:0 -22px 30px}
+.voice__photo img{display:block;width:100%;height:auto}
+.voice__video{aspect-ratio:16/9;background:#efece2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;margin-bottom:22px;color:#6b5024}
+.voice__video span{font-family:var(--en);letter-spacing:.3em;font-size:13px;color:var(--gold)}
+.voice__video p{margin:0;font-weight:700}
+.voice__video.ph-tbd::after,.voice__list .ph-tbd::after{top:8px;font-size:11px;padding:3px 8px}
+.voice__list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.voice__list li{background:#fbf8f1;border:1px solid rgba(184,153,90,.45);padding:44px 18px 16px;text-align:left}
+.voice__list li p{margin:0 0 6px;font-size:14px;line-height:1.9}
+.voice__list li small{color:var(--sub)}
+.ladder li.ladder__fuku p b,.ladder li.ladder__fuku .ladder__p{color:#fff}
+.ladder .kari{right:auto;left:-1px;top:-9px;background:#fff}
+.ladder li p{white-space:nowrap}
+.ladder li.ladder__fuku{margin:6px 16px 0}
