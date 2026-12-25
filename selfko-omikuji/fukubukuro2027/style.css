@@ -1247,3 +1247,28 @@ main{overflow-x:clip}
 .last__shade{bottom:auto!important;height:0!important}
 .last__text{position:relative!important;top:auto!important;bottom:auto!important;transform:none!important;padding:26px 20px 40px!important;color:var(--ink)!important;text-shadow:none!important}
 .last__text .last__sub{color:var(--ink)!important}
+/* round10 */
+.pair{margin:22px 0;padding:24px 18px;background:#fff;border:1px solid var(--accent,#c25a3f);outline:1px solid rgba(194,90,63,.35);outline-offset:-7px;text-align:center}
+.pair__tag{display:inline-block;margin:0 0 10px!important;background:var(--accent,#c25a3f);color:#fff;font-size:12px;font-weight:700;letter-spacing:.2em;padding:3px 12px}
+.pair__big{font-size:16px;line-height:1.9!important;font-weight:700;margin:0 0 10px!important}
+.pair__big b{font-size:22px;color:var(--accent,#c25a3f);letter-spacing:.08em}
+.pair__tee{line-height:2!important;margin:14px 0 10px!important}
+.pair__tee b{color:#8a6a2c}
+.pair__note{font-size:11.5px!important;color:var(--sub);line-height:1.8!important;margin:0!important}
+.digest__pair{font-size:13px;margin:-4px 0 14px;color:#6b5024}
+.digest__pair b{color:var(--accent,#c25a3f);font-size:15px;margin-left:4px}
+.shinan__t{font-size:20px!important}
+.dojo{list-style:none;margin:16px 0 0;padding:14px 12px;background:#fbf8f1;border:1px solid rgba(184,153,90,.5);display:grid;grid-template-columns:1fr 1fr;gap:6px 10px}
+.dojo li{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:700;letter-spacing:.02em;line-height:1.4}
+.dojo li span{flex:0 0 22px;height:22px;border-radius:50%;background:var(--accent,#c25a3f);color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px}
+.dojo__kind{text-align:center;margin:14px 0 6px!important;line-height:1.9!important}
+.dojo__kind b{color:var(--accent,#c25a3f);font-size:15px}
+.stage{margin-top:80px;background:#fbf8f1}
+.stage__photo{margin:0}
+.stage__photo img{display:block;width:100%;height:auto}
+.stage__text{padding:30px 22px 10px;text-align:center}
+.stage__en{font-family:var(--en);letter-spacing:.3em;color:var(--gold,#b8995a);font-size:13px;margin:0 0 10px}
+.stage__big{font-size:24px;line-height:1.75;font-weight:700;letter-spacing:.1em;margin:0 0 16px}
+.stage__sub{font-size:14.5px;line-height:2.1;margin:0}
+.stage+.last{margin-top:0!important}
+.dojo li{font-size:12px;letter-spacing:0}.pair__note{font-size:11px!important}
