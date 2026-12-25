@@ -1272,3 +1272,9 @@ main{overflow-x:clip}
 .stage__sub{font-size:14.5px;line-height:2.1;margin:0}
 .stage+.last{margin-top:0!important}
 .dojo li{font-size:12px;letter-spacing:0}.pair__note{font-size:11px!important}
+.pair__how{margin:12px 0!important;padding:10px;background:#fbf8f1;font-size:13px!important;line-height:1.9!important}
+.pair__how b{color:var(--accent,#c25a3f)}
+.digest__split{display:block;margin-top:6px;font-size:12.5px;color:#6b5024}
+.digest__split b{color:var(--accent,#c25a3f);font-size:15px;margin:0 2px}
+.naiyo__split{margin:12px 0 0;font-size:13px;line-height:1.9}
+.naiyo__split b{color:var(--accent,#c25a3f);font-size:16px;margin:0 2px}

@@ -31,7 +31,7 @@ window.LP_CONFIG = {
   tshirtShipping: '2月上旬より順次発送',
   tshirtOnly: null,                  // 例：'Tシャツは福袋の中身としてのみお届けします。単品販売はありません。'
 
-  payment: 'クレジットカード',
+  payment: 'クレジットカード（1回払い・2回払い）／銀行振込',
 
   // フッター
   lawUrl: 'tokusho.html',                        // 特定商取引法に基づく表記

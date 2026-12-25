@@ -25,6 +25,10 @@
     if (C.mainPrice) el.textContent = Math.round(C.mainPrice / 6).toLocaleString('ja-JP');
   });
 
+  document.querySelectorAll('[data-per-half]').forEach(function(el){
+    if (C.mainPrice) el.textContent = Math.ceil(C.mainPrice / 2).toLocaleString('ja-JP');
+  });
+
   // 2) スクロールに合わせて、静かに現れる
   var els = document.querySelectorAll('.fade');
   if ('IntersectionObserver' in window) {
