@@ -15,6 +15,7 @@ window.LP_CONFIG = {
   // 販売期間
   saleStart: '2027年1月5日（火）',
   saleEnd: '2027年1月23日（土）',
+  saleOpenNote: '1月5日（火）朝9時　受付開始',   // 販売開始前、申し込みボタンに出す一文（mainUrl を入れると消えます）
 
   // 講義
   day1: '1月25日（月）',             // 確定
@@ -31,13 +32,6 @@ window.LP_CONFIG = {
   tshirtOnly: null,                  // 例：'Tシャツは福袋の中身としてのみお届けします。単品販売はありません。'
 
   payment: 'クレジットカード',
-
-  // 上位の福袋
-  premiumName: '一粒万倍福袋',
-  premiumPrice: 111111,
-  premiumLabel: '特上',
-  premiumCapNote: '先着1名さま　埋まり次第　受付終了です',
-  premiumUrl: '',                    // MOSHの購入URL（MOSH側の在庫数は1。第2期を開けるときは表示と在庫を一緒に更新）
 
   // フッター
   lawUrl: 'tokusho.html',                        // 特定商取引法に基づく表記

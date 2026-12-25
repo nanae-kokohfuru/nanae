@@ -15,7 +15,9 @@
   document.querySelectorAll('[data-href]').forEach(function(el){
     var url = C[el.getAttribute('data-href')];
     if (url) { el.href = url; el.target = '_blank'; el.rel = 'noopener'; }
-    else { el.addEventListener('click', function(e){ e.preventDefault(); }); el.classList.add('is-pending'); }
+    else { el.addEventListener('click', function(e){ e.preventDefault(); }); el.classList.add('is-pending');
+      var sub = el.querySelector('.btn__sub');
+      if (sub && C.saleOpenNote) { var n = document.createElement('em'); n.className = 'btn__open'; n.textContent = C.saleOpenNote; sub.appendChild(n); } }
   });
 
   // 1b) 1時間あたりの金額（講義6時間）
@@ -39,7 +41,7 @@
   // 3) 追従ボタン：ファーストビューを過ぎたら出す。申込エリアが見えている間は隠す
   var sticky = document.getElementById('sticky');
   var fv = document.querySelector('.fv');
-  var hideOn = document.querySelectorAll('.apply, .premium, .last, .door');
+  var hideOn = document.querySelectorAll('.apply, .last, .door');
   function update(){
     var past = fv.getBoundingClientRect().bottom < 0;
     var over = Array.prototype.some.call(hideOn, function(s){
