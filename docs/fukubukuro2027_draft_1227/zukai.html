@@ -1,0 +1,37 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:900px;background:#fbf8f1;font-family:'Shippori Mincho',serif;color:#3a322b;padding:30px}
+h1{font-size:20px;color:#5b4632;text-align:center;letter-spacing:.1em}
+.note{font-size:12px;color:#7a6e63;text-align:center;margin:4px 0 20px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.c{background:#fff;border:1px solid #d9c79c;padding:16px}
+.c h2{font-size:15px;color:#c25a3f;margin-bottom:8px}
+svg{width:100%;height:auto;display:block}
+</style></head><body>
+<h1>図解案（本体には未実装・確認用）</h1>
+<p class="note">指示書06の言葉だけを使っています　どちらか一方　または両方を入れる想定です</p>
+<div class="row">
+<div class="c"><h2>案A　入れ子の円</h2>
+<svg viewBox="0 0 400 400" font-family="Shippori Mincho">
+<circle cx="200" cy="200" r="190" fill="#f6efdf" stroke="#b8995a"/>
+<circle cx="200" cy="215" r="145" fill="#fbf6ea" stroke="#b8995a"/>
+<circle cx="200" cy="232" r="100" fill="#fff" stroke="#b8995a"/>
+<circle cx="200" cy="250" r="55" fill="#c25a3f"/>
+<text x="200" y="40" text-anchor="middle" font-size="18" font-weight="800" fill="#5b4632">人生</text>
+<text x="200" y="98" text-anchor="middle" font-size="16" font-weight="700" fill="#5b4632">暮らし</text>
+<text x="200" y="160" text-anchor="middle" font-size="14" font-weight="700" fill="#5b4632">大切な人との関係</text>
+<text x="200" y="256" text-anchor="middle" font-size="16" font-weight="800" fill="#fff">仕事</text>
+</svg></div>
+<div class="c"><h2>案B　土台から積み上がる</h2>
+<svg viewBox="0 0 400 400" font-family="Shippori Mincho">
+<polygon points="200,40 330,150 70,150" fill="#c25a3f"/>
+<text x="200" y="118" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">その上で発揮される</text>
+<text x="200" y="138" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">影響力</text>
+<rect x="60" y="165" width="280" height="80" fill="#fff" stroke="#b8995a"/>
+<text x="200" y="212" text-anchor="middle" font-size="16" font-weight="700" fill="#5b4632">自分自身との関係</text>
+<rect x="30" y="260" width="340" height="100" fill="#f6efdf" stroke="#b8995a"/>
+<text x="200" y="318" text-anchor="middle" font-size="18" font-weight="800" fill="#5b4632">家庭という土台</text>
+</svg></div>
+</div></body></html>
