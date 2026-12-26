@@ -13,7 +13,7 @@ window.LP_CONFIG = {
   mainUrl: '',                       // 購入ページのURL（未設定の間はボタンを押しても移動しません）
 
   // 販売期間
-  saleStart: '2027年1月5日（火）',
+  saleStart: '2027年1月5日（火）朝9時',
   saleEnd: '2027年1月23日（土）',
   saleOpenNote: '1月5日（火）朝9時　受付開始',   // 販売開始前、申し込みボタンに出す一文（mainUrl を入れると消えます）
 
@@ -27,7 +27,7 @@ window.LP_CONFIG = {
   archiveLimit: '2027年3月31日まで',
 
   // Tシャツ
-  tshirtSizes: 'フリーサイズ（L）',
+  tshirtSizes: 'フリーサイズ（L相当）',
   tshirtShipping: '2月上旬より順次発送',
   tshirtOnly: null,                  // 例：'Tシャツは福袋の中身としてのみお届けします。単品販売はありません。'
 

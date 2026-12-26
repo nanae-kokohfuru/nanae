@@ -1,0 +1,16 @@
+/* draft専用の追加（元の style.css は変更しない） */
+.gold-frame{margin:26px auto!important;padding:22px 16px;max-width:320px;border:1px solid rgba(184,153,90,.7);outline:1px solid rgba(184,153,90,.3);outline-offset:4px;text-align:center}
+.how__key b{color:#d98b8b;font-family:'Shippori Mincho',serif;font-weight:500}
+.ai-front{color:var(--accent,#c25a3f);letter-spacing:.06em}
+.tree{margin:0 auto 34px;max-width:320px;display:flex;align-items:center;gap:10px}
+.tree__svg{width:118px;flex:none}
+.tree__labels{list-style:none;margin:0;padding:0;font-size:12.5px;line-height:1.7;letter-spacing:.06em}
+.tree__labels li{padding:6px 0;border-bottom:1px dotted rgba(184,153,90,.5)}
+.tree__labels b{display:block;font-size:11px;color:#8a6d3b;letter-spacing:.2em}
+.bridge--same span{display:block;font-size:19px;font-weight:700;color:#a07c3a;letter-spacing:.08em;margin:0 0 14px}
+.steps__hotto{font-size:13px!important;color:#7a6e63;margin-top:12px!important}
+.ig-shots{display:grid;gap:18px;margin:22px 0 6px}
+.ig-shots figure{margin:0}
+.ig-shots img{width:100%;height:auto;display:block;border:1px solid rgba(184,153,90,.4)}
+.ig-shots figcaption{font-size:12px;line-height:1.8;color:#7a6e63;margin-top:6px;letter-spacing:.04em}
+.who__note{text-align:center;font-size:14px;line-height:2;margin:18px 0 0;color:#6b5024}
