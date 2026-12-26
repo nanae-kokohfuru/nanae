@@ -1,0 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700;800&family=Cormorant+Garamond:wght@500&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:540px;background:#fbf8f1;font-family:'Shippori Mincho',serif;color:#3a322b;letter-spacing:.04em;-webkit-font-smoothing:antialiased}
+.card{position:relative;padding:26px 22px 30px;background:#fbf8f1;border:1px solid #d9c79c;outline:1px solid #d9c79c;outline-offset:-8px}
+img{display:block;width:100%;height:auto}
