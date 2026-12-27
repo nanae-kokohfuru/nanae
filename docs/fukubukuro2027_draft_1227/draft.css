@@ -14,3 +14,7 @@
 .ig-shots img{width:100%;height:auto;display:block;border:1px solid rgba(184,153,90,.4)}
 .ig-shots figcaption{font-size:12px;line-height:1.8;color:#7a6e63;margin-top:6px;letter-spacing:.04em}
 .who__note{text-align:center;font-size:14px;line-height:2;margin:18px 0 0;color:#6b5024}
+.ph-plain{margin:22px 0}
+.ph-plain img{width:100%;height:auto;display:block}
+.ph-plain figcaption{font-size:12px;line-height:1.8;color:#7a6e63;margin-top:6px;letter-spacing:.04em}
+.ph-before-apply{margin:0}
