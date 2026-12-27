@@ -13,31 +13,40 @@
   function putPhoto(name,blob,cb){db(function(d){if(!d)return cb&&cb();var t=d.transaction('p','readwrite');t.objectStore('p').put(blob,name);t.oncomplete=function(){cb&&cb()};t.onerror=function(){cb&&cb()}})}
   function loadPhotos(cb){db(function(d){if(!d)return cb();var t=d.transaction('p','readonly'),st=t.objectStore('p'),c=st.openCursor();c.onsuccess=function(){var k=c.result;if(k){UP[k.key]=URL.createObjectURL(k.value);GU['up:'+k.key]=UP[k.key];k.continue()}else cb()}})}
   function path(el){var p=[];while(el&&el!==document.body){var i=1,s=el;while((s=s.previousElementSibling))i++;p.unshift(el.tagName.toLowerCase()+':nth-child('+i+')');el=el.parentElement}return 'body>'+p.join('>')}
-  function rec(el){var k=path(el);return store[k]||(store[k]={})}
+  function rec(el){var k=path(el);var r=store[k]||(store[k]={});if(!r.fp&&r.html==null){try{r.fp=fp(el)}catch(e){}}return r}
   function save(){localStorage.setItem(KEY,JSON.stringify(store))}
   function apply(el,r){
     el.style.zoom=r.zoom||'';
     var cs0=getComputedStyle(el);
     if(el.dataset.edMb==null)el.dataset.edMb=parseFloat(cs0.marginBottom)||0;
-    el.style.translate=(r.x||r.y)?((r.x||0)+'px '+(r.y||0)+'px'):'';
+    if(r.x||r.y)el.style.setProperty('translate',(r.x||0)+'px '+(r.y||0)+'px','important');else el.style.removeProperty('translate');
     if((r.x||r.y)&&/^inline$/.test(cs0.display))el.style.display='inline-block';
     if(r.x||r.y){var a=el.parentElement;while(a&&a!==document.body){if(!a.classList.contains('fv')&&getComputedStyle(a).overflow!=='visible')a.style.setProperty('overflow','visible','important');a=a.parentElement}}
-    if(r.bg!=null){if(r.bg)el.style.setProperty('background',r.bg,'important');else el.style.setProperty('background','none','important')}else el.style.removeProperty('background');
+    if(r.w){el.style.setProperty('width',r.w+'px','important');el.style.setProperty('max-width','none','important');if(getComputedStyle(el).position==='static'||getComputedStyle(el).position==='relative'){el.style.setProperty('margin-left','auto','important');el.style.setProperty('margin-right','auto','important')}}else{el.style.removeProperty('width');el.style.removeProperty('max-width');el.style.removeProperty('margin-left');el.style.removeProperty('margin-right')}
+    if(r.h){el.style.setProperty('height',r.h+'px','important');el.style.setProperty('min-height','0','important')}else{el.style.removeProperty('height');el.style.removeProperty('min-height')}
+    var pim=el.tagName==='IMG'?el:(el.querySelector?el.querySelector('img'):null);
+    if(pim&&(r.iz||r.ix||r.iy)){pim.style.setProperty('transform','translate('+(r.ix||0)+'%,'+(r.iy||0)+'%) scale('+(r.iz||1)+')','important');pim.style.setProperty('transform-origin','center','important');var fr=pim.parentElement;if(fr)fr.style.setProperty('overflow','hidden','important')}else if(pim&&pim.style.transform){pim.style.removeProperty('transform')}
+    if(el.dataset.edBg==null)el.dataset.edBg=getComputedStyle(el).backgroundColor;
+    var bgc=r.bg!=null?r.bg:null;
+    if(r.bga!=null){var base=(bgc&&/^#/.test(bgc))?bgc:(bgc==null?el.dataset.edBg:null);var m=base&&(base[0]==='#'?[parseInt(base.substr(1,2),16),parseInt(base.substr(3,2),16),parseInt(base.substr(5,2),16)]:(base.match(/[\d.]+/g)||[]).slice(0,3).map(Number));if(m&&m.length===3)bgc='rgba('+m.join(',')+','+r.bga+')';else if(bgc==null)bgc=null}
+    if(bgc!=null){if(bgc){el.style.setProperty('background',bgc,'important');}else el.style.setProperty('background','none','important')}else el.style.removeProperty('background');
     if(r.mb)el.style.setProperty('margin-bottom',(+el.dataset.edMb+r.mb)+'px','important');else el.style.removeProperty('margin-bottom');
     el.style.letterSpacing=r.ls!=null?r.ls+'em':'';
     el.style.lineHeight=r.lh!=null?String(r.lh):'';
     el.style.fontWeight=r.fw||'';
-    el.style.color=r.color||'';
+    if(r.color){el.style.setProperty('color',r.color,'important');el.style.setProperty('-webkit-text-fill-color',r.color,'important')}else{el.style.removeProperty('color');el.style.removeProperty('-webkit-text-fill-color')}
     if(r.hide)el.style.setProperty('display','none','important');else if(el.style.getPropertyValue('display')==='none')el.style.removeProperty('display');
     if(r.html!=null&&el.innerHTML!==r.html)el.innerHTML=r.html;
     if(r.src){var im=el.tagName==='IMG'?el:el.querySelector('img');if(im&&GU[r.src]){im.removeAttribute('srcset');im.src=GU[r.src];im.loading='eager'}}
   }
-  function applyAll(){Object.keys(store).forEach(function(k){var el=document.querySelector(k);if(el)apply(el,store[k])})}
+  function fp(el){return ((el.innerText||'')+'|'+((el.querySelector&&el.querySelector('img')||{}).getAttribute?(el.querySelector('img')||el).getAttribute('src')||'':'')).replace(/\s+/g,'').slice(0,60)}
+  function find(k,r){var el=null;try{el=document.querySelector(k)}catch(e){}if(el&&(!r.fp||fp(el)===r.fp||r.html!=null||r.src))return el;if(r.fp){var tag=(k.split('>').pop().split(':')[0])||'*';var all=document.querySelectorAll(tag);for(var i=0;i<all.length;i++)if(fp(all[i])===r.fp)return all[i]}return el}
+  function applyAll(){Object.keys(store).forEach(function(k){var el=find(k,store[k]);if(el)apply(el,store[k])})}
   if(!EDIT){var go=function(){loadPhotos(applyAll)};if(document.readyState==='complete')go();else addEventListener('load',go);return}
 
   var css=document.createElement('style');
   css.textContent='.fade{opacity:1!important;transform:none!important}.sticky{display:none!important}'+
-  '.ed-sel{outline:2px dashed #e0457b!important;outline-offset:2px;touch-action:none;cursor:move}#edh{position:fixed;z-index:99998;width:24px;height:24px;background:#e0457b;border:2px solid #fff;border-radius:4px;display:none;touch-action:none;cursor:nwse-resize;box-shadow:0 1px 4px rgba(0,0,0,.3)}'+
+  '.ed-sel{outline:2px dashed #e0457b!important;outline-offset:2px;touch-action:none;cursor:move}#edhw,#edhh{position:fixed;z-index:99998;background:#4a90e2;border:2px solid #fff;border-radius:4px;display:none;touch-action:none;box-shadow:0 1px 4px rgba(0,0,0,.3)}#edhw{width:16px;height:40px;cursor:ew-resize}#edhh{width:40px;height:16px;cursor:ns-resize}#edh{position:fixed;z-index:99998;width:24px;height:24px;background:#e0457b;border:2px solid #fff;border-radius:4px;display:none;touch-action:none;cursor:nwse-resize;box-shadow:0 1px 4px rgba(0,0,0,.3)}'+
   '#ed{position:fixed;left:0;right:0;bottom:0;z-index:99999;background:rgba(255,255,255,.97);border-top:2px solid #e0457b;font:13px/1.3 sans-serif;color:#333;padding:6px 6px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -4px 16px rgba(0,0,0,.15)}'+
   '#ed .r{display:flex;flex-wrap:wrap;gap:4px;margin:3px 0}#ed button{flex:1 0 auto;min-width:44px;padding:9px 6px;border:1px solid #ccc;border-radius:6px;background:#fff;font-size:13px;color:#333}'+
   '#ed button.on{background:#e0457b;color:#fff;border-color:#e0457b}#ed .t{font-size:11px;color:#888;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'+
@@ -46,11 +55,11 @@
   document.head.appendChild(css);
 
   var P=document.createElement('div');P.id='ed';
-  P.innerHTML='<div class="r top"><button data-a="min">▼ たたむ</button><button data-a="parent">ひとつ外側</button><button data-a="text">文字を直す</button><button data-a="photo">写真を替える</button><button data-a="out">できた（コピー）</button></div>'+
-  '<div class="t" id="edt">直したい所をタップ → 押したまま動かすと自由に移動　右下のピンクの四角で大きさ</div>'+
+  P.innerHTML='<div class="r top"><button data-a="min">▼ たたむ</button><button data-a="parent">ひとつ外側</button><button data-a="text">文字を直す</button><button data-a="photo">写真を替える</button></div><div class="r"><span style="font-size:12px;align-self:center">枠の中の写真</span><button data-a="iz+">拡大</button><button data-a="iz-">縮小</button><button data-a="iu">↑</button><button data-a="id">↓</button><button data-a="il">←</button><button data-a="ir">→</button><button data-a="out">できた（コピー）</button></div>'+
+  '<div class="t" id="edt">直したい所をタップ → 押したまま動かすと自由に移動　右下ピンク＝大きさ　青＝幅・高さ</div>'+
   '<div class="r"><button data-a="up">上へ</button><button data-a="down">下へ</button><button data-a="left">左へ</button><button data-a="right">右へ</button><button data-a="mbp">下の余白 広</button><button data-a="mbm">下の余白 狭</button></div>'+
   '<div class="r"><button data-a="big">大きく</button><button data-a="small">小さく</button><button data-a="lsp">字間 広</button><button data-a="lsm">字間 狭</button><button data-a="lhp">行間 広</button><button data-a="lhm">行間 狭</button></div>'+
-  '<div class="r"><button data-a="bold">太さ</button><button class="c" data-c="#ffffff" style="background:#fff"></button><button class="c" data-c="#7a5a2c" style="background:#7a5a2c"></button><button class="c" data-c="#a07c3a" style="background:#a07c3a"></button><button class="c" data-c="#c25a3f" style="background:#c25a3f"></button><button class="c" data-c="#3a322b" style="background:#3a322b"></button><button data-a="split">1行ずつ分ける</button><button data-a="hide">隠す</button></div><div class="r"><span style="font-size:12px;align-self:center">背景</span><button class="c" data-bg="#ffffff" style="background:#fff"></button><button class="c" data-bg="#fbf7ee" style="background:#fbf7ee"></button><button class="c" data-bg="#e6e5dc" style="background:#e6e5dc"></button><button class="c" data-bg="#c25a3f" style="background:#c25a3f"></button><button class="c" data-bg="linear-gradient(120deg,#c9a45c,#f2e4ba 50%,#c9a45c)" style="background:linear-gradient(120deg,#c9a45c,#f2e4ba 50%,#c9a45c)"></button><button data-bg="none">なし</button><button data-bg="">元の色</button><button data-a="reset">この所を元に</button><button data-a="all">全部元に</button></div>';
+  '<div class="r"><button data-a="bold">太さ</button><button class="c" data-c="#ffffff" style="background:#fff"></button><button class="c" data-c="#7a5a2c" style="background:#7a5a2c"></button><button class="c" data-c="#a07c3a" style="background:#a07c3a"></button><button class="c" data-c="#c25a3f" style="background:#c25a3f"></button><button class="c" data-c="#3a322b" style="background:#3a322b"></button><button data-a="split">1行ずつ分ける</button><button data-a="hide">隠す</button></div><div class="r"><span style="font-size:12px;align-self:center">背景</span><button class="c" data-bg="#ffffff" style="background:#fff"></button><button class="c" data-bg="#fbf7ee" style="background:#fbf7ee"></button><button class="c" data-bg="#e6e5dc" style="background:#e6e5dc"></button><button class="c" data-bg="#c25a3f" style="background:#c25a3f"></button><button class="c" data-bg="linear-gradient(120deg,#c9a45c,#f2e4ba 50%,#c9a45c)" style="background:linear-gradient(120deg,#c9a45c,#f2e4ba 50%,#c9a45c)"></button><button data-bg="none">なし</button><button data-bg="">元の色</button></div><div class="r" style="align-items:center;gap:6px;font-size:12px">文字の色<input type="color" id="edcc" value="#a07c3a" style="width:44px;height:32px;padding:0;border:0">背景の色<input type="color" id="edbc" value="#ffffff" style="width:44px;height:32px;padding:0;border:0">背景の透け<input type="range" id="edba" min="0" max="100" value="100" style="flex:1;min-width:90px"><button data-a="reset">この所を元に</button><button data-a="all">全部元に</button></div>';
   document.body.appendChild(P);
   var O=document.createElement('div');O.id='edout';O.innerHTML='<b style="font:bold 15px sans-serif">このまま全部コピーして　チャットに貼ってください</b><textarea id="edta" readonly></textarea><div class="r" style="display:flex;gap:6px"><button id="edcp" style="flex:1;padding:10px">コピーする</button><button id="edcl" style="flex:1;padding:10px">閉じる</button></div>';
   document.body.appendChild(O);
@@ -69,13 +78,14 @@
   function stopEdit(){if(editing&&sel){sel.contentEditable='false';var r=rec(sel);r.html=sel.innerHTML;save();}editing=false;P.querySelector('[data-a=text]').classList.remove('on')}
 
   /* ドラッグで自由に動かす（選んである所を押したまま動かす）／右下の四角で大きさ */
-  var H=document.createElement('div');H.id='edh';H.title='大きさ';document.body.appendChild(H);
+  var H=document.createElement('div');H.id='edh';H.title='大きさ';document.body.appendChild(H);var HW=document.createElement('div');HW.id='edhw';HW.className='edhs';HW.title='幅';document.body.appendChild(HW);var HH=document.createElement('div');HH.id='edhh';HH.className='edhs';HH.title='高さ';document.body.appendChild(HH);
   var drag=null,moved=false;
   function scaleOf(el){var w=el.offsetWidth||1;return (el.getBoundingClientRect().width/w)||1}
-  function place(){if(!sel||editing||sel.style.display==='none'){H.style.display='none';return}var b=sel.getBoundingClientRect();H.style.display='block';H.style.left=(b.right-12)+'px';H.style.top=(b.bottom-12)+'px'}
+  function place(){if(!sel||editing||sel.style.display==='none'){H.style.display=HW.style.display=HH.style.display='none';return}var b=sel.getBoundingClientRect();H.style.display='block';H.style.left=(b.right-12)+'px';H.style.top=(b.bottom-12)+'px';HW.style.display='block';HW.style.left=(b.right-8)+'px';HW.style.top=(b.top+b.height/2-20)+'px';HH.style.display='block';HH.style.left=(b.left+b.width/2-20)+'px';HH.style.top=(b.bottom-8)+'px'}
   addEventListener('scroll',place,{passive:true});addEventListener('resize',place);
   document.addEventListener('pointerdown',function(e){
     if(P.contains(e.target)||O.contains(e.target)||(window.__edG&&__edG.contains(e.target)))return;
+    if(e.target===HW||e.target===HH){var bb=sel.getBoundingClientRect(),z=(rec(sel).zoom||1);drag={mode:e.target===HW?'w':'h',sx:e.clientX,sy:e.clientY,w:bb.width/z,h:bb.height/z,z:z};e.preventDefault();e.target.setPointerCapture(e.pointerId);return}
     if(e.target===H){var r=rec(sel);drag={mode:'size',sx:e.clientX,sy:e.clientY,z:r.zoom||1,w:sel.getBoundingClientRect().width};e.preventDefault();H.setPointerCapture(e.pointerId);return}
     if(!sel||editing||!sel.contains(e.target))return;
     var r2=rec(sel);drag={mode:'move',sx:e.clientX,sy:e.clientY,x:r2.x||0,y:r2.y||0,k:scaleOf(sel.parentElement||sel)/ (r2.zoom||1) || 1};moved=false;e.preventDefault();
@@ -83,19 +93,26 @@
   document.addEventListener('pointermove',function(e){
     if(!drag||!sel)return;var r=rec(sel),dx=e.clientX-drag.sx,dy=e.clientY-drag.sy;
     if(drag.mode==='move'){if(Math.abs(dx)+Math.abs(dy)>3)moved=true;var k=scaleOf(sel)/(r.zoom||1)||1;r.x=Math.round(drag.x+dx/k);r.y=Math.round(drag.y+dy/k)}
+    else if(drag.mode==='w'){moved=true;r.w=Math.max(20,Math.round(drag.w+dx/drag.z))}
+    else if(drag.mode==='h'){moved=true;r.h=Math.max(10,Math.round(drag.h+dy/drag.z))}
     else{moved=true;r.zoom=Math.max(.3,+(drag.z*(drag.w+dx)/drag.w).toFixed(2))}
     apply(sel,r);place();e.preventDefault();
   },{passive:false});
-  document.addEventListener('pointerup',function(){if(drag){drag=null;save();place()}});
+  document.addEventListener('pointerup',function(){if(drag){if(drag.mode!=='move')moved=true;drag=null;save();place();setTimeout(function(){moved=false},400)}});
   document.addEventListener('click',function(e){
     if(P.contains(e.target)||O.contains(e.target)||(window.__edG&&__edG.contains(e.target)))return;
     if(editing&&sel&&sel.contains(e.target))return;
     e.preventDefault();e.stopPropagation();
-    if(moved){moved=false;return}
+    if(moved||e.target===H||e.target===HW||e.target===HH||e.target===document.documentElement||e.target===document.body){moved=false;return}
     stopEdit();
     var el=e.target;if(el.tagName==='IMG'&&el.parentElement)el=el.parentElement;choose(el);
   },true);
 
+  P.addEventListener('input',function(e){if(!sel)return;var r=rec(sel);
+    if(e.target.id==='edcc')r.color=e.target.value;
+    if(e.target.id==='edbc')r.bg=e.target.value;
+    if(e.target.id==='edba')r.bga=+(e.target.value/100).toFixed(2);
+    apply(sel,r);save();});
   P.addEventListener('click',function(e){
     var b=e.target.closest('button');if(!b)return;var a=b.getAttribute('data-a'),c=b.getAttribute('data-c'),bgv=b.getAttribute('data-bg');
     if(a==='min'){P.classList.toggle('min');b.textContent=P.classList.contains('min')?'▲ ひらく':'▼ たたむ';return}
@@ -107,6 +124,7 @@
     if(a==='text'){if(editing){stopEdit()}else{editing=true;sel.contentEditable='true';sel.focus();b.classList.add('on')}return}
     var r=rec(sel),st=4;
     if(a==='up')r.y=(r.y||0)-st;if(a==='down')r.y=(r.y||0)+st;if(a==='left')r.x=(r.x||0)-st;if(a==='right')r.x=(r.x||0)+st;
+    if(/^i[z+\-udlr]/.test(a||'')&&a!=='in'){var hasI=sel.tagName==='IMG'||sel.querySelector('img');if(!hasI){T.textContent='写真を選んでください';return}if(a==='iz+')r.iz=+((r.iz||1)+.05).toFixed(2);if(a==='iz-')r.iz=Math.max(.3,+((r.iz||1)-.05).toFixed(2));if(a==='iu')r.iy=(r.iy||0)-2;if(a==='id')r.iy=(r.iy||0)+2;if(a==='il')r.ix=(r.ix||0)-2;if(a==='ir')r.ix=(r.ix||0)+2}
     if(a==='mbp')r.mb=(r.mb||0)+10;if(a==='mbm')r.mb=(r.mb||0)-10;
     if(a==='big')r.zoom=+((r.zoom||1)+.05).toFixed(2);if(a==='small')r.zoom=+((r.zoom||1)-.05).toFixed(2);
     var cs=getComputedStyle(sel),fs=parseFloat(cs.fontSize)||16;
