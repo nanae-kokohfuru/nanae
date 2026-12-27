@@ -22,7 +22,7 @@
 
   var css=document.createElement('style');
   css.textContent='.fade{opacity:1!important;transform:none!important}.sticky{display:none!important}'+
-  '.ed-sel{outline:2px dashed #e0457b!important;outline-offset:2px}'+
+  '.ed-sel{outline:2px dashed #e0457b!important;outline-offset:2px;touch-action:none;cursor:move}#edh{position:fixed;z-index:99998;width:24px;height:24px;background:#e0457b;border:2px solid #fff;border-radius:4px;display:none;touch-action:none;cursor:nwse-resize;box-shadow:0 1px 4px rgba(0,0,0,.3)}'+
   '#ed{position:fixed;left:0;right:0;bottom:0;z-index:99999;background:rgba(255,255,255,.97);border-top:2px solid #e0457b;font:13px/1.3 sans-serif;color:#333;padding:6px 6px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -4px 16px rgba(0,0,0,.15)}'+
   '#ed .r{display:flex;flex-wrap:wrap;gap:4px;margin:3px 0}#ed button{flex:1 0 auto;min-width:44px;padding:9px 6px;border:1px solid #ccc;border-radius:6px;background:#fff;font-size:13px;color:#333}'+
   '#ed button.on{background:#e0457b;color:#fff;border-color:#e0457b}#ed .t{font-size:11px;color:#888;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'+
@@ -32,7 +32,7 @@
 
   var P=document.createElement('div');P.id='ed';
   P.innerHTML='<div class="r top"><button data-a="min">▼ たたむ</button><button data-a="parent">ひとつ外側</button><button data-a="text">文字を直す</button><button data-a="out">できた（コピー）</button></div>'+
-  '<div class="t" id="edt">直したい所をタップしてください</div>'+
+  '<div class="t" id="edt">直したい所をタップ → もう一度押したまま動かすと移動　右下のピンクの四角で大きさ</div>'+
   '<div class="r"><button data-a="up">上へ</button><button data-a="down">下へ</button><button data-a="left">左へ</button><button data-a="right">右へ</button></div>'+
   '<div class="r"><button data-a="big">大きく</button><button data-a="small">小さく</button><button data-a="lsp">字間 広</button><button data-a="lsm">字間 狭</button><button data-a="lhp">行間 広</button><button data-a="lhm">行間 狭</button></div>'+
   '<div class="r"><button data-a="bold">太さ</button><button class="c" data-c="#ffffff" style="background:#fff"></button><button class="c" data-c="#7a5a2c" style="background:#7a5a2c"></button><button class="c" data-c="#a07c3a" style="background:#a07c3a"></button><button class="c" data-c="#c25a3f" style="background:#c25a3f"></button><button class="c" data-c="#3a322b" style="background:#3a322b"></button><button data-a="hide">隠す</button><button data-a="reset">この所を元に</button><button data-a="all">全部元に</button></div>';
@@ -41,13 +41,34 @@
   document.body.appendChild(O);
   var T=document.getElementById('edt');
 
-  function choose(el){if(sel)sel.classList.remove('ed-sel');sel=el;if(!el){T.textContent='直したい所をタップしてください';return}el.classList.add('ed-sel');var t=(el.innerText||el.getAttribute('alt')||el.tagName).replace(/\s+/g,' ').trim();T.textContent='選択中：'+(t.slice(0,40)||el.tagName)}
+  function choose(el){if(sel)sel.classList.remove('ed-sel');sel=el;if(!el){T.textContent='直したい所をタップしてください';return}el.classList.add('ed-sel');setTimeout(place,0);var t=(el.innerText||el.getAttribute('alt')||el.tagName).replace(/\s+/g,' ').trim();T.textContent='選択中：'+(t.slice(0,40)||el.tagName)}
   function stopEdit(){if(editing&&sel){sel.contentEditable='false';var r=rec(sel);r.html=sel.innerHTML;save();}editing=false;P.querySelector('[data-a=text]').classList.remove('on')}
 
+  /* ドラッグで自由に動かす（選んである所を押したまま動かす）／右下の四角で大きさ */
+  var H=document.createElement('div');H.id='edh';H.title='大きさ';document.body.appendChild(H);
+  var drag=null,moved=false;
+  function scaleOf(el){var w=el.offsetWidth||1;return (el.getBoundingClientRect().width/w)||1}
+  function place(){if(!sel||editing||sel.style.display==='none'){H.style.display='none';return}var b=sel.getBoundingClientRect();H.style.display='block';H.style.left=(b.right-12)+'px';H.style.top=(b.bottom-12)+'px'}
+  addEventListener('scroll',place,{passive:true});addEventListener('resize',place);
+  document.addEventListener('pointerdown',function(e){
+    if(P.contains(e.target)||O.contains(e.target))return;
+    if(e.target===H){var r=rec(sel);drag={mode:'size',sx:e.clientX,sy:e.clientY,z:r.zoom||1,w:sel.getBoundingClientRect().width};e.preventDefault();H.setPointerCapture(e.pointerId);return}
+    if(!sel||editing||!sel.contains(e.target))return;
+    var r2=rec(sel);drag={mode:'move',sx:e.clientX,sy:e.clientY,x:r2.x||0,y:r2.y||0,k:scaleOf(sel.parentElement||sel)/ (r2.zoom||1) || 1};moved=false;e.preventDefault();
+  },true);
+  document.addEventListener('pointermove',function(e){
+    if(!drag||!sel)return;var r=rec(sel),dx=e.clientX-drag.sx,dy=e.clientY-drag.sy;
+    if(drag.mode==='move'){if(Math.abs(dx)+Math.abs(dy)>3)moved=true;var k=scaleOf(sel)/(r.zoom||1)||1;r.x=Math.round(drag.x+dx/k);r.y=Math.round(drag.y+dy/k)}
+    else{moved=true;r.zoom=Math.max(.3,+(drag.z*(drag.w+dx)/drag.w).toFixed(2))}
+    apply(sel,r);place();e.preventDefault();
+  },{passive:false});
+  document.addEventListener('pointerup',function(){if(drag){drag=null;save();place()}});
   document.addEventListener('click',function(e){
     if(P.contains(e.target)||O.contains(e.target))return;
     if(editing&&sel&&sel.contains(e.target))return;
-    e.preventDefault();e.stopPropagation();stopEdit();
+    e.preventDefault();e.stopPropagation();
+    if(moved){moved=false;return}
+    stopEdit();
     var el=e.target;if(el.tagName==='IMG'&&el.parentElement)el=el.parentElement;choose(el);
   },true);
 
@@ -69,7 +90,7 @@
     if(c)r.color=c;
     if(a==='hide')r.hide=!r.hide;
     if(a==='reset'){delete store[path(sel)];apply(sel,{});save();choose(sel);return}
-    apply(sel,r);save();
+    apply(sel,r);save();place();
   });
   document.getElementById('edcp').onclick=function(){var t=document.getElementById('edta');t.select();try{navigator.clipboard.writeText(t.value)}catch(e){document.execCommand('copy')}this.textContent='コピーしました'};
   document.getElementById('edcl').onclick=function(){O.style.display='none'};
