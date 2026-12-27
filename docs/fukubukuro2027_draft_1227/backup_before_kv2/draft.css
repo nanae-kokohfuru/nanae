@@ -1,0 +1,44 @@
+/* draft専用の追加（元の style.css は変更しない） */
+.gold-frame{margin:26px auto!important;padding:22px 16px;max-width:320px;border:1px solid rgba(184,153,90,.7);outline:1px solid rgba(184,153,90,.3);outline-offset:4px;text-align:center}
+.how__key b{color:#d98b8b;font-family:'Shippori Mincho',serif;font-weight:500}
+.ai-front{color:var(--accent,#c25a3f);letter-spacing:.06em}
+.tree{margin:0 auto 34px;max-width:320px;display:flex;align-items:center;gap:10px}
+.tree__svg{width:118px;flex:none}
+.tree__labels{list-style:none;margin:0;padding:0;font-size:12.5px;line-height:1.7;letter-spacing:.06em}
+.tree__labels li{padding:6px 0;border-bottom:1px dotted rgba(184,153,90,.5)}
+.tree__labels b{display:block;font-size:11px;color:#8a6d3b;letter-spacing:.2em}
+.bridge--same span{display:block;font-size:19px;font-weight:700;color:#a07c3a;letter-spacing:.08em;margin:0 0 14px}
+.steps__hotto{font-size:13px!important;color:#7a6e63;margin-top:12px!important}
+.ig-shots{display:grid;gap:18px;margin:22px 0 6px}
+.ig-shots figure{margin:0}
+.ig-shots img{width:100%;height:auto;display:block;border:1px solid rgba(184,153,90,.4)}
+.ig-shots figcaption{font-size:12px;line-height:1.8;color:#7a6e63;margin-top:6px;letter-spacing:.04em}
+.who__note{text-align:center;font-size:14px;line-height:2;margin:18px 0 0;color:#6b5024}
+.ph-plain{margin:22px 0}
+.ph-plain img{width:100%;height:auto;display:block}
+.ph-plain figcaption{font-size:12px;line-height:1.8;color:#7a6e63;margin-top:6px;letter-spacing:.04em}
+.ph-before-apply{margin:0}
+
+/* ===== 表紙の文字を読みやすく（写真そのものは無加工・CSSの重ねだけ） ===== */
+/* 共通：ぼやけた光のにじみをやめ、輪郭のはっきりした細い影に。文字を一段太く */
+html[class*="kv-"] .fv__ja{text-shadow:0 1px 2px rgba(28,20,14,.55),0 0 1px rgba(28,20,14,.5)!important}
+html[class*="kv-"] .fv__ja::before{display:none!important}
+html[class*="kv-"] .fv__catch.fv__catch--min{font-family:'Shippori Mincho B1','Shippori Mincho',serif!important;font-weight:800!important;text-shadow:0 1px 2px rgba(28,20,14,.6),0 2px 6px rgba(28,20,14,.35)!important}
+html[class*="kv-"] .fv__thanks{font-weight:800!important;text-shadow:0 1px 2px rgba(28,20,14,.6)!important}
+html[class*="kv-"] .fv__q span{font-weight:800!important}
+html[class*="kv-"] .fv__lead>span{background:rgba(40,30,22,.42)!important;text-shadow:0 1px 2px rgba(28,20,14,.5)!important}
+
+/* 案A：上から自然に暗くなるグラデーション（スクリム）。文字の下だけ少し深く、人物の顔の手前で消える */
+html.kv-a .fv__ja::before{display:block!important;top:-70px!important;bottom:-60px!important;background:linear-gradient(180deg,rgba(40,30,22,0) 0%,rgba(40,30,22,.10) 10%,rgba(40,30,22,.30) 22%,rgba(40,30,22,.46) 34%,rgba(40,30,22,.50) 50%,rgba(40,30,22,.46) 66%,rgba(40,30,22,.30) 78%,rgba(40,30,22,.10) 90%,rgba(40,30,22,0) 100%)!important}
+
+/* 案B：うっすら暗くしたうえで、文字だけ細い金の二重枠の中に（熨斗紙のような窓） */
+html.kv-b .fv__shade{display:block!important;background:linear-gradient(180deg,rgba(40,30,22,0) 20%,rgba(40,30,22,.18) 36%,rgba(40,30,22,.18) 56%,rgba(40,30,22,0) 68%)!important}
+html.kv-b .fv__ja{background:rgba(44,34,26,.34)!important;border:1px solid rgba(232,210,154,.85);outline:1px solid rgba(232,210,154,.45);outline-offset:4px;margin:0 auto;max-width:340px;padding:12px 10px 14px!important}
+html.kv-b .fv__lead>span{background:none!important}
+
+/* 案C：暗くせず、生成りの和紙の帯に濃い茶の文字（札と同じ世界観） */
+html.kv-c .fv__shade{display:none!important}
+html.kv-c .fv__ja{background:rgba(251,247,238,.86)!important;border-top:1px solid #c9ae72;border-bottom:1px solid #c9ae72;text-shadow:none!important;margin:0 -14px;padding:12px 14px 14px!important}
+html.kv-c .fv__ja,html.kv-c .fv__ja *{color:#4a3526!important;text-shadow:none!important}
+html.kv-c .fv__lead>span{background:none!important}
+html.kv-c .fv__lead .kira{color:#c25a3f!important}

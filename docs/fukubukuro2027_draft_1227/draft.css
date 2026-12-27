@@ -29,7 +29,7 @@ html[class*="kv-"] .fv__q span{font-weight:800!important}
 html[class*="kv-"] .fv__lead>span{background:rgba(40,30,22,.42)!important;text-shadow:0 1px 2px rgba(28,20,14,.5)!important}
 
 /* 案A：上から自然に暗くなるグラデーション（スクリム）。文字の下だけ少し深く、人物の顔の手前で消える */
-html.kv-a .fv__ja::before{display:block!important;top:-70px!important;bottom:-60px!important;background:linear-gradient(180deg,rgba(40,30,22,0) 0%,rgba(40,30,22,.10) 10%,rgba(40,30,22,.30) 22%,rgba(40,30,22,.46) 34%,rgba(40,30,22,.50) 50%,rgba(40,30,22,.46) 66%,rgba(40,30,22,.30) 78%,rgba(40,30,22,.10) 90%,rgba(40,30,22,0) 100%)!important}
+
 
 /* 案B：うっすら暗くしたうえで、文字だけ細い金の二重枠の中に（熨斗紙のような窓） */
 html.kv-b .fv__shade{display:block!important;background:linear-gradient(180deg,rgba(40,30,22,0) 20%,rgba(40,30,22,.18) 36%,rgba(40,30,22,.18) 56%,rgba(40,30,22,0) 68%)!important}
@@ -42,3 +42,34 @@ html.kv-c .fv__ja{background:rgba(251,247,238,.86)!important;border-top:1px soli
 html.kv-c .fv__ja,html.kv-c .fv__ja *{color:#4a3526!important;text-shadow:none!important}
 html.kv-c .fv__lead>span{background:none!important}
 html.kv-c .fv__lead .kira{color:#c25a3f!important}
+
+/* ===== 表紙 第2版：写真を主役に ===== */
+html[class*="kv-"] .fv__ja::before{display:block!important;top:-40px!important;bottom:-40px!important;background:linear-gradient(180deg,rgba(var(--veil),0) 0%,rgba(var(--veil),.12) 12%,rgba(var(--veil),.32) 28%,rgba(var(--veil),.40) 50%,rgba(var(--veil),.32) 72%,rgba(var(--veil),.12) 88%,rgba(var(--veil),0) 100%)!important}
+html.kv-a{--veil:122,92,68}
+html.kv-k{--veil:104,112,74}
+html[class*="kv-"] .fv__ja{text-shadow:0 1px 2px rgba(70,50,34,.6),0 0 1px rgba(70,50,34,.5)!important}
+html[class*="kv-"] .fv__catch.fv__catch--min{text-shadow:0 1px 2px rgba(70,50,34,.65),0 2px 6px rgba(70,50,34,.35)!important}
+html[class*="kv-"] .fv__thanks{text-shadow:0 1px 2px rgba(70,50,34,.65)!important}
+html[class*="kv-"] .fv__lead>span{background:rgba(var(--veil),.34)!important;text-shadow:0 1px 2px rgba(70,50,34,.55)!important}
+/* 写真の上のもや（マスク）をやめ、写真を大きく上へ */
+html[class*="kv-"] .fv__bg{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 5%,#000 94%,transparent 100%)!important;mask-image:linear-gradient(180deg,transparent 0,#000 5%,#000 94%,transparent 100%)!important}
+html[class*="kv-"] .fv picture{margin-top:var(--pic-mt,-290px)!important}
+/* 札：80%に。少し透ける本物のポチ袋らしさ（ごく控えめな立体感） */
+html[class*="kv-"] .tag{zoom:.8;background:linear-gradient(180deg,rgba(255,253,248,.80) 0%,rgba(250,246,238,.76) 60%,rgba(240,234,222,.78) 100%)!important;box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 -1px 0 rgba(160,130,90,.18) inset,1px 0 0 rgba(160,130,90,.12) inset,-1px 0 0 rgba(255,255,255,.5) inset,0 10px 18px -10px rgba(80,58,40,.45),0 2px 4px rgba(80,58,40,.12)!important}
+html[class*="kv-"] .tag__row{position:relative}
+/* 金の囲み */
+.fvb{display:flex!important;flex-direction:column;align-items:center;gap:1px;line-height:1.45!important;margin:0!important}
+.fvb__s{font-size:11px;letter-spacing:.08em;font-weight:700}
+.fvb__l{font-size:19px;letter-spacing:.1em;font-weight:800}
+.fvb__x{font-size:12px;line-height:1.1}
+.fvb__m{font-size:14px;letter-spacing:.06em;font-weight:800}
+.fvb--2{margin-top:8px!important;padding-top:7px;border-top:1px solid rgba(138,108,52,.45);width:100%}
+.fvb--2 .fvb__l{font-size:20px}
+/* 赤い帯：縦書きの詩と、赤い枠の一文 */
+.fv-date{padding:40px 20px 38px!important}
+.poem-v{writing-mode:vertical-rl;margin:0 auto 26px!important;font-family:'Shippori Mincho',serif;font-weight:700;font-size:27px!important;line-height:1.9!important;letter-spacing:.24em!important;color:#fff;height:13.2em;display:block}
+.poem-v>span{display:block}
+.poem-v>span:nth-child(2){padding-top:1.6em}
+.poem-v>span:nth-child(3){padding-top:3.6em;color:#f6e3a8}
+.poem-v .tcy{text-combine-upright:all;-webkit-text-combine:horizontal;letter-spacing:0}
+.fv-date__box{display:inline-block;margin:0 auto!important;background:#fbf7ee;color:#c25a3f!important;font-family:'Shippori Mincho',serif;font-weight:800;font-size:20px!important;line-height:1.9!important;letter-spacing:.14em!important;padding:16px 26px 18px;border:2px solid #c25a3f;outline:1px solid rgba(232,210,154,.95);outline-offset:-7px}
