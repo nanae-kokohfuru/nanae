@@ -136,10 +136,11 @@
 
   function inUI(t){return ['ed','edtb','edout','edgal','edlist','edt'].some(function(i){var n=document.getElementById(i);return n&&n.contains(t)})}
   var LP=null;
+  function frameOf(el){if(el&&el.tagName==='IMG'){var p=el.parentElement;if(p&&p.tagName==='PICTURE')p=p.parentElement;if(p&&p!==document.body&&/^(FIGURE|A|DIV|SPAN|P)$/.test(p.tagName)&&p.querySelectorAll('img').length===1&&!(p.innerText||'').trim())return p;if(p&&p.tagName==='FIGURE'&&p.querySelectorAll('img').length===1)return p}return el}
   function ownText(el){for(var n=el.firstChild;n;n=n.nextSibling)if(n.nodeType===3&&n.nodeValue.trim())return true;return false}
   function norm(t){var s=t.closest&&t.closest('svg');if(s){var up=s.parentElement&&s.parentElement.closest('svg');while(up){s=up;up=s.parentElement&&s.parentElement.closest('svg')}if(s.id!=='edsym'&&!s.querySelector('symbol'))return s}return t}
   function stack(){if(!LP)return [];return document.elementsFromPoint(LP[0],LP[1]).map(norm).filter(function(x,i,a){return a.indexOf(x)===i&&x!==document.body&&x!==document.documentElement&&!inUI(x)&&x!==H&&x!==HW&&x!==HH})}
-  function choose(el){if(sel)sel.classList.remove('ed-sel');sel=el;if(!el){T.textContent='直したい所をタップしてください';return}el.classList.add('ed-sel');setTimeout(place,0);var t=(el.innerText||el.getAttribute('alt')||el.tagName).replace(/\s+/g,' ').trim();T.textContent='選択中：'+(t.slice(0,40)||el.tagName)}
+  function choose(el){if(sel)sel.classList.remove('ed-sel');sel=el;if(!el){T.textContent='直したい所をタップしてください';return}el.classList.add('ed-sel');setTimeout(place,0);var t=(el.innerText||el.getAttribute('alt')||el.tagName).replace(/\s+/g,' ').trim();T.textContent='選択中：'+(t.slice(0,40)||(el.querySelector&&el.querySelector('img')||el.tagName==='IMG'?'写真（ダブルクリックで写真の位置調整）':el.tagName==='svg'?'梅・アイコン':el.tagName))}
   function stopEdit(){if(editing&&sel){sel.contentEditable='false';var r=rec(sel);r.html=sel.innerHTML;save();}editing=false;P.querySelector('[data-a=text]').classList.remove('on')}
 
   /* ドラッグで自由に動かす（選んである所を押したまま動かす）／右下の四角で大きさ */
@@ -171,7 +172,8 @@
     if(inUI(e.target)||O.contains(e.target))return;
     var el=e.target;if(el.closest&&el.closest('svg'))return;
     while(el&&el!==document.body&&!ownText(el)&&el.parentElement&&el.children.length<=1&&!(el.innerText||'').trim())el=el.parentElement;
-    if(!el||el===document.body||el.tagName==='IMG')return;
+    var im0=e.target.tagName==='IMG'?e.target:(e.target.querySelector&&e.target.children.length<=2?e.target.querySelector('img'):null);if(im0){e.preventDefault();stopEdit();choose(im0);place();T.textContent='写真の位置調整中：ドラッグで位置、右下のピンクで拡大縮小。終わったら外をクリック';return}
+    if(!el||el===document.body)return;
     e.preventDefault();stopEdit();choose(el);editing=true;touchH(el);el.contentEditable='true';el.focus();place();
     T.textContent='文字を直してください　終わったら外をタップ';
   },true);
@@ -181,7 +183,7 @@
     e.preventDefault();e.stopPropagation();
     if(moved||e.target===H||e.target===HW||e.target===HH||e.target===document.documentElement||e.target===document.body){moved=false;return}
     stopEdit();
-    var el=norm(e.target);LP=[e.clientX,e.clientY];var st=stack();var guard=0;while(el&&el.children&&el.children.length&&el.tagName!=='svg'&&!ownText(el)&&/rgba\(0, 0, 0, 0\)|transparent/.test(getComputedStyle(el).backgroundColor)&&getComputedStyle(el).backgroundImage==='none'&&guard++<5){var i=st.indexOf(el);if(i<0||i+1>=st.length)break;el=st[i+1]}choose(el);
+    var el=norm(e.target);LP=[e.clientX,e.clientY];var st=stack();var guard=0;while(el&&el.children&&el.children.length&&el.tagName!=='svg'&&!ownText(el)&&/rgba\(0, 0, 0, 0\)|transparent/.test(getComputedStyle(el).backgroundColor)&&getComputedStyle(el).backgroundImage==='none'&&guard++<5){var i=st.indexOf(el);if(i<0||i+1>=st.length)break;el=st[i+1]}el=frameOf(el);choose(el);
   },true);
 
   P.addEventListener('input',function(e){if(!sel)return;var r=rec(sel);
