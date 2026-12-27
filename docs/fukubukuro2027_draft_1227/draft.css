@@ -116,3 +116,6 @@ html.top-mirror .fv__blur{top:-380px!important}
 .lead-photo img{display:block;width:100%;height:auto}
 .lead-gold{background:#fff;max-width:480px;margin:0 auto;padding:64px 20px 40px;text-align:center}
 .lead-gold p{margin:0;font-family:'Shippori Mincho B1','Shippori Mincho',serif;font-weight:800;font-size:24px;line-height:1.9;letter-spacing:.12em;color:#a07c3a;background:linear-gradient(120deg,#9a7430,#c9a45c 50%,#9a7430);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+/* 12/27 講義とTシャツを同じ大きさ、×を大きく */
+.fv-sub__m>span:not(.fv-sub__x){font-size:19px!important;white-space:nowrap;letter-spacing:.06em!important}
+.fv-sub__m>.fv-sub__x{font-size:28px!important;line-height:1.1!important;font-weight:400!important;margin:2px 0}
