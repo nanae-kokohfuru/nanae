@@ -46,7 +46,7 @@
 
   var css=document.createElement('style');
   css.textContent='.fade{opacity:1!important;transform:none!important}.sticky{display:none!important}'+
-  '.ed-sel{outline:2px dashed #e0457b!important;outline-offset:2px;touch-action:none;cursor:move}#edhw,#edhh{position:fixed;z-index:99998;background:#4a90e2;border:2px solid #fff;border-radius:4px;display:none;touch-action:none;box-shadow:0 1px 4px rgba(0,0,0,.3)}#edhw{width:16px;height:40px;cursor:ew-resize}#edhh{width:40px;height:16px;cursor:ns-resize}#edh{position:fixed;z-index:99998;width:24px;height:24px;background:#e0457b;border:2px solid #fff;border-radius:4px;display:none;touch-action:none;cursor:nwse-resize;box-shadow:0 1px 4px rgba(0,0,0,.3)}'+
+  'html.ed-on body *{pointer-events:auto!important}html.ed-on svg use{pointer-events:none!important}.ed-sel{outline:2px dashed #e0457b!important;outline-offset:2px;touch-action:none;cursor:move}#edhw,#edhh{position:fixed;z-index:99998;background:#4a90e2;border:2px solid #fff;border-radius:4px;display:none;touch-action:none;box-shadow:0 1px 4px rgba(0,0,0,.3)}#edhw{width:16px;height:40px;cursor:ew-resize}#edhh{width:40px;height:16px;cursor:ns-resize}#edh{position:fixed;z-index:99998;width:24px;height:24px;background:#e0457b;border:2px solid #fff;border-radius:4px;display:none;touch-action:none;cursor:nwse-resize;box-shadow:0 1px 4px rgba(0,0,0,.3)}'+
   '#ed{position:fixed;left:0;right:0;bottom:0;z-index:99999;background:rgba(255,255,255,.97);border-top:2px solid #e0457b;font:13px/1.3 sans-serif;color:#333;padding:6px 6px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -4px 16px rgba(0,0,0,.15)}'+
   '#ed .r{display:flex;flex-wrap:wrap;gap:4px;margin:3px 0}#ed button{flex:1 0 auto;min-width:44px;padding:9px 6px;border:1px solid #ccc;border-radius:6px;background:#fff;font-size:13px;color:#333}'+
   '#ed button.on{background:#e0457b;color:#fff;border-color:#e0457b}#ed .t{font-size:11px;color:#888;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'+
@@ -55,7 +55,7 @@
   document.head.appendChild(css);
 
   var P=document.createElement('div');P.id='ed';
-  P.innerHTML='<div class="r top"><button data-a="min">▼ たたむ</button><button data-a="parent">ひとつ外側</button><button data-a="text">文字を直す</button><button data-a="photo">写真を替える</button></div><div class="r"><span style="font-size:12px;align-self:center">枠の中の写真</span><button data-a="iz+">拡大</button><button data-a="iz-">縮小</button><button data-a="iu">↑</button><button data-a="id">↓</button><button data-a="il">←</button><button data-a="ir">→</button><button data-a="out">できた（コピー）</button></div>'+
+  P.innerHTML='<div class="r top"><button data-a="min">▼ たたむ</button><button data-a="parent">ひとつ外側</button><button data-a="text">文字を直す</button><button data-a="photo">写真を替える</button></div><div class="r"><span style="font-size:12px;align-self:center">枠の中の写真</span><button data-a="iz+">拡大</button><button data-a="iz-">縮小</button><button data-a="iu">↑</button><button data-a="id">↓</button><button data-a="il">←</button><button data-a="ir">→</button><button data-a="under">重なりの下を選ぶ</button><button data-a="out">できた（コピー）</button></div>'+
   '<div class="t" id="edt">直したい所をタップ → 押したまま動かすと自由に移動　右下ピンク＝大きさ　青＝幅・高さ</div>'+
   '<div class="r"><button data-a="up">上へ</button><button data-a="down">下へ</button><button data-a="left">左へ</button><button data-a="right">右へ</button><button data-a="mbp">下の余白 広</button><button data-a="mbm">下の余白 狭</button></div>'+
   '<div class="r"><button data-a="big">大きく</button><button data-a="small">小さく</button><button data-a="lsp">字間 広</button><button data-a="lsm">字間 狭</button><button data-a="lhp">行間 広</button><button data-a="lhm">行間 狭</button></div>'+
@@ -63,6 +63,7 @@
   document.body.appendChild(P);
   var O=document.createElement('div');O.id='edout';O.innerHTML='<b style="font:bold 15px sans-serif">このまま全部コピーして　チャットに貼ってください</b><textarea id="edta" readonly></textarea><div class="r" style="display:flex;gap:6px"><button id="edcp" style="flex:1;padding:10px">コピーする</button><button id="edcl" style="flex:1;padding:10px">閉じる</button></div>';
   document.body.appendChild(O);
+  document.documentElement.classList.add('ed-on');
   var T=document.getElementById('edt');
   var G=document.createElement('div');G.id='edgal';window.__edG=G;
   G.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b style="font:bold 14px sans-serif">替えたい写真をタップ</b><button id="edgx" style="padding:8px 14px">閉じる</button></div><label style="display:block;padding:12px;border:2px dashed #e0457b;border-radius:8px;text-align:center;font:bold 14px sans-serif;color:#e0457b;cursor:pointer">＋ 新しい写真をアップロード<input id="edup" type="file" accept="image/*" multiple style="display:none"></label><div id="edgg"></div>';
@@ -74,25 +75,28 @@
   G.querySelector('#edgx').onclick=function(){G.style.display='none'};
 
 
+  var LP=null;
+  function norm(t){var s=t.closest&&t.closest('svg');if(s){var up=s.parentElement&&s.parentElement.closest('svg');while(up){s=up;up=s.parentElement&&s.parentElement.closest('svg')}if(s.id!=='edsym'&&!s.querySelector('symbol'))return s}return t}
+  function stack(){if(!LP)return [];return document.elementsFromPoint(LP[0],LP[1]).map(norm).filter(function(x,i,a){return a.indexOf(x)===i&&x!==document.body&&x!==document.documentElement&&!P.contains(x)&&x!==H&&x!==HW&&x!==HH})}
   function choose(el){if(sel)sel.classList.remove('ed-sel');sel=el;if(!el){T.textContent='直したい所をタップしてください';return}el.classList.add('ed-sel');setTimeout(place,0);var t=(el.innerText||el.getAttribute('alt')||el.tagName).replace(/\s+/g,' ').trim();T.textContent='選択中：'+(t.slice(0,40)||el.tagName)}
   function stopEdit(){if(editing&&sel){sel.contentEditable='false';var r=rec(sel);r.html=sel.innerHTML;save();}editing=false;P.querySelector('[data-a=text]').classList.remove('on')}
 
   /* ドラッグで自由に動かす（選んである所を押したまま動かす）／右下の四角で大きさ */
   var H=document.createElement('div');H.id='edh';H.title='大きさ';document.body.appendChild(H);var HW=document.createElement('div');HW.id='edhw';HW.className='edhs';HW.title='幅';document.body.appendChild(HW);var HH=document.createElement('div');HH.id='edhh';HH.className='edhs';HH.title='高さ';document.body.appendChild(HH);
   var drag=null,moved=false;
-  function scaleOf(el){var w=el.offsetWidth||1;return (el.getBoundingClientRect().width/w)||1}
+  function scaleOf(el){while(el&&!(el instanceof HTMLElement))el=el.parentElement;if(!el)return 1;var w=el.offsetWidth;if(!w)return scaleOf(el.parentElement);return (el.getBoundingClientRect().width/w)||1}
   function place(){if(!sel||editing||sel.style.display==='none'){H.style.display=HW.style.display=HH.style.display='none';return}var b=sel.getBoundingClientRect();H.style.display='block';H.style.left=(b.right-12)+'px';H.style.top=(b.bottom-12)+'px';HW.style.display='block';HW.style.left=(b.right-8)+'px';HW.style.top=(b.top+b.height/2-20)+'px';HH.style.display='block';HH.style.left=(b.left+b.width/2-20)+'px';HH.style.top=(b.bottom-8)+'px'}
   addEventListener('scroll',place,{passive:true});addEventListener('resize',place);
   document.addEventListener('pointerdown',function(e){
     if(P.contains(e.target)||O.contains(e.target)||(window.__edG&&__edG.contains(e.target)))return;
     if(e.target===HW||e.target===HH){var bb=sel.getBoundingClientRect(),z=(rec(sel).zoom||1);drag={mode:e.target===HW?'w':'h',sx:e.clientX,sy:e.clientY,w:bb.width/z,h:bb.height/z,z:z};e.preventDefault();e.target.setPointerCapture(e.pointerId);return}
     if(e.target===H){var r=rec(sel);drag={mode:'size',sx:e.clientX,sy:e.clientY,z:r.zoom||1,w:sel.getBoundingClientRect().width};e.preventDefault();H.setPointerCapture(e.pointerId);return}
-    if(!sel||editing||!sel.contains(e.target))return;
+    if(!sel||editing)return;if(!(sel.contains(e.target)||sel===norm(e.target))){var b0=sel.getBoundingClientRect();if(!(e.clientX>=b0.left&&e.clientX<=b0.right&&e.clientY>=b0.top&&e.clientY<=b0.bottom))return}
     var r2=rec(sel);drag={mode:'move',sx:e.clientX,sy:e.clientY,x:r2.x||0,y:r2.y||0,k:scaleOf(sel.parentElement||sel)/ (r2.zoom||1) || 1};moved=false;e.preventDefault();
   },true);
   document.addEventListener('pointermove',function(e){
     if(!drag||!sel)return;var r=rec(sel),dx=e.clientX-drag.sx,dy=e.clientY-drag.sy;
-    if(drag.mode==='move'){if(Math.abs(dx)+Math.abs(dy)>3)moved=true;var k=scaleOf(sel)/(r.zoom||1)||1;r.x=Math.round(drag.x+dx/k);r.y=Math.round(drag.y+dy/k)}
+    if(drag.mode==='move'){if(Math.abs(dx)+Math.abs(dy)>3)moved=true;var k=(sel instanceof HTMLElement?scaleOf(sel)/(r.zoom||1):scaleOf(sel.parentElement))||1;r.x=Math.round(drag.x+dx/k);r.y=Math.round(drag.y+dy/k)}
     else if(drag.mode==='w'){moved=true;r.w=Math.max(20,Math.round(drag.w+dx/drag.z))}
     else if(drag.mode==='h'){moved=true;r.h=Math.max(10,Math.round(drag.h+dy/drag.z))}
     else{moved=true;r.zoom=Math.max(.3,+(drag.z*(drag.w+dx)/drag.w).toFixed(2))}
@@ -105,7 +109,7 @@
     e.preventDefault();e.stopPropagation();
     if(moved||e.target===H||e.target===HW||e.target===HH||e.target===document.documentElement||e.target===document.body){moved=false;return}
     stopEdit();
-    var el=e.target;if(el.tagName==='IMG'&&el.parentElement)el=el.parentElement;choose(el);
+    var el=norm(e.target);LP=[e.clientX,e.clientY];var st=stack();var guard=0;while(el&&el.children&&el.children.length&&el.tagName!=='svg'&&/rgba\(0, 0, 0, 0\)|transparent/.test(getComputedStyle(el).backgroundColor)&&getComputedStyle(el).backgroundImage==='none'&&guard++<5){var i=st.indexOf(el);if(i<0||i+1>=st.length)break;el=st[i+1]}choose(el);
   },true);
 
   P.addEventListener('input',function(e){if(!sel)return;var r=rec(sel);
@@ -120,6 +124,7 @@
     if(a==='all'){if(confirm('全部元に戻しますか？')){store={};save();location.reload()}return}
     if(!sel){T.textContent='先に　直したい所をタップしてください';return}
     if(a==='parent'){stopEdit();if(sel.parentElement&&sel.parentElement!==document.body)choose(sel.parentElement);return}
+    if(a==='under'){var st=stack();if(!st.length)return;var i=st.indexOf(sel);choose(st[(i+1)%st.length]);return}
     if(a==='photo'){var im=sel.tagName==='IMG'?sel:sel.querySelector('img');if(!im){T.textContent='写真のある所を選んでください';return}G.style.display='flex';return}
     if(a==='text'){if(editing){stopEdit()}else{editing=true;sel.contentEditable='true';sel.focus();b.classList.add('on')}return}
     var r=rec(sel),st=4;
