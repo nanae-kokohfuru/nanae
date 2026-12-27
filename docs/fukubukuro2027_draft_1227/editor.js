@@ -48,8 +48,8 @@
     if(r.color){el.style.setProperty('color',r.color,'important');el.style.setProperty('-webkit-text-fill-color',r.color,'important')}else{el.style.removeProperty('color');el.style.removeProperty('-webkit-text-fill-color')}
     if(r.hide)el.style.setProperty('display','none','important');else if(el.style.getPropertyValue('display')==='none')el.style.removeProperty('display');
     if(r.html!=null&&HTMLOK&&el.innerHTML!==r.html){touchH(el);el.innerHTML=r.html}
-    if(r.adds){if(r.adds.some(function(o){return o&&o.t==='text'})&&getComputedStyle(el).position==='static')el.style.setProperty('position','relative','important');}
-    if(r.adds)r.adds.forEach(function(id){if(typeof id==='object'&&id.t==='text'){if(!document.getElementById(id.id)){var tx=document.createElement('div');tx.id=id.id;tx.className='ed-added ed-text';tx.innerHTML='テキストを入力';el.appendChild(tx)}return}if(typeof id==='object'){var o=id;if(!document.getElementById(o.id)){var t=document.createElement('div');t.innerHTML=o.html;var c=t.firstElementChild;if(!c)return;c.id=o.id;c.classList.add('ed-added');var af=o.after?find(o.after,{}):null;if(af&&af.parentNode)af.parentNode.insertBefore(c,af.nextSibling);else el.appendChild(c)}return}if(!document.getElementById(id)){var n=document.createElement('div');n.id=id;n.className='ed-added';n.style.cssText='display:block;position:relative;z-index:120;font-size:18px;line-height:1.7;text-align:center;padding:4px';n.innerHTML='新しい文字';el.appendChild(n)}});
+    if(r.adds){if(r.adds.some(function(o){return o&&(o.t==='text'||o.t==='clone')})&&getComputedStyle(el).position==='static')el.style.setProperty('position','relative','important');}
+    if(r.adds)r.adds.forEach(function(id){if(typeof id==='object'&&id.t==='text'){if(!document.getElementById(id.id)){var tx=document.createElement('div');tx.id=id.id;tx.className='ed-added ed-text';tx.innerHTML='テキストを入力';el.appendChild(tx)}return}if(typeof id==='object'&&id.t==='clone'){if(!document.getElementById(id.id)){var tc=document.createElement('div');tc.innerHTML=id.html;var cc=tc.firstElementChild;if(cc){cc.id=id.id;cc.classList.add('ed-added','ed-clone');el.appendChild(cc)}}return}if(typeof id==='object'){var o=id;if(!document.getElementById(o.id)){var t=document.createElement('div');t.innerHTML=o.html;var c=t.firstElementChild;if(!c)return;c.id=o.id;c.classList.add('ed-added');var af=o.after?find(o.after,{}):null;if(af&&af.parentNode)af.parentNode.insertBefore(c,af.nextSibling);else el.appendChild(c)}return}if(!document.getElementById(id)){var n=document.createElement('div');n.id=id;n.className='ed-added';n.style.cssText='display:block;position:relative;z-index:120;font-size:18px;line-height:1.7;text-align:center;padding:4px';n.innerHTML='新しい文字';el.appendChild(n)}});
     if(r.src){var im=el.tagName==='IMG'?el:el.querySelector('img');if(im&&GU[r.src]){im.removeAttribute('srcset');im.src=GU[r.src];im.loading='eager'}}
   }
   function fp(el){return ((el.innerText||'')+'|'+((el.querySelector&&el.querySelector('img')||{}).getAttribute?(el.querySelector('img')||el).getAttribute('src')||'':'')).replace(/\s+/g,'').slice(0,60)}
@@ -100,12 +100,19 @@
   document.body.appendChild(TB);
   T.style.cssText='position:fixed;left:8px;bottom:8px;z-index:100000;background:rgba(40,40,40,.85);color:#fff;padding:6px 10px;border-radius:6px;font:12px sans-serif;max-width:80vw;white-space:normal';document.body.appendChild(T);
   var CLIP=null;
-  function dup(src,after){if(!src||!after||after===document.body)return;var host=after.parentElement;var hr=rec(host);hr.adds=hr.adds||[];var c=src.cloneNode(true);c.classList.remove('ed-sel');c.removeAttribute('id');c.removeAttribute('contenteditable');Array.prototype.forEach.call(c.querySelectorAll('[id]'),function(x){x.removeAttribute('id')});var id='edadd'+Date.now();hr.adds.push({id:id,html:c.outerHTML,after:path(after)});apply(host,hr);save();var n=document.getElementById(id);if(n)choose(n);T.textContent='複製しました'}
+  function dup(src,after,center){if(!src||src===document.body)return;stopEdit();var host=topBlock(after||src)||topBlock(src);if(!host)return;
+    var cs=getComputedStyle(src),sb=src.getBoundingClientRect(),hb=host.getBoundingClientRect();
+    var c=src.cloneNode(true);c.classList.remove('ed-sel');c.removeAttribute('id');c.removeAttribute('contenteditable');Array.prototype.forEach.call(c.querySelectorAll('[id]'),function(x){x.removeAttribute('id')});
+    ['translate','margin','margin-top','margin-bottom','margin-left','margin-right','position','left','top','right','bottom','display'].forEach(function(p){c.style.removeProperty(p)});
+    ['font-family','font-size','font-weight','line-height','letter-spacing','color','-webkit-text-fill-color','text-align','writing-mode','background-image','background-color','-webkit-background-clip','background-clip','text-shadow','padding','white-space'].forEach(function(p){var v=cs.getPropertyValue(p);if(v)c.style.setProperty(p,v)});
+    c.style.setProperty('width',Math.round(sb.width/(scaleOf(host)||1))+'px');c.style.setProperty('box-sizing','border-box');
+    var hr=rec(host);hr.adds=hr.adds||[];var id='edadd'+Date.now();hr.adds.push({id:id,html:c.outerHTML,t:'clone'});apply(host,hr);
+    var n=document.getElementById(id);if(!n)return;var k=scaleOf(host)||1;var r=rec(n);r.x=Math.round((sb.left-hb.left)/k+20);r.y=Math.round((sb.top-hb.top)/k+20);if(center){r.y=Math.round((innerHeight/2-hb.top)/k-sb.height/2/k);r.x=Math.round(Math.max(0,(hb.width-sb.width)/2/k))}apply(n,r);save();choose(n);place();T.textContent='複製しました　ドラッグで好きな場所へ'}
   function act(t){
     if(t==='undo')return undo();if(t==='redo')return redo();
     if(t==='more'){P.classList.toggle('open');return}
     if(t==='copy'){if(!sel){T.textContent='先に選んでください';return}CLIP=sel;T.textContent='コピーしました　貼り付けたい所を選んで「貼り付け」';return}
-    if(t==='paste'){if(!CLIP||!CLIP.isConnected){T.textContent='先にコピーしてください';return}dup(CLIP,sel||CLIP);return}
+    if(t==='paste'){if(!CLIP||!CLIP.isConnected){T.textContent='先にコピーしてください';return}dup(CLIP,sel||CLIP,true);return}
     if(t==='dup'){if(!sel){T.textContent='先に選んでください';return}stopEdit();dup(sel,sel);return}
     var b=P.querySelector('[data-a="'+t+'"]');if(b)b.click();
   }
