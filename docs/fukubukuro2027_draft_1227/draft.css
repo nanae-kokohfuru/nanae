@@ -110,3 +110,9 @@ html.top-mirror .fv__blur{top:-380px!important}
 .poem-v{margin-bottom:65px!important}
 .fv-date{padding-bottom:95px!important}
 .fv-date__box{color:#f6e3a8!important;font-weight:800!important;border-color:#e9cf8e!important;outline-color:rgba(233,207,142,.55)!important;text-shadow:0 1px 1px rgba(90,40,25,.35)}
+/* 12/27c 赤い帯 → 笑顔の写真 → 白地に金の一文 */
+.fv-date{padding-bottom:60px!important}
+.lead-photo{margin:0;display:block;max-width:480px;margin-inline:auto}
+.lead-photo img{display:block;width:100%;height:auto}
+.lead-gold{background:#fff;max-width:480px;margin:0 auto;padding:64px 20px 40px;text-align:center}
+.lead-gold p{margin:0;font-family:'Shippori Mincho B1','Shippori Mincho',serif;font-weight:800;font-size:24px;line-height:1.9;letter-spacing:.12em;color:#a07c3a;background:linear-gradient(120deg,#9a7430,#c9a45c 50%,#9a7430);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
