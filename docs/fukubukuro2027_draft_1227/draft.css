@@ -119,3 +119,5 @@ html.top-mirror .fv__blur{top:-380px!important}
 /* 12/27 講義とTシャツを同じ大きさ、×を大きく */
 .fv-sub__m>span:not(.fv-sub__x){font-size:19px!important;white-space:nowrap;letter-spacing:.06em!important}
 .fv-sub__m>.fv-sub__x{font-size:28px!important;line-height:1.1!important;font-weight:400!important;margin:2px 0}
+/* 直し入れで追加したテキスト */
+.ed-text{position:absolute!important;left:0;top:0;z-index:150;min-width:40px;min-height:1.4em;padding:4px 8px;font-family:"Shippori Mincho",serif;font-size:20px;line-height:1.6;font-weight:700;color:#3a322b;-webkit-text-fill-color:#3a322b;background:none;white-space:pre-wrap;text-align:left;writing-mode:horizontal-tb;letter-spacing:.06em}
