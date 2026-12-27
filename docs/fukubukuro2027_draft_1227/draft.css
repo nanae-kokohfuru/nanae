@@ -73,3 +73,23 @@ html[class*="kv-"] .tag__row{position:relative}
 .poem-v>span:nth-child(3){padding-top:3.6em;color:#f6e3a8}
 .poem-v .tcy{text-combine-upright:all;-webkit-text-combine:horizontal;letter-spacing:0}
 .fv-date__box{display:inline-block;margin:0 auto!important;background:#fbf7ee;color:#c25a3f!important;font-family:'Shippori Mincho',serif;font-weight:800;font-size:20px!important;line-height:1.9!important;letter-spacing:.14em!important;padding:16px 26px 18px;border:2px solid #c25a3f;outline:1px solid rgba(232,210,154,.95);outline-offset:-7px}
+/* ===== 第3版 ===== */
+.fvb--gold{border:0!important;padding:0!important;margin:0!important}
+.fvb--gold .fvb__l{font-size:21px}
+.fvb--gold .fvb__s{font-size:12px}
+.fv-sub{position:relative;text-align:center;padding:16px 16px 20px;color:#8a6a3a;font-family:'Shippori Mincho',serif;font-weight:700}
+.fv-sub p{margin:0}
+.fv-sub__q{font-size:13px;line-height:1.8;letter-spacing:.08em}
+.fv-sub__h{display:inline-block;margin:12px 0 6px!important;font-size:11.5px;letter-spacing:.24em;color:#a07c3a;border-top:1px solid rgba(160,124,58,.5);border-bottom:1px solid rgba(160,124,58,.5);padding:2px 12px}
+.fv-sub__m{display:flex;flex-direction:column;align-items:center;gap:2px}
+.fv-sub__m>span{font-size:17px;letter-spacing:.08em;font-weight:800;color:#7a5a2c}
+.fv-sub__m>.fv-sub__x{font-size:12px;font-weight:500;color:#a07c3a}
+/* 赤い帯：白抜き・上揃え・2027は縦に並べる */
+.poem-v{color:#fff!important;height:auto!important;display:inline-block!important}
+.poem-v>span{padding-top:0!important;color:#fff!important}
+.poem-v .up{text-orientation:upright;letter-spacing:0}
+.fv-date__box{background:none!important;color:#fff!important;border:1px solid rgba(255,255,255,.85)!important;outline:1px solid rgba(255,255,255,.45)!important;outline-offset:4px!important}
+/* 確認用：写真を一番上から（?photo=top） */
+html.photo-top .fv picture{margin-top:-415px!important}
+.fv-sub{background:#e6e5dc;max-width:480px;margin:0 auto;box-sizing:border-box;padding:4px 16px 24px}
+@media (min-width:900px){.fv-sub{width:480px}}
