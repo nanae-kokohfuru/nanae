@@ -57,15 +57,25 @@
   document.head.appendChild(css);
 
   var P=document.createElement('div');P.id='ed';
-  P.innerHTML='<div class="r top"><button data-a="min">▼ たたむ</button><button data-a="parent">ひとつ外側</button><button data-a="text">文字を直す</button><button data-a="addt">文字を足す</button><button data-a="photo">写真を替える</button></div><div class="r"><span style="font-size:12px;align-self:center">枠の中の写真</span><button data-a="iz+">拡大</button><button data-a="iz-">縮小</button><button data-a="iu">↑</button><button data-a="id">↓</button><button data-a="il">←</button><button data-a="ir">→</button><button data-a="zup">前面へ（上に重ねる）</button><button data-a="zdn">背面へ</button><button data-a="under">重なりの下を選ぶ</button><button data-a="out">できた（コピー）</button></div>'+
-  '<div class="t" id="edt">直したい所をタップ → 押したまま動かすと自由に移動　右下ピンク＝大きさ　青＝幅・高さ　写真を選ぶと枠の中で動く</div>'+
+  P.innerHTML='<div class="r top"><button data-a="min">▼ たたむ</button><button data-a="hide" style="background:#c0392b!important;color:#fff!important;font-weight:bold;border-color:#c0392b">削除</button><button data-a="parent">ひとつ外側</button><button data-a="text">文字を直す</button><button data-a="addt">文字を足す</button><button data-a="photo">写真を替える</button></div><div class="r"><span style="font-size:12px;align-self:center">枠の中の写真</span><button data-a="iz+">拡大</button><button data-a="iz-">縮小</button><button data-a="iu">↑</button><button data-a="id">↓</button><button data-a="il">←</button><button data-a="ir">→</button><button data-a="list" style="background:#fff3c4">消えた所・直した所を戻す</button><button data-a="zup">前面へ（上に重ねる）</button><button data-a="zdn">背面へ</button><button data-a="under">重なりの下を選ぶ</button><button data-a="out">できた（コピー）</button></div>'+
+  '<div class="t" id="edt">直したい所をタップ → 押したまま動かすと自由に移動　ダブルクリックで文字を直す　右下ピンク＝大きさ　青＝幅・高さ　写真を選ぶと枠の中で動く</div>'+
   '<div class="r"><button data-a="up">上へ</button><button data-a="down">下へ</button><button data-a="left">左へ</button><button data-a="right">右へ</button><button data-a="mbp">下の余白 広</button><button data-a="mbm">下の余白 狭</button></div>'+
   '<div class="r"><button data-a="big">大きく</button><button data-a="small">小さく</button><button data-a="lsp">字間 広</button><button data-a="lsm">字間 狭</button><button data-a="lhp">行間 広</button><button data-a="lhm">行間 狭</button></div>'+
-  '<div class="r"><button data-a="bold">太さ</button><button class="c" data-c="#ffffff" style="background:#fff"></button><button class="c" data-c="#7a5a2c" style="background:#7a5a2c"></button><button class="c" data-c="#a07c3a" style="background:#a07c3a"></button><button class="c" data-c="#c25a3f" style="background:#c25a3f"></button><button class="c" data-c="#3a322b" style="background:#3a322b"></button><button data-a="split">1行ずつ分ける</button><button data-a="hide" style="color:#c0392b;font-weight:bold">削除</button></div><div class="r"><span style="font-size:12px;align-self:center">背景</span><button class="c" data-bg="#ffffff" style="background:#fff"></button><button class="c" data-bg="#fbf7ee" style="background:#fbf7ee"></button><button class="c" data-bg="#e6e5dc" style="background:#e6e5dc"></button><button class="c" data-bg="#c25a3f" style="background:#c25a3f"></button><button class="c" data-bg="linear-gradient(120deg,#c9a45c,#f2e4ba 50%,#c9a45c)" style="background:linear-gradient(120deg,#c9a45c,#f2e4ba 50%,#c9a45c)"></button><button data-bg="none">なし</button><button data-bg="">元の色</button></div><div class="r" style="align-items:center;gap:6px;font-size:12px">文字の色<input type="color" id="edcc" value="#a07c3a" style="width:44px;height:32px;padding:0;border:0">背景の色<input type="color" id="edbc" value="#ffffff" style="width:44px;height:32px;padding:0;border:0">背景の透け<input type="range" id="edba" min="0" max="100" value="100" style="flex:1;min-width:90px"><button data-a="reset">この所を元に</button><button data-a="all">全部元に</button></div>';
+  '<div class="r"><button data-a="bold">太さ</button><button class="c" data-c="#ffffff" style="background:#fff"></button><button class="c" data-c="#7a5a2c" style="background:#7a5a2c"></button><button class="c" data-c="#a07c3a" style="background:#a07c3a"></button><button class="c" data-c="#c25a3f" style="background:#c25a3f"></button><button class="c" data-c="#3a322b" style="background:#3a322b"></button><button data-a="split">1行ずつ分ける</button></div><div class="r"><span style="font-size:12px;align-self:center">背景</span><button class="c" data-bg="#ffffff" style="background:#fff"></button><button class="c" data-bg="#fbf7ee" style="background:#fbf7ee"></button><button class="c" data-bg="#e6e5dc" style="background:#e6e5dc"></button><button class="c" data-bg="#c25a3f" style="background:#c25a3f"></button><button class="c" data-bg="linear-gradient(120deg,#c9a45c,#f2e4ba 50%,#c9a45c)" style="background:linear-gradient(120deg,#c9a45c,#f2e4ba 50%,#c9a45c)"></button><button data-bg="none">なし</button><button data-bg="">元の色</button></div><div class="r" style="align-items:center;gap:6px;font-size:12px">文字の色<input type="color" id="edcc" value="#a07c3a" style="width:44px;height:32px;padding:0;border:0">背景の色<input type="color" id="edbc" value="#ffffff" style="width:44px;height:32px;padding:0;border:0">背景の透け<input type="range" id="edba" min="0" max="100" value="100" style="flex:1;min-width:90px"><button data-a="reset">この所を元に</button><button data-a="all">全部元に</button></div>';
   document.body.appendChild(P);
   var O=document.createElement('div');O.id='edout';O.innerHTML='<b style="font:bold 15px sans-serif">このまま全部コピーして　チャットに貼ってください</b><textarea id="edta" readonly></textarea><div class="r" style="display:flex;gap:6px"><button id="edcp" style="flex:1;padding:10px">コピーする</button><button id="edcl" style="flex:1;padding:10px">閉じる</button></div>';
   document.body.appendChild(O);
   document.documentElement.classList.add('ed-on');
+
+  var L=document.createElement('div');L.id='edlist';L.style.cssText='position:fixed;inset:5% 4%;z-index:100002;background:#fff;border:2px solid #e0457b;border-radius:8px;padding:10px;display:none;flex-direction:column;gap:6px;font:13px/1.4 sans-serif;color:#333';document.body.appendChild(L);
+  function showList(){var ks=Object.keys(store);var h='<div style="display:flex;justify-content:space-between;align-items:center"><b>直した所の一覧（戻したい所の「戻す」を押す）</b><button id="edlx" style="padding:8px 14px">閉じる</button></div><div style="flex:1;overflow:auto">';
+    if(!ks.length)h+='<p>直した所はありません</p>';
+    ks.forEach(function(k,i){var r=store[k];var what=[];if(r.hide)what.push('削除');if(r.x||r.y)what.push('移動');if(r.zoom)what.push('大きさ');if(r.html!=null)what.push('文字');if(r.src)what.push('写真');if(r.color)what.push('色');if(r.bg!=null||r.bga!=null)what.push('背景');if(r.w||r.h)what.push('幅高さ');if(r.zi)what.push('重なり');if(r.adds)what.push('文字を足した');
+      var label=((r.fp||'').split('|')[0]||(r.src?'写真':'')||k.split('>').pop()).slice(0,28);
+      h+='<div style="display:flex;gap:6px;align-items:center;border-bottom:1px solid #eee;padding:6px 0"><span style="flex:1">'+label.replace(/</g,'&lt;')+'<br><small style="color:#e0457b">'+what.join('・')+'</small></span><button data-k="'+i+'" data-m="hide" style="padding:6px 8px"'+(r.hide?'':' disabled')+'>削除だけ戻す</button><button data-k="'+i+'" data-m="all" style="padding:6px 8px">全部戻す</button></div>'});
+    L.innerHTML=h+'</div>';L.style.display='flex';
+    L.querySelector('#edlx').onclick=function(){L.style.display='none'};
+    Array.prototype.forEach.call(L.querySelectorAll('button[data-k]'),function(b){b.onclick=function(){var k=ks[+b.getAttribute('data-k')];if(b.getAttribute('data-m')==='hide'){delete store[k].hide}else{delete store[k]}save();location.reload()}})}
   var T=document.getElementById('edt');
   var G=document.createElement('div');G.id='edgal';window.__edG=G;
   G.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b style="font:bold 14px sans-serif">替えたい写真をタップ</b><button id="edgx" style="padding:8px 14px">閉じる</button></div><label style="display:block;padding:12px;border:2px dashed #e0457b;border-radius:8px;text-align:center;font:bold 14px sans-serif;color:#e0457b;cursor:pointer">＋ 新しい写真をアップロード<input id="edup" type="file" accept="image/*" multiple style="display:none"></label><div id="edgg"></div>';
@@ -78,6 +88,7 @@
 
 
   var LP=null;
+  function ownText(el){for(var n=el.firstChild;n;n=n.nextSibling)if(n.nodeType===3&&n.nodeValue.trim())return true;return false}
   function norm(t){var s=t.closest&&t.closest('svg');if(s){var up=s.parentElement&&s.parentElement.closest('svg');while(up){s=up;up=s.parentElement&&s.parentElement.closest('svg')}if(s.id!=='edsym'&&!s.querySelector('symbol'))return s}return t}
   function stack(){if(!LP)return [];return document.elementsFromPoint(LP[0],LP[1]).map(norm).filter(function(x,i,a){return a.indexOf(x)===i&&x!==document.body&&x!==document.documentElement&&!P.contains(x)&&x!==H&&x!==HW&&x!==HH})}
   function choose(el){if(sel)sel.classList.remove('ed-sel');sel=el;if(!el){T.textContent='直したい所をタップしてください';return}el.classList.add('ed-sel');setTimeout(place,0);var t=(el.innerText||el.getAttribute('alt')||el.tagName).replace(/\s+/g,' ').trim();T.textContent='選択中：'+(t.slice(0,40)||el.tagName)}
@@ -90,7 +101,7 @@
   function place(){if(!sel||editing||sel.style.display==='none'){H.style.display=HW.style.display=HH.style.display='none';return}var b=sel.getBoundingClientRect();H.style.display='block';H.style.left=(b.right-12)+'px';H.style.top=(b.bottom-12)+'px';HW.style.display='block';HW.style.left=(b.right-8)+'px';HW.style.top=(b.top+b.height/2-20)+'px';HH.style.display='block';HH.style.left=(b.left+b.width/2-20)+'px';HH.style.top=(b.bottom-8)+'px'}
   addEventListener('scroll',place,{passive:true});addEventListener('resize',place);
   document.addEventListener('pointerdown',function(e){
-    if(P.contains(e.target)||O.contains(e.target)||(window.__edG&&__edG.contains(e.target)))return;
+    if(P.contains(e.target)||O.contains(e.target)||(window.__edG&&__edG.contains(e.target))||(document.getElementById('edlist')&&document.getElementById('edlist').contains(e.target)))return;
     if(e.target===HW||e.target===HH){var bb=sel.getBoundingClientRect(),z=(rec(sel).zoom||1);drag={mode:e.target===HW?'w':'h',sx:e.clientX,sy:e.clientY,w:bb.width/z,h:bb.height/z,z:z};e.preventDefault();e.target.setPointerCapture(e.pointerId);return}
     if(e.target===H){var r=rec(sel);drag={mode:sel.tagName==='IMG'?'izoom':'size',iz:r.iz||1,sx:e.clientX,sy:e.clientY,z:r.zoom||1,w:sel.getBoundingClientRect().width};e.preventDefault();H.setPointerCapture(e.pointerId);return}
     if(!sel||editing)return;if(!(sel.contains(e.target)||sel===norm(e.target))){var b0=sel.getBoundingClientRect();if(!(e.clientX>=b0.left&&e.clientX<=b0.right&&e.clientY>=b0.top&&e.clientY<=b0.bottom))return}
@@ -107,13 +118,22 @@
     apply(sel,r);place();e.preventDefault();
   },{passive:false});
   document.addEventListener('pointerup',function(){if(drag){if(drag.mode!=='move')moved=true;drag=null;save();place();setTimeout(function(){moved=false},400)}});
+  document.addEventListener('input',function(e){if(editing&&sel&&sel.contains(e.target)){var r=rec(sel);r.html=sel.innerHTML;save()}},true);
+  document.addEventListener('dblclick',function(e){
+    if(P.contains(e.target)||O.contains(e.target))return;
+    var el=e.target;if(el.closest&&el.closest('svg'))return;
+    while(el&&el!==document.body&&!ownText(el)&&el.parentElement&&el.children.length<=1&&!(el.innerText||'').trim())el=el.parentElement;
+    if(!el||el===document.body||el.tagName==='IMG')return;
+    e.preventDefault();stopEdit();choose(el);editing=true;el.contentEditable='true';el.focus();place();
+    T.textContent='文字を直してください　終わったら外をタップ';
+  },true);
   document.addEventListener('click',function(e){
-    if(P.contains(e.target)||O.contains(e.target)||(window.__edG&&__edG.contains(e.target)))return;
+    if(P.contains(e.target)||O.contains(e.target)||(window.__edG&&__edG.contains(e.target))||(document.getElementById('edlist')&&document.getElementById('edlist').contains(e.target)))return;
     if(editing&&sel&&sel.contains(e.target))return;
     e.preventDefault();e.stopPropagation();
     if(moved||e.target===H||e.target===HW||e.target===HH||e.target===document.documentElement||e.target===document.body){moved=false;return}
     stopEdit();
-    var el=norm(e.target);LP=[e.clientX,e.clientY];var st=stack();var guard=0;while(el&&el.children&&el.children.length&&el.tagName!=='svg'&&/rgba\(0, 0, 0, 0\)|transparent/.test(getComputedStyle(el).backgroundColor)&&getComputedStyle(el).backgroundImage==='none'&&guard++<5){var i=st.indexOf(el);if(i<0||i+1>=st.length)break;el=st[i+1]}choose(el);
+    var el=norm(e.target);LP=[e.clientX,e.clientY];var st=stack();var guard=0;while(el&&el.children&&el.children.length&&el.tagName!=='svg'&&!ownText(el)&&/rgba\(0, 0, 0, 0\)|transparent/.test(getComputedStyle(el).backgroundColor)&&getComputedStyle(el).backgroundImage==='none'&&guard++<5){var i=st.indexOf(el);if(i<0||i+1>=st.length)break;el=st[i+1]}choose(el);
   },true);
 
   P.addEventListener('input',function(e){if(!sel)return;var r=rec(sel);
@@ -126,6 +146,7 @@
     if(a==='min'){P.classList.toggle('min');b.textContent=P.classList.contains('min')?'▲ ひらく':'▼ たたむ';return}
     if(a==='out'){stopEdit();var out={v:1,w:innerWidth,edits:store};var ups=Object.keys(store).map(function(k){return store[k].src}).filter(function(v){return v&&v.indexOf('up:')===0}).map(function(v){return v.slice(3).replace(/^\d+_/,'')});document.getElementById('edta').value='【福袋LP 修正データ】\n'+(ups.length?'※アップロードした写真（このチャットに添付してください）：'+ups.join('、')+'\n':'')+JSON.stringify(out);O.style.display='flex';return}
     if(a==='all'){if(confirm('全部元に戻しますか？')){store={};save();location.reload()}return}
+    if(a==='list'){showList();return}
     if(!sel){T.textContent='先に　直したい所をタップしてください';return}
     if(a==='parent'){stopEdit();if(sel.parentElement&&sel.parentElement!==document.body)choose(sel.parentElement);return}
     if(a==='zup'||a==='zdn'){var r=rec(sel);r.zi=(r.zi||0)+(a==='zup'?1:-1);apply(sel,r);save();T.textContent='重なり：'+(r.zi>0?'前面 '+r.zi:r.zi<0?'背面 '+(-r.zi):'元のまま');return}
