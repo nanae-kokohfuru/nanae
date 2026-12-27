@@ -93,3 +93,9 @@ html[class*="kv-"] .tag__row{position:relative}
 html.photo-top .fv picture{margin-top:-415px!important}
 .fv-sub{background:#e6e5dc;max-width:480px;margin:0 auto;box-sizing:border-box;padding:4px 16px 24px}
 @media (min-width:900px){.fv-sub{width:480px}}
+/* 確認用（?top=mirror）：上のベージュを、同じ写真の上の枝を反転させて埋める。写真ファイルは無加工、顔の部分は使わない */
+html.top-mirror .fv{overflow:hidden}
+html.top-mirror .fv__blur{display:block!important;position:absolute!important;left:0!important;top:-395px!important;width:100%!important;height:auto!important;transform:scaleY(-1)!important;filter:none!important;opacity:1!important;z-index:0!important;animation:none!important;-webkit-mask-image:linear-gradient(0deg,#000 0,#000 70%,transparent 100%);mask-image:linear-gradient(0deg,#000 0,#000 70%,transparent 100%)}
+html.top-mirror .fv picture{z-index:1}
+html.top-mirror .fv__bg{-webkit-mask-image:linear-gradient(180deg,#000 0,#000 94%,transparent 100%)!important;mask-image:linear-gradient(180deg,#000 0,#000 94%,transparent 100%)!important}
+html.top-mirror .fv__center,html.top-mirror .fv__ume{z-index:2}
