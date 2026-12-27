@@ -14,7 +14,7 @@
 <script src="config.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="draft.css">
-<script>var q=new URLSearchParams(location.search);document.documentElement.classList.add('kv-'+(q.get('kv')||'a'));if(q.get('photo')==='top')document.documentElement.classList.add('photo-top')</script>
+<script>var q=new URLSearchParams(location.search);document.documentElement.classList.add('kv-'+(q.get('kv')||'a'));if(q.get('photo')==='top')document.documentElement.classList.add('photo-top');if(q.get('edit')){addEventListener('DOMContentLoaded',function(){var e=document.createElement('script');e.src='editor.js?'+Date.now();document.body.appendChild(e)})}</script>
 </head>
 <body>
 
