@@ -106,3 +106,7 @@ html[class*="kv-"] .tag{zoom:.68}
 html[class*="kv-"] .fv__center{gap:6px!important}
 html[class*="kv-"] .fv picture{margin-top:-236px!important}
 html.top-mirror .fv__blur{top:-380px!important}
+/* 赤い帯：余白を2.5倍、下の一文はゴールド（薄くなりすぎない太さ） */
+.poem-v{margin-bottom:65px!important}
+.fv-date{padding-bottom:95px!important}
+.fv-date__box{color:#f6e3a8!important;font-weight:800!important;border-color:#e9cf8e!important;outline-color:rgba(233,207,142,.55)!important;text-shadow:0 1px 1px rgba(90,40,25,.35)}
