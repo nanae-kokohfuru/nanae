@@ -122,3 +122,5 @@ html.top-mirror .fv__blur{top:-380px!important}
 /* 直し入れで追加したテキスト */
 .ed-text{position:absolute!important;left:0;top:0;z-index:150;min-width:40px;min-height:1.4em;padding:4px 8px;font-family:"Shippori Mincho",serif;font-size:20px;line-height:1.6;font-weight:700;color:#3a322b;-webkit-text-fill-color:#3a322b;background:none;white-space:pre-wrap;text-align:left;writing-mode:horizontal-tb;letter-spacing:.06em}
 .ed-clone{position:absolute!important;left:0;top:0;z-index:150;margin:0!important}
+.ed-photo{position:absolute!important;left:0;top:0;z-index:140;width:220px;margin:0}
+.ed-photo img{display:block;width:100%;height:auto}
