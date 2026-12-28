@@ -43,6 +43,8 @@
     if(r.bga!=null){var base=(bgc&&/^#/.test(bgc))?bgc:(bgc==null?el.dataset.edBg:null);var m=base&&(base[0]==='#'?[parseInt(base.substr(1,2),16),parseInt(base.substr(3,2),16),parseInt(base.substr(5,2),16)]:(base.match(/[\d.]+/g)||[]).slice(0,3).map(Number));if(m&&m.length===3)bgc='rgba('+m.join(',')+','+r.bga+')';else if(bgc==null)bgc=null}
     if(bgc!=null){if(bgc){el.style.setProperty('background',bgc,'important');}else el.style.setProperty('background','none','important')}else el.style.removeProperty('background');
     if(r.mb)el.style.setProperty('margin-bottom',(+el.dataset.edMb+r.mb)+'px','important');else el.style.removeProperty('margin-bottom');
+    if(el.classList&&el.classList.contains('ed-text')&&r.ta==null){r.ta='center';r.x=0}
+    if(r.ta)el.style.setProperty('text-align',r.ta,'important');else el.style.removeProperty('text-align');
     if(el.dataset.edMt==null)el.dataset.edMt=parseFloat(cs0.marginTop)||0;if(r.mt)el.style.setProperty('margin-top',(+el.dataset.edMt+r.mt)+'px','important');else el.style.removeProperty('margin-top');
     el.style.letterSpacing=r.ls!=null?r.ls+'em':'';
     el.style.lineHeight=r.lh!=null?String(r.lh):'';
@@ -96,7 +98,7 @@
   TB.innerHTML='<button data-t="undo" title="元に戻す（⌘Z / Ctrl+Z）">↶ 元に戻す</button><button data-t="redo" title="やり直す（⇧⌘Z / Ctrl+Y）">↷ やり直す</button><i></i>'+
    '<button data-t="dup" title="複製（⌘D）">複製</button><button data-t="copy" title="コピー（⌘C）">コピー</button><button data-t="paste" title="貼り付け（⌘V）">貼り付け</button><button data-t="hide" class="del" title="削除（Delete）">削除</button><i></i>'+
    '<label class="cl">文字色<input type="color" data-in="color" value="#a07c3a"></label><label class="cl">背景色<input type="color" data-in="bg" value="#ffffff"></label><label class="cl">透明度<input type="range" data-in="bga" min="0" max="100" value="100" style="width:70px"></label><button data-t="big" title="文字を大きく">A＋</button><button data-t="small" title="文字を小さく">A−</button><button data-t="bold" title="太字"><b>B</b></button><i></i>'+
-   '<button data-t="text">文字を編集</button><button data-t="addt">テキストを追加</button><button data-t="addp">写真を追加</button><button data-t="photo">写真を置き換え</button><button data-t="spt">上に余白＋</button><button data-t="sptm">上の余白−</button><button data-t="spc">下に余白＋</button><button data-t="spcm">下の余白−</button><i></i>'+
+   '<button data-t="text">文字を編集</button><button data-t="ta-left">左寄せ</button><button data-t="ta-center">中央寄せ</button><button data-t="ta-right">右寄せ</button><button data-t="addt">テキストを追加</button><button data-t="addp">写真を追加</button><button data-t="photo">写真を置き換え</button><button data-t="spt">上に余白＋</button><button data-t="sptm">上の余白−</button><button data-t="spc">下に余白＋</button><button data-t="spcm">下の余白−</button><i></i>'+
    '<button data-t="zup">前面へ</button><button data-t="zdn">背面へ</button><i></i>'+
    '<button data-t="more">詳細設定 ▾</button><button data-t="out" class="done">完了</button>';
   document.body.appendChild(TB);
@@ -114,6 +116,7 @@
     if(t==='undo')return undo();if(t==='redo')return redo();
     if(t==='addp'){GMODE='insert';G.style.display='flex';return}
     if(t==='photo'){GMODE='replace'}
+    if(t.indexOf('ta-')===0){if(!sel){T.textContent='文字を選んでください';return}var ra=rec(sel);ra.ta=t.slice(3);apply(sel,ra);save();place();T.textContent={left:'左寄せ',center:'中央寄せ',right:'右寄せ'}[ra.ta]+'にしました';return}
     if(t==='spt'||t==='sptm'){if(!sel){T.textContent='余白を入れたい所の下の文字や枠を選んでください';return}var rt=rec(sel);rt.mt=(rt.mt||0)+(t==='spt'?40:-40);apply(sel,rt);save();place();T.textContent='上の余白：'+rt.mt+'px';return}
     if(t==='spc'||t==='spcm'){if(!sel){T.textContent='余白を入れたい所の上の文字や写真を選んでください';return}var rr=rec(sel);rr.mb=(rr.mb||0)+(t==='spc'?40:-40);apply(sel,rr);save();place();T.textContent='下の余白：'+rr.mb+'px';return}
     if(t==='more'){P.classList.toggle('open');return}
@@ -164,7 +167,7 @@
   function topBlock(el){while(el&&el.parentElement&&el.parentElement!==document.body&&el.parentElement.tagName!=='MAIN')el=el.parentElement;return el&&el!==document.body?el:null}
   function addText(){stopEdit();var cy=innerHeight/2,cx=innerWidth/2;var under=document.elementsFromPoint(cx,cy).filter(function(x){return !inUI(x)&&x!==document.body&&x!==document.documentElement});var base=sel||under[0];var host=topBlock(base);if(!host){T.textContent='追加する場所の近くをクリックしてから押してください';return}
     var hr=rec(host);hr.adds=hr.adds||[];var id='edadd'+Date.now();hr.adds.push({id:id,t:'text'});apply(host,hr);
-    var n=document.getElementById(id);var hb=host.getBoundingClientRect();var r=rec(n);r.x=Math.round(Math.max(10,hb.width/2-110));r.y=Math.round(Math.max(10,cy-hb.top-20))+(document.querySelectorAll('.ed-text').length-1)%6*36;apply(n,r);save();
+    var n=document.getElementById(id);var hb=host.getBoundingClientRect();var r=rec(n);r.x=0;r.ta='center';r.y=Math.round(Math.max(10,cy-hb.top-20))+(document.querySelectorAll('.ed-text').length-1)%6*36;apply(n,r);save();
     choose(n);editing=true;touchH(n);n.contentEditable='true';n.focus();document.getSelection().selectAllChildren(n);T.textContent='文字を打ってください　終わったら外をクリック　そのあとドラッグで移動できます'}
   var GMODE='replace';
   function insertPhoto(key){var cy=innerHeight/2;var under=document.elementsFromPoint(innerWidth/2,cy).filter(function(x){return !inUI(x)&&x!==document.body&&x!==document.documentElement});var host=topBlock(sel||under[0]);if(!host){T.textContent='写真を置きたい場所の近くをクリックしてから押してください';return}

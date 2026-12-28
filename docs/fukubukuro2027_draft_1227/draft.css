@@ -131,3 +131,4 @@ html.top-mirror .fv__blur{top:-350px!important}
 /* 追加・編集した文字は、貼り付けた文字も含めて明朝体にそろえる */
 .ed-text *,.ed-clone *{font-family:inherit!important}
 [contenteditable=true] span[style*="font-family"],[contenteditable=true] font{font-family:inherit!important}
+.ed-text{width:100%;box-sizing:border-box;text-align:center}
