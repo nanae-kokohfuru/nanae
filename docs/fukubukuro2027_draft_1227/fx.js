@@ -68,5 +68,5 @@
   setTimeout(start,3300); // 札が止まってから
 })();
 /* 表紙：上の反転写真を、写真の上端にぴったり合わせる（継ぎ目なし） */
-(function(){function al(){var bl=document.querySelector('.fv__blur'),bg=document.querySelector('.fv__bg');if(!bl||!bg||!document.documentElement.classList.contains('top-mirror'))return;var par=bl.offsetParent;if(!par)return;var pr=par.getBoundingClientRect(),gr=bg.getBoundingClientRect(),h=bl.getBoundingClientRect().height;if(!h)return;var z=pr.width/(par.offsetWidth||pr.width)||1;bl.style.setProperty('top',((gr.top-pr.top)/z-h/z)+'px','important')}
+(function(){function al(){var bl=document.querySelector('.fv__blur'),bg=document.querySelector('.fv__bg');if(!bl||!bg||!document.documentElement.classList.contains('top-mirror'))return;var par=bl.offsetParent;if(!par)return;var pr=par.getBoundingClientRect(),gr=bg.getBoundingClientRect(),h=bl.getBoundingClientRect().height;if(!h)return;var z=pr.width/(par.offsetWidth||pr.width)||1;bl.style.setProperty('top',((gr.top-pr.top)/z-h/z+1)+'px','important')}
 addEventListener('load',al);addEventListener('resize',al);document.addEventListener('DOMContentLoaded',al);setTimeout(al,800);setTimeout(al,2500)})();
