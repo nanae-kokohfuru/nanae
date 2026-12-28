@@ -157,7 +157,8 @@
   function norm(t){var s=t.closest&&t.closest('svg');if(s){var up=s.parentElement&&s.parentElement.closest('svg');while(up){s=up;up=s.parentElement&&s.parentElement.closest('svg')}if(s.id!=='edsym'&&!s.querySelector('symbol'))return s}return t}
   function stack(){if(!LP)return [];return document.elementsFromPoint(LP[0],LP[1]).map(norm).filter(function(x,i,a){return a.indexOf(x)===i&&x!==document.body&&x!==document.documentElement&&!inUI(x)&&x!==H&&x!==HW&&x!==HH&&x!==RH})}
   var justPicked=false,GROUP=false;
-  function pick(e){var el=norm(e.target);LP=[e.clientX,e.clientY];var st=stack();var guard=0;while(el&&el.children&&el.children.length&&el.tagName!=='svg'&&!ownText(el)&&/rgba\(0, 0, 0, 0\)|transparent/.test(getComputedStyle(el).backgroundColor)&&getComputedStyle(el).backgroundImage==='none'&&guard++<5){var i=st.indexOf(el);if(i<0||i+1>=st.length)break;el=st[i+1]}return frameOf(el)}
+  function locked(x){return x&&x.closest&&(!!x.closest('.fv__blur,.fv__bg,.fv picture')||(x.classList&&x.classList.contains('fv')))}
+  function pick(e){LP=[e.clientX,e.clientY];var el=norm(e.target);if(locked(el)){var st0=stack().filter(function(x){return !locked(x)});el=st0[0]||el}LP=[e.clientX,e.clientY];var st=stack();var guard=0;while(el&&el.children&&el.children.length&&el.tagName!=='svg'&&!ownText(el)&&/rgba\(0, 0, 0, 0\)|transparent/.test(getComputedStyle(el).backgroundColor)&&getComputedStyle(el).backgroundImage==='none'&&guard++<5){var i=st.indexOf(el);if(i<0||i+1>=st.length)break;el=st[i+1]}return frameOf(el)}
   function topBlock(el){while(el&&el.parentElement&&el.parentElement!==document.body&&el.parentElement.tagName!=='MAIN')el=el.parentElement;return el&&el!==document.body?el:null}
   function addText(){stopEdit();var cy=innerHeight/2,cx=innerWidth/2;var under=document.elementsFromPoint(cx,cy).filter(function(x){return !inUI(x)&&x!==document.body&&x!==document.documentElement});var base=sel||under[0];var host=topBlock(base);if(!host){T.textContent='追加する場所の近くをクリックしてから押してください';return}
     var hr=rec(host);hr.adds=hr.adds||[];var id='edadd'+Date.now();hr.adds.push({id:id,t:'text'});apply(host,hr);
@@ -194,6 +195,7 @@
     else{moved=true;r.zoom=Math.max(.3,+(drag.z*(drag.w+dx)/drag.w).toFixed(2))}
     apply(sel,r);place();e.preventDefault();
   },{passive:false});
+  document.addEventListener('pointercancel',function(){if(drag){drag=null;save();place()}});
   document.addEventListener('pointerup',function(){if(drag){if(drag.mode!=='move')moved=true;drag=null;save();place();setTimeout(function(){moved=false},400)}});
   document.addEventListener('input',function(e){if(editing&&sel&&sel.contains(e.target)){var r=rec(sel);r.html=sel.innerHTML;save()}},true);
   document.addEventListener('dblclick',function(e){
