@@ -43,6 +43,7 @@
     if(r.bga!=null){var base=(bgc&&/^#/.test(bgc))?bgc:(bgc==null?el.dataset.edBg:null);var m=base&&(base[0]==='#'?[parseInt(base.substr(1,2),16),parseInt(base.substr(3,2),16),parseInt(base.substr(5,2),16)]:(base.match(/[\d.]+/g)||[]).slice(0,3).map(Number));if(m&&m.length===3)bgc='rgba('+m.join(',')+','+r.bga+')';else if(bgc==null)bgc=null}
     if(bgc!=null){if(bgc){el.style.setProperty('background',bgc,'important');}else el.style.setProperty('background','none','important')}else el.style.removeProperty('background');
     if(r.mb)el.style.setProperty('margin-bottom',(+el.dataset.edMb+r.mb)+'px','important');else el.style.removeProperty('margin-bottom');
+    if(el.dataset.edMt==null)el.dataset.edMt=parseFloat(cs0.marginTop)||0;if(r.mt)el.style.setProperty('margin-top',(+el.dataset.edMt+r.mt)+'px','important');else el.style.removeProperty('margin-top');
     el.style.letterSpacing=r.ls!=null?r.ls+'em':'';
     el.style.lineHeight=r.lh!=null?String(r.lh):'';
     el.style.fontWeight=r.fw||'';
@@ -95,7 +96,7 @@
   TB.innerHTML='<button data-t="undo" title="元に戻す（⌘Z / Ctrl+Z）">↶ 元に戻す</button><button data-t="redo" title="やり直す（⇧⌘Z / Ctrl+Y）">↷ やり直す</button><i></i>'+
    '<button data-t="dup" title="複製（⌘D）">複製</button><button data-t="copy" title="コピー（⌘C）">コピー</button><button data-t="paste" title="貼り付け（⌘V）">貼り付け</button><button data-t="hide" class="del" title="削除（Delete）">削除</button><i></i>'+
    '<label class="cl">文字色<input type="color" data-in="color" value="#a07c3a"></label><label class="cl">背景色<input type="color" data-in="bg" value="#ffffff"></label><label class="cl">透明度<input type="range" data-in="bga" min="0" max="100" value="100" style="width:70px"></label><button data-t="big" title="文字を大きく">A＋</button><button data-t="small" title="文字を小さく">A−</button><button data-t="bold" title="太字"><b>B</b></button><i></i>'+
-   '<button data-t="text">文字を編集</button><button data-t="addt">テキストを追加</button><button data-t="addp">写真を追加</button><button data-t="photo">写真を置き換え</button><button data-t="spc">下に余白＋</button><button data-t="spcm">余白−</button><i></i>'+
+   '<button data-t="text">文字を編集</button><button data-t="addt">テキストを追加</button><button data-t="addp">写真を追加</button><button data-t="photo">写真を置き換え</button><button data-t="spt">上に余白＋</button><button data-t="sptm">上の余白−</button><button data-t="spc">下に余白＋</button><button data-t="spcm">下の余白−</button><i></i>'+
    '<button data-t="zup">前面へ</button><button data-t="zdn">背面へ</button><i></i>'+
    '<button data-t="more">詳細設定 ▾</button><button data-t="out" class="done">完了</button>';
   document.body.appendChild(TB);
@@ -113,6 +114,7 @@
     if(t==='undo')return undo();if(t==='redo')return redo();
     if(t==='addp'){GMODE='insert';G.style.display='flex';return}
     if(t==='photo'){GMODE='replace'}
+    if(t==='spt'||t==='sptm'){if(!sel){T.textContent='余白を入れたい所の下の文字や枠を選んでください';return}var rt=rec(sel);rt.mt=(rt.mt||0)+(t==='spt'?40:-40);apply(sel,rt);save();place();T.textContent='上の余白：'+rt.mt+'px';return}
     if(t==='spc'||t==='spcm'){if(!sel){T.textContent='余白を入れたい所の上の文字や写真を選んでください';return}var rr=rec(sel);rr.mb=(rr.mb||0)+(t==='spc'?40:-40);apply(sel,rr);save();place();T.textContent='下の余白：'+rr.mb+'px';return}
     if(t==='more'){P.classList.toggle('open');return}
     if(t==='copy'){if(!sel){T.textContent='先に選んでください';return}CLIP=sel;T.textContent='コピーしました　貼り付けたい所を選んで「貼り付け」';return}
@@ -195,6 +197,7 @@
     else{moved=true;r.zoom=Math.max(.3,+(drag.z*(drag.w+dx)/drag.w).toFixed(2))}
     apply(sel,r);place();e.preventDefault();
   },{passive:false});
+  document.addEventListener('paste',function(ev){var t=ev.target;if(!(t&&t.closest&&t.closest('[contenteditable=true]')))return;ev.preventDefault();var tx=(ev.clipboardData||window.clipboardData).getData('text/plain');document.execCommand('insertText',false,tx)},true);
   document.addEventListener('pointercancel',function(){if(drag){drag=null;save();place()}});
   document.addEventListener('pointerup',function(){if(drag){if(drag.mode!=='move')moved=true;drag=null;save();place();setTimeout(function(){moved=false},400)}});
   document.addEventListener('input',function(e){if(editing&&sel&&sel.contains(e.target)){var r=rec(sel);r.html=sel.innerHTML;save()}},true);

@@ -120,10 +120,14 @@ html.top-mirror .fv__blur{top:-380px!important}
 .fv-sub__m>span:not(.fv-sub__x){font-size:19px!important;white-space:nowrap;letter-spacing:.06em!important}
 .fv-sub__m>.fv-sub__x{font-size:28px!important;line-height:1.1!important;font-weight:400!important;margin:2px 0}
 /* 直し入れで追加したテキスト */
-.ed-text{position:absolute!important;left:0;top:0;z-index:150;min-width:40px;min-height:1.4em;padding:4px 8px;font-family:"Shippori Mincho",serif;font-size:20px;line-height:1.6;font-weight:700;color:#3a322b;-webkit-text-fill-color:#3a322b;background:none;white-space:pre-wrap;text-align:left;writing-mode:horizontal-tb;letter-spacing:.06em}
+.ed-text{position:absolute!important;left:0;top:0;z-index:150;min-width:40px;min-height:1.4em;padding:4px 8px;font-family:"Shippori Mincho",serif!important;font-size:20px;line-height:1.6;font-weight:500;color:#3a322b;-webkit-text-fill-color:#3a322b;background:none;white-space:pre-wrap;text-align:left;writing-mode:horizontal-tb;letter-spacing:.06em}
 .ed-clone{position:absolute!important;left:0;top:0;z-index:150;margin:0!important}
 .ed-photo{position:absolute!important;left:0;top:0;z-index:140;width:220px;margin:0}
 .ed-photo img{display:block;width:100%;height:auto}
 /* 表紙の上の継ぎ目をなくす：写真のズーム動きを止める（ぼかし・透かしは入れない） */
 html.top-mirror .fv__bg,html.top-mirror .fv picture img,html.top-mirror .fv picture{animation:none!important;transform:none!important}
 html.top-mirror .fv__blur{top:-350px!important}
+
+/* 追加・編集した文字は、貼り付けた文字も含めて明朝体にそろえる */
+.ed-text *,.ed-clone *{font-family:inherit!important}
+[contenteditable=true] span[style*="font-family"],[contenteditable=true] font{font-family:inherit!important}
